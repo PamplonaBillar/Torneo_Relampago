@@ -356,6 +356,101 @@ th{background:#e6f3ea}
 .lp-art{height:clamp(200px,34vw,290px)}
 @media(max-width:600px){.cells{grid-template-columns:1fr}.cell{padding:12px 10px}.roles{grid-template-columns:1fr 1fr}.rolebtn{min-height:104px}}
 @media(max-width:380px){.roles{grid-template-columns:1fr}}
+/* v3: estilo Mi Ciudad Mitrada en verde navideño, dorado y crema */
+:root{--navy:#0f3d2d;--navy2:#165040;--gold:#c4a46b;--gold2:#a8843f;--cloth:#0f3d2d;--wine:#6e1526;--red:#b3261e;
+ --bg:#f7f3ea;--card:#fff;--soft:#faf6ee;--line:#ebe3d3;--q:#f6edd9;--ink:#0f3d2d;--mute:#6b7385}
+body{background:#f7f3ea}
+.side{background:var(--navy);border-right:0}
+.side .dia{display:none}
+.sbrand{padding:22px 20px 18px;border-bottom:1px solid #ffffff14}
+.sbrand img{width:52px;height:52px;box-shadow:none}
+.sbrand b{font-size:21px}.sbrand small{color:var(--gold);font-size:15px}
+.snav{padding:14px 12px;gap:4px}
+.nl{color:#d7dce6;font-size:18px;padding:11px 14px;border-radius:12px}
+.nl:hover{background:#ffffff0f}
+.nl[aria-current]{background:var(--gold);color:var(--navy);font-weight:700;box-shadow:none}
+.snav .ic,.sgrid .ic{background:none!important;box-shadow:none!important;padding:0!important;width:22px!important;height:22px!important;color:currentColor!important;border-radius:0}
+.nl .ic{opacity:1}
+.nl.adm:not([aria-current]){color:#e9d3a6}
+.tag{border-color:#c4a46b66;color:var(--gold)}
+.ubox{background:#ffffff0d;border:0;border-radius:14px;margin:12px}
+.ubox .who .ic{background:none!important;box-shadow:none!important;padding:0!important;width:22px!important;height:22px!important;color:var(--gold)!important}
+.ubox button{border-color:#ffffff1f;color:#d7dce6}
+.smasse{display:none}
+@media(max-width:1000px){.top{background:var(--navy)}.bnav{background:var(--navy)}}
+.bnav [aria-current]{color:var(--gold)}.bnav [aria-current] .ic{background:none!important;padding:0!important;width:22px!important;height:22px!important}
+.sgrid a[aria-current]{background:var(--navy);border-color:var(--navy);box-shadow:none;color:#fff}
+.phead{border-bottom-color:var(--line)}
+.badge{border-color:var(--gold);color:var(--gold2);background:#fbf5e8}.badge.part{border-color:var(--navy);color:var(--navy);background:#e9f4ee}
+.card,.g,.rlist,.kpi,.kp{border-color:var(--line);border-radius:14px;box-shadow:0 1px 2px #0f3d2d0d,0 4px 14px #0f3d2d0a}
+.g,.rlist{border-top:3px solid var(--navy)}
+th{background:#faf6ee}
+.sc{background:var(--navy)}
+tr.q td:first-child{box-shadow:inset 3px 0 0 var(--gold)}
+.btn.p{background:var(--navy);border-color:var(--navy)}
+.btn.y,.drawbtn{background:var(--gold);border-color:var(--gold);color:var(--navy)}
+.snow,.dia{display:none}
+/* encabezado de la jornada */
+.hero2{position:relative;display:grid;grid-template-columns:minmax(0,1fr) auto;gap:20px;align-items:start;border-radius:22px;padding:clamp(22px,3vw,40px);color:#fff;margin-bottom:20px;box-shadow:0 10px 30px #0f3d2d33;isolation:isolate}
+.h2bg{position:absolute;inset:0;border-radius:22px;z-index:-1;background:linear-gradient(90deg,#0f3d2de6 0%,#0f3d2dd0 55%,#0f3d2d99),url(catedral.jpg) center 35%/cover;}
+.h2txt{display:grid;gap:8px;max-width:760px}
+.h2badge{justify-self:start;background:#f3e6c6;color:#7a5c22;border-radius:999px;padding:3px 14px;font-weight:700;font-size:16px}
+.hero2 h1{font-size:clamp(34px,5vw,56px);line-height:1.05;font-weight:700;color:#fff}
+.h2sub{color:#e2c48a;font-size:clamp(18px,2.2vw,24px);margin:0}
+.h2meta{display:flex;flex-wrap:wrap;gap:8px 26px;margin:6px 0 0;color:#e7ebf2;font-size:18px}
+.h2meta span{display:inline-flex;gap:8px;align-items:center}.h2meta .ic{color:#e2c48a}
+.h2fase{background:#ffffff1c;border:1px solid #ffffff26;backdrop-filter:blur(6px);border-radius:16px;padding:16px 22px;min-width:220px}
+.h2fase span{display:block;color:#e2c48a;font-size:15px}.h2fase b{display:block;font-size:26px;line-height:1.2}.h2fase small{color:#e7ebf2;font-size:15px}
+.hero2 .drawbtn{min-height:44px}
+.links2{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:18px;margin-bottom:20px}
+.lk{display:flex;align-items:center;gap:16px;text-align:left;border-radius:16px;padding:16px 20px;cursor:pointer;font:inherit;min-height:84px}
+.lk1{background:#fffaf0;border:2px solid #eccb73;color:#6b4a12}.lk2{background:#fff6f5;border:1px solid #f0c9c4;color:#a3261d}
+.lki{position:relative;flex:none;width:58px;height:58px;border-radius:14px;display:grid;place-items:center;color:#fff}
+.lk1 .lki{background:#e8a33a;box-shadow:0 0 0 5px #fbe6b4}.lk2 .lki{background:#cf3b2f}
+.lki .ic{width:28px;height:28px}
+.lki .live{position:absolute;top:-4px;right:-4px;width:14px;height:14px;border-radius:50%;background:#f3a49c;border:2px solid #fff;animation:luz 1s infinite alternate}
+.lk b{display:block;font-size:21px;color:var(--navy)}.lk small{font-size:16px}
+.lk .chev{margin-left:auto;font-size:34px;line-height:1}
+.champ{display:flex;align-items:center;gap:20px;background:linear-gradient(90deg,#f7eedb,#fbf6ea);border:2px solid #dcc79c;border-radius:16px;padding:20px 28px;margin-bottom:20px}
+.champ .crown{width:62px;height:62px;color:#9a7a3c;flex:none}
+.champ span{color:#a8843f;font-weight:700}.champ b{display:block;font-size:30px;color:var(--navy);line-height:1.2}.champ small{color:#7a6a4c;font-size:18px}
+.kps{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:18px;margin-bottom:20px}
+.kp{display:flex;align-items:center;gap:16px;background:#fff;border:1px solid var(--line);padding:18px 20px;min-height:110px}
+.kt{flex:none;width:56px;height:56px;border-radius:14px;display:grid;place-items:center;background:var(--k);color:#e9d3a6}
+.kt .ic{width:26px;height:26px}
+.kp span:not(.kt){display:block;color:var(--mute);font-size:17px}.kp b{display:block;font-size:32px;line-height:1.1;color:var(--navy);font-variant-numeric:tabular-nums}.kp small{color:var(--mute);font-size:15px}
+.reg{display:grid;gap:8px;margin:12px 0 0;padding:0;list-style:none}.reg li{display:flex;justify-content:space-between;gap:12px;border-bottom:1px solid var(--line);padding:6px 0}.reg li span{color:var(--mute)}
+/* portada en la misma línea */
+.landing{background:radial-gradient(ellipse at 50% 0,#fbf7ee,#ece1c8 80%)}
+.lp{background:#fffdf8;border-color:var(--line);box-shadow:0 24px 60px #0f3d2d26}
+.lp-art::after{background:linear-gradient(90deg,var(--navy),var(--gold),var(--wine))}
+.lp-body h1{color:var(--navy)}.lp-body h1 .xm{color:var(--wine)}
+.lp-body .kicker{color:var(--gold2)}
+.cell{background:#faf6ee;border:1px solid var(--line);border-top:4px solid var(--c)}
+.cell.c1{--c:#6e1526}.cell.c2{--c:#c4a46b}.cell.c3{--c:#0f3d2d}
+.rolebtn.wine{background:linear-gradient(150deg,#8a1d30,#5c1020)}.rolebtn.navy{background:linear-gradient(150deg,#1d6b47,#0b2c21)}
+.linkbtn{color:var(--navy)}
+@media(max-width:1000px){.kps{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media(max-width:700px){.hero2{grid-template-columns:1fr}.links2{grid-template-columns:1fr}.h2fase{width:100%}.kp{padding:14px;gap:12px;min-height:92px}.kt{width:46px;height:46px}.kp b{font-size:26px}.kp span:not(.kt){font-size:15px}.champ{padding:16px}.champ b{font-size:24px}}
+
+/* franja inferior de la portada: banda de mesa de tres bandas con el logo de Massé */
+.lp-foot{width:100%;margin:0;padding:14px 0;border:0;border-top:5px solid #c4a46b;border-radius:0 0 14px 14px;display:flex;flex-direction:column;align-items:center;gap:10px;
+ background:#57051b;box-shadow:inset 0 3px 0 #2b0109,inset 0 10px 14px -8px #00000080,inset 0 -10px 14px -8px #00000080}
+.lp-foot .rd{display:flex;justify-content:space-around;width:100%;padding:0 6%}
+.lp-foot .rd i{width:10px;height:10px;transform:rotate(45deg);border-radius:1px;background:linear-gradient(135deg,#fffaf0,#e8dcc0 55%,#b9a77e);box-shadow:0 0 0 1px #3a020c,0 1px 2px #0008}
+.lp-foot img{width:min(380px,82%);border-radius:0;display:block}
+.lp-body{padding-bottom:26px}
+
+/* portada: fondo verde navideño animado (nieve que cae y brillo que se mueve como luz de mesa) */
+.landing{background:radial-gradient(ellipse 60% 45% at var(--lx,50%) 0%,#2e8a5f66,transparent 70%),radial-gradient(ellipse at 50% 120%,#06221a,transparent 60%),linear-gradient(160deg,#145a3f,#0f3d2d 45%,#0a2e22);background-size:100% 100%;animation:luzmesa 14s ease-in-out infinite alternate}
+@property --lx{syntax:'<percentage>';inherits:false;initial-value:50%}
+@keyframes luzmesa{0%{--lx:25%}100%{--lx:75%}}
+.landing>.snow{display:block!important;background-image:radial-gradient(circle,#fff 1.7px,transparent 2.3px),radial-gradient(circle,#ffffffb3 1.1px,transparent 1.6px),radial-gradient(circle,#f6d77a 1.2px,transparent 1.7px);background-size:120px 120px,70px 70px,190px 190px;background-position:0 0,35px 50px,80px 20px;opacity:.75;animation:nieve3 24s linear infinite}
+@keyframes nieve3{to{background-position:0 600px,35px 540px,80px 590px}}
+.landing::after{content:"";position:absolute;inset:0;pointer-events:none;background:radial-gradient(circle,#f6d77a 1.3px,transparent 2px) 0 0/230px 230px,radial-gradient(circle,#e0464f 1.2px,transparent 1.8px) 115px 90px/230px 230px;opacity:.55;animation:titila 2.6s ease-in-out infinite alternate}
+@keyframes titila{from{opacity:.15}to{opacity:.6}}
+.lp{box-shadow:0 30px 80px #0008}
+@media(prefers-reduced-motion:reduce){.landing,.landing>.snow,.landing::after{animation:none}}
 @media(prefers-reduced-motion:reduce){.snow{display:none}}
 @media(prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
 </style>
@@ -381,8 +476,8 @@ th{background:#e6f3ea}
     <button class="rolebtn navy" data-rol="part" type="button"><svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="8" r="4"/><path d="M4 21c1-4 4.2-6 8-6s7 2 8 6"/></svg><b>Participante</b><small>Consulta del torneo</small></button>
    </div>
    <button class="linkbtn" id="lDemo" type="button">Ver demo con datos de ejemplo</button>
-   <div class="lp-foot"><img src="masse.png" alt="Massé Club de Billar"></div>
   </div>
+  <div class="lp-foot"><div class="rd" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i><i></i><i></i></div><img src="masse.png" alt="Massé Club de Billar"><div class="rd" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i><i></i><i></i></div></div>
  </div>
 </div>
 <div id="app" class="app" hidden>
@@ -817,10 +912,29 @@ function vInicio(){
  let ronda='';if(R){const i=R.findIndex(ro=>ro.some(m=>m.a&&m.b&&!m.hecho));ronda=i<0?'':nomRonda(i,R.length)}
  const acc=ADMIN?(!T.grupos.length?`<button class="drawbtn" data-go="sorteo"><span class="ball bw"></span>Sorteo de grupos</button>`:`<button class="drawbtn" data-go="resultados"><span class="ball by"></span>Anotar resultados</button>`):(T.grupos.length?`<button class="drawbtn" data-go="resultados"><span class="ball bw"></span>Resultados en vivo</button>`:'');
  const pj=T.pg.filter(m=>m.hecho),car=pj.reduce((a,m)=>a+m.ca+m.cb,0),ent=pj.reduce((a,m)=>a+2*m.e,0);
- return`<section class="hero"><div class="hero-txt"><div class="snow" aria-hidden="true"></div><p class="kicker">Edición navideña · ${esc(fmtF(T.fecha))}</p><h1>${esc(T.nombre)}</h1><p class="hero-sub">${esc(T.sede||'Massé Club de Billar')} · grupos a ${distTxt(c.gCar,c.gEnt)}</p><div class="row">${acc}${T.grupos.length?'<button class="btn" data-go="grupos">Posiciones</button>':''}</div></div>
- <div class="hero-img"><img src="catedral.jpg" alt="Ilustración de la Catedral de Pamplona"><div class="balls hang" aria-hidden="true"><span class="ball bw"></span><span class="ball by"></span><span class="ball br"></span></div></div>
- <div class="dia" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i></div></section>
- <div class="kpis"><div class="kpi"><span>Participantes</span><b>${conf().length}</b><small>confirmados</small></div><div class="kpi"><span>Grupos</span><b>${T.grupos.length||'—'}</b><small>${T.grupos.length?'de '+c.tam+' aprox.':''}</small></div><div class="kpi"><span>Partidas jugadas</span><b>${he}</b><small>de ${tot||0}</small></div><div class="kpi"><span>Promedio general</span><b>${ent?f3(car/ent):'—'}</b></div></div>
+ const fase=T.bingo?['Sorteo en vivo',`${T.bingo.sal.length} de ${T.bingo.sal.length+T.bingo.rest.length} balotas`]:!T.grupos.length?['Inscripción',`${conf().length} confirmados`]:!R?['Fase de grupos',`${he} de ${tot} partidas · ${c.gCar} carambolas`]:fin&&fin.w?['Finalizado','Campeón definido']:[ronda||'Cuadro final',ronda==='Final'?`${c.fCar} carambolas`:`${c.kCar} carambolas${c.kEnt?'':' · sin límite'}`];
+ const L=T.grupos.length?llaveInfo(T.grupos.length):null,cls=R?T.llave.seeds.length:(T.grupos.length?T.grupos.length*c.clas:0);
+ const kp=(ic,col,lab,val,sub='')=>`<div class="kp"><span class="kt" style="--k:${col}">${SV(IC[ic])}</span><div><span>${lab}</span><b>${val}</b>${sub?`<small>${sub}</small>`:''}</div></div>`;
+ const champ=fin&&fin.w?statsTodos().find(x=>x.id===fin.w):null;
+ return`<section class="hero2"><div class="h2bg" aria-hidden="true"></div>
+  <div class="h2txt"><span class="h2badge">${ADMIN?'Panel del administrador':'Consulta del torneo'}</span><h1>${esc(T.nombre)}</h1><p class="h2sub">Relámpago de billar a 3 bandas · Edición navideña</p>
+  <p class="h2meta"><span>${SV(IC.cal)}${esc(fmtF(T.fecha))}</span><span>${SV('<path d="M12 21s-7-6.2-7-11.5A7 7 0 0 1 19 9.5C19 14.8 12 21 12 21z"/><circle cx="12" cy="9.5" r="2.5"/>')}${esc(T.sede||'Massé Club de Billar')} · Pamplona</span></p>${acc?`<div class="row" style="margin-top:6px">${acc}</div>`:''}</div>
+  <div class="h2fase"><span>Fase actual</span><b>${esc(fase[0])}</b><small>${esc(fase[1])}</small></div></section>
+ <div class="links2">
+  <button class="lk lk1" data-reglas type="button"><span class="lki">${SV('<path d="M12 3 4 6v6c0 4.5 3.4 8 8 9 4.6-1 8-4.5 8-9V6z"/><path d="M12 8v5M12 16h.01"/>')}</span><span><b>Reglas del relámpago</b><small>Distancias, puntos, desempates y clasificación</small></span><span class="chev">›</span></button>
+  <button class="lk lk2" data-go="sorteo" type="button"><span class="lki">${SV(IC.balls)}${T.bingo?'<i class="live"></i>':''}</span><span><b>Sorteo de grupos</b><small>${T.bingo?'En vivo ahora · tipo bingo':T.grupos.length?'Sorteo realizado · ver grupos':'Tipo bingo · aún no empieza'}</small></span><span class="chev">›</span></button>
+ </div>
+ ${champ?`<div class="champ"><svg class="crown" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round"><path d="M3 8l4.5 4L12 5l4.5 7L21 8l-2 10H5z"/><path d="M5 21h14"/></svg><div><span>Campeón</span><b>${flag(J(fin.w)?.nac)}${esc(nm(fin.w))}</b><small>Promedio general ${f3(champ.prom)} · Serie mayor ${champ.sm}</small></div></div>`:''}
+ <div class="kps">
+  ${kp('users','#0f3d2d','Participantes',conf().length,T.jug.length!==conf().length?`${T.jug.length} inscritos`:'')}
+  ${kp('grid','#0f3d2d','Grupos',T.grupos.length||'—',T.grupos.length?`de ${c.tam} aprox.`:'')}
+  ${kp('cal','#0f3d2d','Partidas',tot+(R?R.flat().filter(m=>m.a&&m.b).length:0)||'—','grupos y cuadro')}
+  ${kp('trophy','#2e7d4f','Finalizadas',he+(R?R.flat().filter(m=>m.a&&m.b&&m.hecho).length:0))}
+  ${kp('clip','#b8914a','Pendientes',(tot-he)+(R?R.flat().filter(m=>m.a&&m.b&&!m.hecho).length:0))}
+  ${kp('home','#6d28d9','Mesas',c.mesas,'disponibles')}
+  ${kp('chart','#6e1526','Promedio',ent?f3(car/ent):'—','Car. / entradas')}
+  ${kp('balls','#0f3d2d','Clasificados',cls||'—',L?`cuadro de ${L.P}`:'')}
+ </div>
  <div class="cards3">
  <div class="card"><h3>Estado de la jornada</h3><ol class="steps">
   <li class="${T.jug.length?'':'off'}"><span class="ball bw"></span><div>Inscripción<small>${T.jug.length} inscritos · ${conf().length} confirmados</small></div></li>
@@ -884,6 +998,10 @@ function vConfig(){
  <div class="row" style="margin-top:14px"><button class="btn p" id="bjsave">Guardar cambios</button></div></div>`;
 }
 
+function reglas(){const c=T.cfg;modal(`<h3>Reglas del relámpago</h3><ul class="reg">
+ <li><span>Fase de grupos</span><b>${distTxt(c.gCar,c.gEnt)}</b></li><li><span>Cuadro final</span><b>${distTxt(c.kCar,c.kEnt)}</b></li><li><span>Final</span><b>${distTxt(c.fCar,c.fEnt)}</b></li>
+ <li><span>Puntos</span><b>Victoria ${c.pv} · Empate ${c.pe}</b></li><li><span>Clasifican por grupo</span><b>${c.clas}</b></li><li><span>Desempate en grupos</span><b>Puntos, promedio, serie mayor</b></li>
+ <li><span>Grupos</span><b>Todos contra todos, sorteo tipo bingo</b></li></ul><div class="row" style="justify-content:flex-end;margin-top:14px"><button class="btn p" data-a="x">Entendido</button></div>`)}
 /* ---------- render ---------- */
 function render(){
  const land=!DEMO&&!ROL;
@@ -899,7 +1017,7 @@ function render(){
  $('#uBox').innerHTML=uboxHTML();$('#uBox2').innerHTML=uboxHTML();
  $('#tRol').textContent=ADMIN?'Administrador':'Consulta';
  $('#pBadge').className='badge'+(ADMIN?'':' part');$('#pBadge').innerHTML=ADMIN?SV(IC.shield)+'Administrador':SV(IC.user)+'Participante';
- $('#sFecha').textContent=T?fmtF(T.fecha):'Tres bandas';
+ $('#sFecha').textContent='Navidad 2026 · Pamplona';
  $('#banner').innerHTML=DEMO?'<div class="banner row" style="justify-content:space-between"><span>Estás viendo un <b>demo</b> con 24 jugadores de ejemplo y resultados simulados. Cambia entre administrador y participante en el menú; nada se guarda.</span><button class="btn" data-salir>Salir del demo</button></div>':LOCAL?'<div class="banner">Modo de prueba: los datos se guardan solo en este navegador. Abre la app desde su enlace publicado para que los jugadores vean los resultados en vivo.</div>':(viewId&&idx&&viewId!==idx.actual?`<div class="banner">Estás viendo una jornada anterior. <a href="#inicio" id="bactual">Volver a la actual</a></div>`:'');
  if(T&&T.bingo&&tab!=='sorteo'){const b=T.bingo;$('#banner').insertAdjacentHTML('beforeend',`<div class="banner row"><span><b>Sorteo de grupos en vivo:</b> ${b.sal.length} de ${b.rest.length+b.sal.length} balotas.</span><a class="btn" href="#sorteo">Ver sorteo</a></div>`)}
  const v=$('#view');
@@ -917,6 +1035,7 @@ function bind(){
  document.querySelectorAll('[data-alt]').forEach(b=>b.onclick=alternarVista);
  document.querySelectorAll('[data-logout]').forEach(b=>b.onclick=salirSesion);
  document.querySelectorAll('[data-go]').forEach(b=>b.onclick=()=>{location.hash=b.dataset.go});
+ document.querySelectorAll('[data-reglas]').forEach(b=>b.onclick=reglas);
  on('#bMas','onclick',()=>$('#sheet').classList.add('on'));
  on('#bactual','onclick',e=>{e.preventDefault();openT(idx.actual)});
  on('#bnew0','onclick',()=>nuevaJornada(false));on('#bnew1','onclick',()=>ask('¿Crear la jornada nueva con la misma lista de jugadores?',()=>nuevaJornada(true),'Crear'));
