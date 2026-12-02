@@ -546,6 +546,34 @@ input[type=time]{background:var(--card);border:1px solid var(--line);border-radi
 .tg input:focus-visible+.sw{outline:3px solid var(--gold);outline-offset:2px}
 .tg span:last-child{font-size:16px;color:var(--mute)}.tg b{color:var(--ink)}
 @media(max-width:700px){.dg{grid-template-columns:1fr}}
+
+/* panel lateral v2 */
+.side{background:linear-gradient(180deg,#123f2f 0%,#0f3d2d 40%,#0b3024 100%);box-shadow:inset -1px 0 0 #ffffff10}
+.sbrand{padding:22px 20px 14px;border-bottom:0;gap:12px}
+.sbrand img{width:46px;height:46px;box-shadow:0 0 0 2px #c4a46b66,0 4px 10px #0004}
+.sbrand b{font-size:19px;white-space:nowrap;letter-spacing:.005em}
+.sbrand small{display:block;font-size:13px;color:#d9bf86;white-space:nowrap;margin-top:2px}
+.srail{display:flex;justify-content:space-between;align-items:center;margin:0 20px 6px;padding:8px 6px;border-top:1px solid #c4a46b33;border-bottom:1px solid #c4a46b33}
+.srail i{width:6px;height:6px;transform:rotate(45deg);background:#e8dcc0;opacity:.75;border-radius:1px}
+.snav{padding:6px 12px 10px;gap:0}
+.sgrp{display:grid;gap:2px;margin-top:12px}
+.sgl{font-size:11px;letter-spacing:.16em;text-transform:uppercase;color:#9fbcae;padding:0 12px 4px;font-weight:700}
+.nl{font-size:16px;padding:9px 12px;border-radius:10px;gap:12px;color:#d6e2dc;position:relative}
+.nl .ic{width:19px!important;height:19px!important;opacity:.9}
+.nl:hover{background:#ffffff0f;color:#fff}
+.nl[aria-current]{background:linear-gradient(135deg,#d9bf86,#c4a46b);color:#0f3d2d;font-weight:700;box-shadow:0 4px 12px #0003}
+.nl.adm:not([aria-current]){color:#e9d3a6}
+.ubox{margin:10px 12px 14px;padding:12px;border-radius:14px;background:#ffffff0c;border:1px solid #ffffff14;gap:10px}
+.ubox .who{display:flex;align-items:center;gap:10px;font-size:15px}
+.ubox .who .av{flex:none;width:36px;height:36px;border-radius:50%;display:grid;place-items:center;background:#c4a46b26;box-shadow:inset 0 0 0 1px #c4a46b66}
+.ubox .who .av .ic{width:18px!important;height:18px!important;color:#e2c48a!important}
+.ubox .who b{display:block;color:#fff;font-size:15px;line-height:1.2}
+.ubox .who small{display:block;color:#9fbcae;font-size:12px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;max-width:170px}
+.uacts{display:grid;gap:4px}
+.ubox .ua{display:flex;align-items:center;gap:8px;width:100%;min-height:34px;padding:6px 10px;border-radius:8px;border:0;background:transparent;color:#d6e2dc;font-size:14px;cursor:pointer;text-align:left}
+.ubox .ua:hover{background:#ffffff12;color:#fff}
+.ubox .ua .ic{width:16px!important;height:16px!important;color:#c4a46b!important;background:none!important;padding:0!important}
+#uBox2 .who b{color:var(--ink)}#uBox2 .who small{color:var(--mute)}#uBox2 .ua{color:var(--ink);background:var(--soft)}#uBox2 .ua .ic{color:var(--gold2)!important}
 @media(prefers-reduced-motion:reduce){.snow{display:none}}
 @media(prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
 </style>
@@ -577,7 +605,8 @@ input[type=time]{background:var(--card);border:1px solid var(--line);border-radi
 </div>
 <div id="app" class="app" hidden>
  <aside class="side">
-  <div class="sbrand"><img src="logo-m.png" alt=""><div><b>Relámpago Navideño</b><small id="sFecha">Tres bandas</small></div></div>
+  <div class="sbrand"><img src="logo-m.png" alt=""><div><b>Relámpago Navideño</b><small id="sFecha">Navidad 2026 · Pamplona</small></div></div>
+  <div class="srail" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i><i></i><i></i></div>
   <div class="dia" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i><i></i><i></i></div>
   <nav class="snav" id="sNav" aria-label="Secciones"></nav>
   <div class="ubox" id="uBox"></div>
@@ -1083,9 +1112,9 @@ async function elegirRol(r){
 function cambiarRol(){if(DEMO){salirDemo();return}ROL=null;guardaRol();setAdmin();$('#sheet').classList.remove('on');render();window.scrollTo(0,0)}
 function alternarVista(){ROL=ROL==='admin'?'part':'admin';guardaRol();setAdmin();$('#sheet').classList.remove('on');render()}
 function uboxHTML(){
- return`<div class="who">${SV(ADMIN?IC.shield:IC.user)}${ADMIN?'Administrador':'Participante'}${DEMO?' · demo':''}</div>
- ${puedeAdmin()?`<button type="button" data-alt>${ADMIN?'Ver como participante':'Volver a administrador'}</button>`:''}
- <button type="button" data-salir>${DEMO?'Salir del demo':'Cambiar de rol'}</button>${SB&&SESION&&!DEMO?`<button type="button" data-logout>${CAN?'Cerrar sesión de administrador':'Cerrar sesión'}</button>`:''}`;
+ return`<div class="who"><span class="av">${SV(ADMIN?IC.shield:IC.user)}</span><div><b>${ADMIN?'Administrador':'Participante'}</b><small>${DEMO?'Sesión de demostración':(SB&&SESION?esc(EMAIL||'Sesión iniciada'):(ADMIN?'Gestión del torneo':'Consulta del torneo'))}</small></div></div>
+ <div class="uacts">${puedeAdmin()?`<button type="button" class="ua" data-alt>${SV(ADMIN?'<path d="M2 12s3.5-6 10-6 10 6 10 6-3.5 6-10 6S2 12 2 12z"/><circle cx="12" cy="12" r="3"/>':IC.shield)}${ADMIN?'Ver como participante':'Volver a administrador'}</button>`:''}
+ <button type="button" class="ua" data-salir>${SV(DEMO?'<path d="M15 4h4v16h-4M10 8l-4 4 4 4M6 12h10"/>':'<path d="M7 7h11l-3-3M17 17H6l3 3"/>')}${DEMO?'Salir del demo':'Cambiar de rol'}</button>${SB&&SESION&&!DEMO?`<button type="button" class="ua" data-logout>${SV('<path d="M15 4h4v16h-4M10 8l-4 4 4 4M6 12h10"/>')}Cerrar sesión</button>`:''}</div>`;
 }
 
 /* ---------- vistas nuevas ---------- */
@@ -1232,13 +1261,14 @@ function render(){
  let tab=location.hash.slice(1);if(!vis.includes(tab))tab='inicio';
  const link=(n,cls)=>`<a class="${cls}${n[3]?' adm':''}" href="#${n[0]}"${n[0]===tab?' aria-current="page"':''}>${SV(IC[n[2]])}${n[1]}${n[3]&&cls?'<span class="tag">Admin</span>':''}</a>`;
  $('#crumb').innerHTML=`Relámpago Navideño / <b>${NAV.find(n=>n[0]===tab)[1]}</b>`;
- $('#sNav').innerHTML=NAV.filter(n=>vis.includes(n[0])).map(n=>link(n,'nl')).join('');
+ {const GR=[['Principal',['inicio']],['Torneo',['participantes','sorteo','grupos','resultados','llave']],['Análisis',['estadisticas','jornadas']],['Administración',['configuracion']]];
+  $('#sNav').innerHTML=GR.map(([t,ks])=>{const it=NAV.filter(n=>ks.includes(n[0])&&vis.includes(n[0]));return it.length?`<div class="sgrp"><span class="sgl">${t}</span>${it.map(n=>link(n,'nl').replace('<span class="tag">Admin</span>','')).join('')}</div>`:''}).join('')}
  $('#sGrid').innerHTML=NAV.filter(n=>vis.includes(n[0])).map(n=>link(n,'')).join('');
  $('#bNav').innerHTML=NAV.filter(n=>MOBILE.includes(n[0])).map(n=>link(n,'')).join('')+`<button type="button" id="bMas">${SV(IC.menu)}Más</button>`;
  $('#uBox').innerHTML=uboxHTML();$('#uBox2').innerHTML=uboxHTML();
  $('#tRol').textContent=ADMIN?'Administrador':'Consulta';
  $('#pBadge').className='badge'+(ADMIN?'':' part');$('#pBadge').innerHTML=ADMIN?SV(IC.shield)+'Administrador':SV(IC.user)+'Participante';
- $('#sFecha').textContent='Navidad 2026 · Pamplona';
+ $('#sFecha').textContent=`Navidad ${(T?.fecha||'2026').slice(0,4)} · ${T?.ciudad||'Pamplona'}`;
  $('#banner').innerHTML=DEMO?'<div class="banner row" style="justify-content:space-between"><span>Estás viendo un <b>demo</b> con 24 jugadores de ejemplo y resultados simulados. Cambia entre administrador y participante en el menú; nada se guarda.</span><button class="btn" data-salir>Salir del demo</button></div>':LOCAL?'<div class="banner">Modo de prueba: los datos se guardan solo en este navegador. Abre la app desde su enlace publicado para que los jugadores vean los resultados en vivo.</div>':(viewId&&idx&&viewId!==idx.actual?`<div class="banner">Estás viendo una jornada anterior. <a href="#inicio" id="bactual">Volver a la actual</a></div>`:'');
  if(T&&T.bingo&&tab!=='sorteo'){const b=T.bingo;$('#banner').insertAdjacentHTML('beforeend',`<div class="banner row"><span><b>Sorteo de grupos en vivo:</b> ${b.sal.length} de ${b.rest.length+b.sal.length} balotas.</span><a class="btn" href="#sorteo">Ver sorteo</a></div>`)}
  const v=$('#view');
@@ -1355,8 +1385,8 @@ const SBDB={doc(path){const ref={
   const ch=SB.channel('d-'+path.replace(/[^a-z0-9]/gi,'_')+'-'+Math.random().toString(36).slice(2,7)).on('postgres_changes',{event:'*',schema:'public',table:TB,filter:'path=eq.'+path},p=>{if(!vivo)return;const r=p.new;if(r&&r.data)next({exists:true,data:()=>r.data,metadata:{fromCache:false,hasPendingWrites:false}});else leer()}).subscribe();
   const poll=setInterval(()=>{if(document.visibilityState==='visible')leer()},30000);
   return()=>{vivo=false;clearInterval(poll);SB.removeChannel(ch)}}};return ref}};
-let SESION=false;
-const SBUSER={async canEdit(){const{data}=await SB.auth.getSession();SESION=!!data?.session;if(!SESION)return false;const r=await SB.rpc('relampago_es_admin');if(r.error)return true;return!!r.data}};
+let SESION=false,EMAIL='';
+const SBUSER={async canEdit(){const{data}=await SB.auth.getSession();SESION=!!data?.session;EMAIL=data?.session?.user?.email||'';if(!SESION)return false;const r=await SB.rpc('relampago_es_admin');if(r.error)return true;return!!r.data}};
 function loginAdmin(rolDeseado='admin'){
  modal(`<h3>${rolDeseado==='admin'?'Ingreso de administrador':'Consulta privada'}</h3><p class="note">${rolDeseado==='admin'?'Use el correo y la contraseña del administrador del torneo.':'Ingrese con la cuenta que le dio el organizador.'}</p><form id="flog" class="fields" style="grid-template-columns:1fr;margin-top:10px"><label class="f">Correo<input type="text" id="lmail" autocomplete="username" inputmode="email"></label><label class="f">Contraseña<input type="password" id="lpass" autocomplete="current-password" style="background:var(--card);border:1px solid var(--line);border-radius:8px;padding:8px 11px;font-size:16px;min-height:42px;width:100%"></label><p class="note" id="lerr" style="color:var(--red);margin:0"></p><div class="row" style="justify-content:flex-end"><button type="button" class="btn" id="lpart">Entrar como participante</button><button class="btn p">Ingresar</button></div></form>`);
  $('#lpart').onclick=()=>{close();elegirRol('part')};
