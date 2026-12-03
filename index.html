@@ -1481,7 +1481,6 @@ function vInscPublica(){
  <label class="f">Ciudad<input type="text" id="iC" maxlength="40" value="Pamplona"></label>
  <label class="f">Nacionalidad<input type="text" id="iP" maxlength="30" value="Colombia"></label>
  <label class="f">Club<input type="text" id="iK" maxlength="50" placeholder="Opcional"></label>
- <label class="f">Promedio (si lo conoces)<input type="text" id="iA" inputmode="decimal" maxlength="6" placeholder="Ej.: 0,650"></label>
  <input type="text" id="iH" tabindex="-1" autocomplete="off" class="hp" aria-hidden="true">
  <label class="chk full"><input type="checkbox" id="iOk" required>Acepto que mis datos se usen solo para organizar el torneo.</label>
  <p class="note full" id="iErr" style="color:var(--red);margin:0"></p>
@@ -1495,7 +1494,7 @@ function bindInscPublica(){
   if(n.split(' ').length<2){$('#iErr').textContent='Escribe tu nombre y apellido.';return}
   if(t.replace(/\D/g,'').length<7){$('#iErr').textContent='Revisa el número de celular.';return}
   $('#iSend').disabled=true;$('#iErr').textContent='';
-  try{await INSC.add(I.id,{nombre:n,tel:t,ciudad:$('#iC').value.trim(),nac:$('#iP').value.trim(),club:$('#iK').value.trim(),prom:$('#iA').value.trim()});try{localStorage.setItem('relampago:insc:'+I.id,n)}catch(e){}render();window.scrollTo(0,0)}
+  try{await INSC.add(I.id,{nombre:n,tel:t,ciudad:$('#iC').value.trim(),nac:$('#iP').value.trim(),club:$('#iK').value.trim()});try{localStorage.setItem('relampago:insc:'+I.id,n)}catch(e){}render();window.scrollTo(0,0)}
   catch(err){$('#iSend').disabled=false;$('#iErr').textContent=/sin cuenta/.test(err?.message||'')?'Para inscribirte aquí necesitas iniciar sesión.':'No se pudo enviar. Revisa la conexión e inténtalo de nuevo.'}};
 }
 /* ---------- roles y navegación ---------- */
