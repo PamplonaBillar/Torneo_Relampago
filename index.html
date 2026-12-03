@@ -755,10 +755,49 @@ input:focus,select:focus,textarea:focus{outline:none;border-color:#1d6b47!import
 .vwrap>.gorro{top:-44px;left:-40px;width:88px;height:72px;transform:rotate(-18deg)}
 .vwrap:has(>.hero2)>.gorro,.vwrap:has(>.hero)>.gorro{top:-34px;left:-34px;width:104px;height:85px}
 @media(max-width:820px){.vwrap>.gorro{left:-14px;top:-40px;width:72px;height:59px}}
+
+/* ===== aviso del sorteo ===== */
+.avbell{display:inline-grid;place-items:center;width:64px;height:64px;border-radius:50%;background:radial-gradient(circle at 34% 28%,#fff1c4,#d6ad45 60%,#a07a1c);color:#0f3d2d;box-shadow:0 0 0 6px #c9a22722,0 8px 18px -6px #a07a1c;animation:ring 1.6s ease-in-out infinite}
+.avbell .ic{width:30px;height:30px}.avbell.sm{width:48px;height:48px;flex:none}.avbell.sm .ic{width:24px;height:24px}
+@keyframes ring{0%,60%,100%{transform:rotate(0)}10%,30%{transform:rotate(-12deg)}20%,40%{transform:rotate(12deg)}}
+@media(prefers-reduced-motion:reduce){.avbell{animation:none}}
+.avm{text-align:center}.avm h3{margin-top:12px;font-size:24px}.avm p{margin:6px 0 0}
+.avok{display:flex;align-items:center;gap:6px;color:#1d6b47;font-weight:700;margin:10px 0 0}.avok .ic{width:18px;height:18px}
+.btn.wa{background:linear-gradient(135deg,#2fd06b,#1aa053)!important;border-color:#1aa053!important;color:#fff!important}
+.banner.av{display:flex;align-items:center;gap:12px;flex-wrap:wrap;background:linear-gradient(90deg,#0f3d2d,#1d6b47);color:#fff;border:0;border-left:4px solid #e2c25a}
+.banner.av b{color:#f3dc9a}.banner.av .avbell{width:34px;height:34px;box-shadow:none}.banner.av .avbell .ic{width:18px;height:18px}
+.banner.av .btn{min-height:34px;padding:4px 12px}.banner.av .sp{flex:1}
+
+/* ===== inscripción por enlace ===== */
+.stp{display:inline-block;vertical-align:middle;margin-left:8px;font-size:11.5px;letter-spacing:.12em;text-transform:uppercase;border-radius:999px;padding:2px 10px;background:#eee7d8;color:#6b7385;font-weight:700}
+.stp.ok{background:#e1f3e7;color:#1d6b47;box-shadow:0 0 0 1px #1d6b4733}
+.stp.ok::before{content:"";display:inline-block;width:7px;height:7px;border-radius:50%;background:#2fbf6b;margin-right:6px;vertical-align:1px;box-shadow:0 0 6px #2fbf6b;animation:blink 1.4s infinite}
+@keyframes blink{50%{opacity:.35}}
+.lkbox{display:flex;gap:8px;flex-wrap:wrap;margin-top:14px}.lkbox input{flex:1;min-width:220px;font-family:ui-monospace,Menlo,monospace;font-size:14px;color:#1d6b47}
+.pend{margin-top:16px;border-top:1px solid var(--line);padding-top:14px}.pend h4{margin:0;font-size:18px}
+.cnt{display:inline-grid;place-items:center;min-width:24px;height:24px;padding:0 6px;border-radius:999px;background:#a3162a;color:#fff;font-size:13px;margin-left:6px;vertical-align:2px}
+.btn.sm{min-height:32px;padding:4px 10px;font-size:14px}
+#insPage{position:fixed;inset:0;overflow:auto;z-index:20}
+.insc{position:relative;z-index:2;max-width:640px;margin:48px auto;padding:34px clamp(18px,4vw,40px) 30px;border-radius:24px;text-align:center;
+ background:linear-gradient(#fffffff5,#fbfaf6f5) padding-box,linear-gradient(140deg,#e2c25a,#1d6b4744 35%,#1d6b4744 65%,#e2c25a) border-box;border:1.5px solid transparent;box-shadow:0 30px 70px -30px #000a}
+.inslogo{width:74px;height:74px;border-radius:50%;box-shadow:0 0 0 4px #c9a22755,0 10px 20px -8px #0008}
+.insc .eyb{display:block;margin-top:14px;font-size:12px;letter-spacing:.3em;text-transform:uppercase;color:#a8843f;font-weight:700}
+.insc h1{font-size:clamp(26px,4vw,36px);margin:6px 0 8px;color:#0f3d2d}.insc h1 .xm{color:#a3162a}
+.insmeta{display:flex;justify-content:center;flex-wrap:wrap;gap:8px 18px;color:#4d5a52;margin-bottom:20px}.insmeta span{display:inline-flex;align-items:center;gap:6px}.insmeta .ic{width:17px;height:17px;color:#a8843f}
+.insf{display:grid;grid-template-columns:1fr 1fr;gap:12px 14px;text-align:left}.insf .full{grid-column:1/-1}
+.insf input[type=tel]{background:#fffffff0;border:1px solid #dcd3bf;border-radius:10px;padding:8px 11px;font-size:16px;min-height:44px;width:100%;font-family:inherit}
+.insf .chk{display:flex;gap:10px;align-items:flex-start;font-size:15px;color:#4d5a52}.insf .chk input{width:20px;height:20px;flex:none;margin-top:2px}
+.btn.big{min-height:52px;font-size:18px}
+.hp{position:absolute!important;left:-9999px;width:1px;height:1px;opacity:0}
+.insok{padding:10px 0 18px}.insok .avbell{animation:none}.insok h2{margin:14px 0 6px;color:#1d6b47}
+.insc .linkbtn{display:inline-block;margin-top:14px;color:#1d6b47}
+@media(max-width:600px){.insf{grid-template-columns:1fr}.insc{margin:20px 12px;border-radius:18px}}
+.lins{margin:14px auto 0;display:flex}
 </style>
 <script>new MutationObserver(()=>{for(const c of document.querySelectorAll('.stack td:not([data-l])')){let i=0,p=c;while(p=p.previousElementSibling)i+=p.colSpan;c.dataset.l=c.closest('table').rows[0].cells[i]?.textContent||''}}).observe(document,{childList:true,subtree:true})</script>
 </head>
 <body>
+<div id="insPage" class="landing" hidden><div class="snow" aria-hidden="true"></div><div id="insBox"></div></div>
 <div id="landing" class="landing" hidden><div class="snow" aria-hidden="true"></div>
  <div class="lp"><span class="gorro" aria-hidden="true"></span>
   <div class="lp-art"><div class="dia" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i></div><img class="cat" src="catedral.jpg" alt="Ilustración de la Catedral de Pamplona"><div class="balls hang" aria-hidden="true"><span class="ball bw"></span><span class="ball by"></span><span class="ball br"></span></div></div>
@@ -777,6 +816,7 @@ input:focus,select:focus,textarea:focus{outline:none;border-color:#1d6b47!import
     <button class="rolebtn wine" data-rol="admin" type="button"><svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3 4 6v6c0 4.5 3.4 8 8 9 4.6-1 8-4.5 8-9V6z"/><path d="m9 12 2 2 4-4"/></svg><b>Administrador</b><small>Gestión del torneo</small></button>
     <button class="rolebtn navy" data-rol="part" type="button"><svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="8" r="4"/><path d="M4 21c1-4 4.2-6 8-6s7 2 8 6"/></svg><b>Participante</b><small>Consulta del torneo</small></button>
    </div>
+   <button class="btn y lins" id="lInsc" type="button" hidden>Inscribirme al relámpago</button>
    <button class="linkbtn" id="lDemo" type="button">Ver demo con datos de ejemplo</button>
   </div>
   <div class="lp-foot"><div class="rd" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i><i></i><i></i></div><img src="masse.png" alt="Massé Club de Billar"><div class="rd" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i><i></i><i></i></div></div>
@@ -1048,6 +1088,7 @@ function vInscritos(){
  const js=T.jug.slice().sort((a,b)=>a.nombre.localeCompare(b.nombre,'es')),nc=conf().length,bloq=T.grupos.length>0;
  let h=`<h2>Participantes</h2><p class="lead">${T.jug.length} inscritos · ${nc} confirmados para el sorteo${bloq?' · el sorteo ya está hecho: los cambios no mueven los grupos':''}</p>`;
  if(ADMIN){
+  h+=cardInscWeb();
   h+=`<div class="grid2" style="margin-bottom:18px"><div class="card"><h3>Importar desde Excel</h3>
   <p class="note">Sube un archivo <b>.xlsx</b> o <b>.csv</b> con una fila de encabezados: <b>Nombre completo</b>, Ciudad, Nacionalidad, Club, Promedio, Teléfono y, si quieres fijarlo a mano, Hándicap. Solo el nombre es obligatorio. Si un jugador ya está inscrito, sus datos se actualizan y no se duplica.</p>
   <div class="row"><label class="btn p" style="display:inline-flex;align-items:center">Subir Excel<input type="file" id="fimp" accept=".xlsx,.xls,.csv" hidden></label><button class="btn" id="bplant" type="button">Descargar plantilla</button></div></div>
@@ -1085,7 +1126,8 @@ function vSorteo(){
  if(!c.ng||!op.includes(c.ng))c.ng=op.includes(Math.ceil(n/c.tam))?Math.ceil(n/c.tam):op[0];
  let h=`<h2>Sorteo de grupos</h2><p class="lead">Sorteo tipo bingo: cada participante tiene una balota con su número y se sacan una a una del bombo. Cada balota va al siguiente grupo con cupo.</p>`;
  if(T.bingo)return h+vBingo();
- if(!ADMIN)return h+(T.grupos.length?`<div class="row" style="justify-content:space-between;margin-bottom:12px"><h3>Grupos sorteados</h3></div><div class="groups">${T.grupos.map((g,gi)=>cardGrupo(g,gi,false).replace(' class="reveal"','')).join('')}</div>`:`<div class="card empty"><div class="balls"><span class="ball bw"></span><span class="ball by"></span><span class="ball br"></span></div>El sorteo todavía no ha empezado. Cuando el administrador lo inicie, lo verás aquí en vivo.</div>`);
+ if(!ADMIN)return h+(T.grupos.length?`<div class="row" style="justify-content:space-between;margin-bottom:12px"><h3>Grupos sorteados</h3></div><div class="groups">${T.grupos.map((g,gi)=>cardGrupo(g,gi,false).replace(' class="reveal"','')).join('')}</div>`:`<div class="card empty"><div class="balls"><span class="ball bw"></span><span class="ball by"></span><span class="ball br"></span></div>El sorteo todavía no ha empezado. Cuando el administrador lo inicie, lo verás aquí en vivo.${notifEstado()==='default'?'<div class="row" style="justify-content:center;margin-top:14px"><button class="btn y" id="bnotif">Activar notificaciones</button></div>':notifEstado()==='granted'?'<p class="avok" style="justify-content:center">Notificaciones activadas en este dispositivo</p>':''}</div>`);
+ h+=cardAviso();
  if(n<4)return h+`<div class="card empty">Se necesitan al menos 4 jugadores confirmados para sortear. <a href="#participantes">Ir a participantes</a></div>`;
  const hay=T.pg.some(m=>m.hecho);
  h+=`<div class="card" style="margin-bottom:18px"><div class="fields">
@@ -1115,7 +1157,7 @@ function iniciarBingo(){
  if(c.cab==='marcados')seeds=ps.filter(j=>j.cab).sort((a,b)=>(b.prom||0)-(a.prom||0)).slice(0,g);
  seeds.forEach((j,i)=>grupos[i].ids.push(j.id));
  const sid=new Set(seeds.map(j=>j.id));
- T.bingo={num,rest:ps.filter(j=>!sid.has(j.id)).map(j=>j.id),sal:[],grupos,ptr:0,seeds:[...sid]};
+ T.bingo={num,rest:ps.filter(j=>!sid.has(j.id)).map(j=>j.id),sal:[],grupos,ptr:0,seeds:[...sid],t:Date.now()};
  VISTO=0;save();location.hash='sorteo';
 }
 function ubicar(b,id){
@@ -1141,7 +1183,7 @@ function confirmarBingo(){
  const b=T.bingo;if(!b||b.rest.length)return;
  T.grupos=b.grupos.map(({cap,...x})=>x);T.pg=[];T.llave=null;
  T.grupos.forEach((g,gi)=>rr(g.ids).forEach(m=>T.pg.push({id:uid(),g:gi,a:m.a,b:m.b,r:m.r,ca:0,cb:0,e:0,sa:0,sb:0,hecho:false})));
- delete T.bingo;save();location.hash='grupos';toast('Sorteo confirmado y partidas generadas.');
+ delete T.bingo;delete T.aviso;save();location.hash='grupos';toast('Sorteo confirmado y partidas generadas.');
 }
 function vBingo(){
  const b=T.bingo,N=b.rest.length+b.sal.length+b.seeds.length,last=b.sal[b.sal.length-1],gi=last?b.grupos.findIndex(g=>g.ids.includes(last)):-1;
@@ -1155,7 +1197,7 @@ function vBingo(){
  <div class="drum${SPIN?' spin':''}"><div class="cage"></div>${enBombo}${fin?'<span class="vacio">Bombo vacío</span>':''}</div>
  <div class="salida" aria-live="polite">${last?`<div class="bigb${nuevo?' pop':''}"><b>${b.num[last]}</b></div><div class="nm">${esc(nm(last))}</div><div class="gr">al <b>Grupo ${esc(b.grupos[gi].n)}</b> · Mesa ${b.grupos[gi].mesa}</div>`:`<div class="bigb off"><b>?</b></div><div class="gr">${ADMIN?'Listo para sacar la primera balota':'Esperando la primera balota…'}</div>`}</div>
  <p class="note">Salieron ${b.sal.length} de ${b.sal.length+b.rest.length} balotas${b.seeds.length?` · ${b.seeds.length} cabezas de grupo ya ubicadas`:''}</p>
- ${ADMIN?(fin?`<div class="row" style="justify-content:center"><button class="btn y" id="bbconf">Confirmar sorteo</button><button class="btn" id="bbrep">Repetir</button></div>`:`<div class="row" style="justify-content:center"><button class="drawbtn" id="bsacar"${SPIN?' disabled':''}><span class="ball br"></span>Sacar balota</button><button class="btn" id="bauto">${AUTO?'Pausar':'Sacar todas'}</button><button class="btn d" id="bbcancel">Cancelar</button></div>`):'<p class="note"><b>Sorteo en vivo.</b> Esta pantalla se actualiza sola.</p>'}
+ ${ADMIN?(fin?`<div class="row" style="justify-content:center"><button class="btn y" id="bbconf">Confirmar sorteo</button><button class="btn" id="bbrep">Repetir</button></div>`:`<div class="row" style="justify-content:center"><button class="drawbtn" id="bsacar"${SPIN?' disabled':''}><span class="ball br"></span>Sacar balota</button><button class="btn" id="bauto">${AUTO?'Pausar':'Sacar todas'}</button><button class="btn d" id="bbcancel">Cancelar</button></div>`):'<p class="note"><b>Sorteo en vivo.</b> Esta pantalla se actualiza sola.</p>'}${ADMIN?'<div class="row" style="justify-content:center;margin-top:8px"><button class="btn wa" id="bwa">Compartir sorteo en vivo por WhatsApp</button></div>':''}
  </div>
  <div class="card"><h3>Tablero de balotas</h3><p class="note" style="margin:2px 0 0">Cada número corresponde a un participante (orden alfabético).</p>
  <div class="tablero">${nums.map(([id,n])=>`<span class="tn${sal.has(id)?' on':''}${id===last?' last':''}${sd.has(id)?' cab':''}" title="${esc(nm(id))}">${n}</span>`).join('')}</div>
@@ -1350,6 +1392,112 @@ function bindPremios(){
   P.s.forEach((x,i)=>{x.v=n(f.querySelector(`[data-sv="${i}"]`).value);x.e=f.querySelector(`[data-se="${i}"]`).value.trim()});
   save();toast('Premiación guardada.')};
 }
+
+/* ---------- aviso del sorteo y notificaciones ---------- */
+const AV_TTL=6*3600e3;
+const enlaceSorteo=()=>location.origin+location.pathname+'#sorteo';
+function avisoVivo(){return T&&T.aviso&&!T.bingo&&Date.now()-T.aviso.t<AV_TTL?T.aviso:null}
+function faltaTxt(h){if(!h)return'';const[a,b]=h.split(':').map(Number),d=new Date();d.setHours(a,b,0,0);const m=Math.round((d-Date.now())/60000);return m>59?`· faltan ${Math.floor(m/60)} h ${m%60} min`:m>0?`· faltan ${m} min`:m>-30?'· ¡ya va a empezar!':''}
+function notifEstado(){try{return'Notification' in window?Notification.permission:'na'}catch(e){return'na'}}
+async function activarNotif(){try{const r=await Notification.requestPermission();toast(r==='granted'?'Notificaciones activadas. Te avisaremos cuando empiece el sorteo.':'El navegador no permitió las notificaciones.');render()}catch(e){toast('Este navegador no admite notificaciones.')}}
+function campana(){try{const A=new (window.AudioContext||window.webkitAudioContext)(),t=A.currentTime;[[880,0],[1175,.18],[1568,.36]].forEach(([f,d])=>{const o=A.createOscillator(),g=A.createGain();o.type='sine';o.frequency.value=f;g.gain.setValueAtTime(0,t+d);g.gain.linearRampToValueAtTime(.25,t+d+.02);g.gain.exponentialRampToValueAtTime(.001,t+d+.6);o.connect(g).connect(A.destination);o.start(t+d);o.stop(t+d+.65)})}catch(e){}}
+function avisar(tit,txt){
+ campana();try{navigator.vibrate&&navigator.vibrate([200,100,200])}catch(e){}
+ if(notifEstado()==='granted'){try{const n=new Notification(tit,{body:txt,icon:'logo-m.png',tag:'relampago-sorteo',renotify:true});n.onclick=()=>{window.focus();location.hash='sorteo';n.close()}}catch(e){}}
+ modal(`<div class="avm"><span class="avbell">${SV('<path d="M6 8a6 6 0 0 1 12 0c0 7 3 9 3 9H3s3-2 3-9"/><path d="M10.3 21a1.94 1.94 0 0 0 3.4 0"/>')}</span><h3>${esc(tit)}</h3><p>${esc(txt)}</p><div class="row" style="justify-content:center;margin-top:14px"><button class="btn" data-a="x">Cerrar</button><button class="btn y" id="avver">Ver sorteo en vivo</button></div>${notifEstado()==='default'?'<p class="note" style="margin-top:10px"><a href="#" id="avnot">Activar notificaciones en este dispositivo</a></p>':''}</div>`);
+ const v=$('#avver');if(v)v.onclick=()=>{close();location.hash='sorteo'};const a=$('#avnot');if(a)a.onclick=e=>{e.preventDefault();activarNotif()};
+}
+function revisaAviso(){
+ if(!T||ADMIN)return;let k=null,tit,txt;
+ if(T.bingo&&T.bingo.t&&Date.now()-T.bingo.t<3*3600e3){k='b:'+T.bingo.t;tit='¡El sorteo de grupos comenzó!';txt=`Las balotas ya están saliendo del bombo. Síguelo en vivo · ${T.nombre}.`}
+ else{const a=avisoVivo();if(a){k='a:'+a.t;tit='Se va a realizar el sorteo';txt=`${a.hora?'El sorteo de grupos será hoy a las '+a.hora:'El sorteo de grupos empezará en unos minutos'}${T.sede?' en '+T.sede:''}.${a.msg?' '+a.msg:''}`}}
+ if(!k)return;const key='relampago:av:'+T.id+':'+k;let ya=false;try{ya=localStorage.getItem(key)}catch(e){}
+ if(ya||(DEMO&&!AVDEMO))return;try{localStorage.setItem(key,'1')}catch(e){}setTimeout(()=>avisar(tit,txt),300);
+}
+let AVDEMO=false;
+setInterval(()=>{const e=$('#avcd'),a=avisoVivo();if(e&&a)e.textContent=faltaTxt(a.hora)},30000);
+function anunciar(){const h=$('#avh')?.value||'',m=$('#avm')?.value.trim()||'';T.aviso={t:Date.now(),hora:h,msg:m};AVDEMO=true;save();toast('Aviso publicado: los participantes con la app abierta reciben la notificación.')}
+function waAviso(){const a=T.aviso||{},h=$('#avh')?.value||a.hora||'',m=($('#avm')?.value??a.msg??'').trim();
+ const txt=`🎱 *${T.nombre}*\n${T.bingo?'¡El sorteo de grupos ya comenzó!':h?`El sorteo de grupos será hoy a las *${h}*`:'El sorteo de grupos va a comenzar'}${T.sede&&!T.bingo?' en '+T.sede:''}.${m?'\n'+m:''}\n\nSíguelo en vivo aquí 👉 ${enlaceSorteo()}`;
+ window.open('https://wa.me/?text='+encodeURIComponent(txt),'_blank','noopener')}
+function cardAviso(){const a=avisoVivo();return`<div class="card avc" style="margin-bottom:18px"><div class="row" style="gap:14px;align-items:flex-start"><span class="avbell sm">${SV('<path d="M6 8a6 6 0 0 1 12 0c0 7 3 9 3 9H3s3-2 3-9"/><path d="M10.3 21a1.94 1.94 0 0 0 3.4 0"/>')}</span><div style="flex:1;min-width:240px"><h3>Avisar a los participantes</h3><p class="note" style="margin:2px 0 12px">Al anunciarlo, quienes tengan el enlace abierto reciben una notificación con sonido y pueden seguir el sorteo en vivo. Para llegar a todos, envía también el aviso por WhatsApp con el enlace.</p>
+ <div class="fields"><label class="f">Hora del sorteo (opcional)<input type="time" id="avh" value="${a?.hora||''}"></label><label class="f">Mensaje adicional (opcional)<input type="text" id="avm" value="${esc(a?.msg||'')}" placeholder="Ej.: llegar 15 minutos antes"></label></div>
+ ${a?`<p class="avok">${SV('<path d="m5 12 5 5 9-10"/>')}Aviso publicado${a.hora?' para las '+a.hora:''} · ${new Date(a.t).toLocaleTimeString('es-CO',{hour:'numeric',minute:'2-digit'})}</p>`:''}
+ <div class="row" style="margin-top:12px"><button class="btn y" id="bavisa">${a?'Volver a avisar':'Anunciar sorteo'}</button><button class="btn wa" id="bwa">${SV('<path d="M3 21l1.7-5A8.5 8.5 0 1 1 8 19.3z"/><path d="M9 9.5c0 3 2.5 5.5 5.5 5.5l1-1.6-2-1-.8.8c-1-.4-1.6-1-2-2l.8-.8-1-2z"/>')}Avisar por WhatsApp</button>${a?'<button class="btn" id="bavx">Quitar aviso</button>':''}</div></div></div></div>`}
+
+/* ---------- inscripción por enlace ---------- */
+const enlaceInsc=()=>location.origin+location.pathname+'#inscripcion';
+function inscInfo(){if(DEMO||LOCAL)return T?{on:!!T.insOn,id:T.id,nombre:T.nombre,fecha:T.fecha,sede:T.sede,hora:T.hora}:null;return idx?.insc||null}
+const INSC={mem:[],cbs:new Set(),
+ modo(){return DEMO?'mem':LOCAL?'local':(typeof SB!=='undefined'&&SB)?'sb':'cl'},
+ ls(){try{return JSON.parse(localStorage.getItem('relampago:inscs'))||[]}catch(e){return[]}},
+ emit(){const all=this.modo()==='mem'?this.mem:this.ls();this.cbs.forEach(f=>f(all))},
+ async add(tid,d){const r={id:uid(),torneo:tid,data:d,t:Date.now()},m=this.modo();
+  if(m==='mem'){this.mem.push(r);this.emit();return}
+  if(m==='local'){const a=this.ls();a.push(r);localStorage.setItem('relampago:inscs',JSON.stringify(a));this.emit();return}
+  if(m==='sb'){const{error}=await SB.from('relampago_inscripciones').insert({torneo:tid,data:d});if(error)throw error;return}
+  const u=await user?.id?.();if(!u)throw new Error('sin cuenta');await db.doc('inscripciones/'+u).set({torneo:tid,data:d,t:Date.now()})},
+ async del(id){const m=this.modo();
+  if(m==='mem'){this.mem=this.mem.filter(x=>x.id!==id);this.emit();return}
+  if(m==='local'){localStorage.setItem('relampago:inscs',JSON.stringify(this.ls().filter(x=>x.id!==id)));this.emit();return}
+  if(m==='sb'){const{error}=await SB.from('relampago_inscripciones').delete().eq('id',id);if(error)throw error;return}
+  await db.doc('inscripciones/'+id).delete()},
+ watch(tid,cb){const m=this.modo();
+  if(m==='mem'||m==='local'){const f=all=>cb(all.filter(x=>x.torneo===tid));this.cbs.add(f);this.emit();return()=>this.cbs.delete(f)}
+  if(m==='sb'){let vivo=true;const leer=async()=>{const{data,error}=await SB.from('relampago_inscripciones').select('id,torneo,data,created_at').eq('torneo',tid).order('created_at');if(!error&&vivo)cb(data.map(r=>({id:r.id,torneo:r.torneo,data:r.data,t:Date.parse(r.created_at)})))};leer();
+   const ch=SB.channel('insc-'+tid+'-'+Math.random().toString(36).slice(2,7)).on('postgres_changes',{event:'*',schema:'public',table:'relampago_inscripciones',filter:'torneo=eq.'+tid},()=>leer()).subscribe();
+   const poll=setInterval(()=>{if(document.visibilityState==='visible')leer()},30000);return()=>{vivo=false;clearInterval(poll);SB.removeChannel(ch)}}
+  if(!db)return()=>{};try{return db.collection('inscripciones').where('torneo','==',tid).onSnapshot(qs=>cb(qs.docs.map(d=>({id:d.id,...d.data()}))),()=>{})}catch(e){return()=>{}}}
+};
+let PEND=[],INSW=null,INSWID=null,INSOK=null;
+function watchInsc(){const id=ADMIN&&T?T.id+(DEMO?':d':''):null;if(id===INSWID)return;if(INSW){INSW();INSW=null}PEND=[];INSWID=id;if(id)INSW=INSC.watch(T.id,l=>{const k=JSON.stringify(l.map(x=>x.id));const cambio=k!==JSON.stringify(PEND.map(x=>x.id));const nuevos=l.length>PEND.length&&PEND!==null;PEND=l.slice().sort((a,b)=>(a.t||0)-(b.t||0));if(cambio){if(nuevos&&INSOK)toast('Nueva inscripción recibida: '+(l[l.length-1]?.data?.nombre||''));INSOK=true;render()}})}
+async function toggleInsc(){T.insOn=!T.insOn;save();if(!DEMO&&!LOCAL){try{await saveIdx({...(idx||{actual:T.id,lista:[]}),insc:{on:T.insOn,id:T.id,nombre:T.nombre,fecha:T.fecha,sede:T.sede,hora:T.hora||''}})}catch(e){toast('No se pudo actualizar el estado de las inscripciones.')}}toast(T.insOn?'Inscripciones abiertas: comparte el enlace.':'Inscripciones cerradas.')}
+function aceptarInsc(r){const d=r.data||{};const n=String(d.nombre||'').trim();if(!n)return;let j=T.jug.find(x=>norm(x.nombre)===norm(n));const p=parseFloat(String(d.prom??'').replace(',','.'));
+ if(j)Object.assign(j,{ciudad:d.ciudad||j.ciudad,nac:d.nac||j.nac,club:d.club||j.club,tel:d.tel||j.tel,prom:isFinite(p)?p:j.prom,ok:true});
+ else T.jug.push({id:uid(),nombre:n,ciudad:d.ciudad||'',nac:d.nac||'Colombia',club:d.club||'',prom:isFinite(p)?p:null,tel:d.tel||'',ok:true,cab:false,web:true});return j?'act':'nuevo'}
+async function procesarInsc(ids,aceptar){const rs=PEND.filter(r=>ids.includes(r.id));if(aceptar){rs.forEach(aceptarInsc);save()}for(const r of rs){try{await INSC.del(r.id)}catch(e){}}toast(aceptar?(rs.length>1?`${rs.length} inscripciones aceptadas.`:'Inscripción aceptada.'):'Solicitud rechazada.')}
+function waInsc(){const txt=`🎱 *${T.nombre}*\n📅 ${fmtF(T.fecha)}${T.hora?' · '+T.hora:''}\n📍 ${T.sede||'Massé Club de Billar'}\n\n¡Ya están abiertas las inscripciones! Regístrate aquí 👉 ${enlaceInsc()}`;window.open('https://wa.me/?text='+encodeURIComponent(txt),'_blank','noopener')}
+function cardInscWeb(){
+ const on=!!T.insOn,lk=enlaceInsc();
+ return`<div class="card insw${on?' on':''}" style="margin-bottom:18px"><div class="row" style="justify-content:space-between;align-items:flex-start;gap:12px">
+ <div><h3>Inscripción por enlace <span class="stp ${on?'ok':''}">${on?'Abiertas':'Cerradas'}</span></h3><p class="note" style="margin:4px 0 0">Comparte el enlace: cada jugador llena sus datos y su solicitud aparece aquí para que la aceptes. Al aceptarla entra a la lista como confirmado.</p></div>
+ <button class="btn ${on?'':'y'}" id="binsOn">${on?'Cerrar inscripciones':'Abrir inscripciones'}</button></div>
+ <div class="lkbox"><input type="text" readonly value="${esc(lk)}" id="inslk"><button class="btn" id="binsCp">Copiar enlace</button><button class="btn wa" id="binsWa">Compartir por WhatsApp</button><a class="btn" href="#inscripcion">Ver formulario</a></div>
+ ${PEND.length?`<div class="pend"><div class="row" style="justify-content:space-between"><h4>Solicitudes pendientes <span class="cnt">${PEND.length}</span></h4><button class="btn y" id="binsAll">Aceptar todas</button></div>
+ <div class="scroll"><table class="gtb"><thead><tr><th>Jugador</th><th>Celular</th><th>Ciudad</th><th>Club</th><th class="n">Prom.</th><th>Recibida</th><th></th></tr></thead><tbody>${PEND.map(r=>{const d=r.data||{},dup=T.jug.some(x=>norm(x.nombre)===norm(d.nombre||''));return`<tr><td><div class="gn">${bandera(d.nac)}<span><b>${esc(d.nombre||'—')}</b>${dup?'<small>Ya estaba inscrito: se actualizan sus datos</small>':''}</span></div></td><td>${esc(d.tel||'—')}</td><td>${esc(d.ciudad||'—')}</td><td>${esc(d.club||'—')}</td><td class="n">${d.prom?esc(d.prom):'—'}</td><td>${r.t?new Date(r.t).toLocaleString('es-CO',{day:'numeric',month:'short',hour:'numeric',minute:'2-digit'}):''}</td><td class="n" style="white-space:nowrap"><button class="btn sm y" data-iok="${esc(r.id)}">Aceptar</button> <button class="btn sm" data-ino="${esc(r.id)}">Rechazar</button></td></tr>`}).join('')}</tbody></table></div></div>`:`<p class="note" style="margin:12px 0 0">${on?'Aún no llegan solicitudes. Aparecerán aquí en vivo.':'Abre las inscripciones para empezar a recibir solicitudes.'}</p>`}
+ </div>`;
+}
+function vInscPublica(){
+ const I=inscInfo(),logo='<img src="logo-m.png" alt="" class="inslogo">';
+ const back=`<a class="linkbtn" href="#">Volver al torneo</a>`;
+ if(idx===undefined&&!DEMO&&!LOCAL)return`<div class="insc">${logo}<p class="note">Cargando…</p></div>`;
+ if(!I||!I.on)return`<div class="insc">${logo}<h1>Inscripciones <span class="xm">cerradas</span></h1><p class="lead">En este momento no hay inscripciones abiertas para el relámpago. Consulta con el organizador.</p>${back}</div>`;
+ let ya=null;try{ya=localStorage.getItem('relampago:insc:'+I.id)}catch(e){}
+ const head=`${logo}<span class="eyb">Inscripción</span><h1>${esc(I.nombre||'Torneo Relámpago Navideño')}</h1><div class="insmeta"><span>${SV(IC.cal)}${esc(fmtF(I.fecha||hoy()))}${I.hora?' · '+esc(I.hora):''}</span><span>${SV('<path d="M12 21s-7-6.2-7-11.5A7 7 0 0 1 19 9.5C19 14.8 12 21 12 21z"/><circle cx="12" cy="9.5" r="2.5"/>')}${esc(I.sede||'Massé Club de Billar')}</span></div>`;
+ if(ya)return`<div class="insc">${head}<div class="insok"><span class="avbell">${SV('<path d="m5 12 5 5 9-10"/>')}</span><h2>¡Inscripción enviada!</h2><p><b>${esc(ya)}</b>, el organizador revisará tu solicitud y te confirmará en la lista de participantes.</p></div><div class="row" style="justify-content:center;gap:10px"><button class="btn" id="insOtra">Inscribir a otro jugador</button>${back}</div></div>`;
+ return`<div class="insc">${head}<form id="finsc" class="insf" autocomplete="on">
+ <label class="f full">Nombre completo *<input type="text" id="iN" required minlength="5" maxlength="80" autocomplete="name" placeholder="Nombres y apellidos"></label>
+ <label class="f">Celular / WhatsApp *<input type="tel" id="iT" required inputmode="tel" maxlength="20" autocomplete="tel" placeholder="300 123 4567"></label>
+ <label class="f">Ciudad<input type="text" id="iC" maxlength="40" value="Pamplona"></label>
+ <label class="f">Nacionalidad<input type="text" id="iP" maxlength="30" value="Colombia"></label>
+ <label class="f">Club<input type="text" id="iK" maxlength="50" placeholder="Opcional"></label>
+ <label class="f">Promedio (si lo conoces)<input type="text" id="iA" inputmode="decimal" maxlength="6" placeholder="Ej.: 0,650"></label>
+ <input type="text" id="iH" tabindex="-1" autocomplete="off" class="hp" aria-hidden="true">
+ <label class="chk full"><input type="checkbox" id="iOk" required>Acepto que mis datos se usen solo para organizar el torneo.</label>
+ <p class="note full" id="iErr" style="color:var(--red);margin:0"></p>
+ <button class="btn y full big" id="iSend">Enviar inscripción</button></form><div style="text-align:center">${back}</div></div>`;
+}
+function bindInscPublica(){
+ const o=$('#insOtra');if(o)o.onclick=()=>{try{localStorage.removeItem('relampago:insc:'+inscInfo().id)}catch(e){}render()};
+ const f=$('#finsc');if(!f)return;
+ f.onsubmit=async e=>{e.preventDefault();const I=inscInfo();if(!I?.on)return;if($('#iH').value)return;
+  const n=$('#iN').value.trim().replace(/\s+/g,' '),t=$('#iT').value.trim();
+  if(n.split(' ').length<2){$('#iErr').textContent='Escribe tu nombre y apellido.';return}
+  if(t.replace(/\D/g,'').length<7){$('#iErr').textContent='Revisa el número de celular.';return}
+  $('#iSend').disabled=true;$('#iErr').textContent='';
+  try{await INSC.add(I.id,{nombre:n,tel:t,ciudad:$('#iC').value.trim(),nac:$('#iP').value.trim(),club:$('#iK').value.trim(),prom:$('#iA').value.trim()});try{localStorage.setItem('relampago:insc:'+I.id,n)}catch(e){}render();window.scrollTo(0,0)}
+  catch(err){$('#iSend').disabled=false;$('#iErr').textContent=/sin cuenta/.test(err?.message||'')?'Para inscribirte aquí necesitas iniciar sesión.':'No se pudo enviar. Revisa la conexión e inténtalo de nuevo.'}};
+}
 /* ---------- roles y navegación ---------- */
 const SV=p=>`<svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">${p}</svg>`;
 const IC={home:'<path d="M3 10.5 12 3l9 7.5V21H3z"/><path d="M9 21v-7h6v7"/>',users:'<circle cx="9" cy="8" r="3.5"/><path d="M2.5 20c.8-3.6 3.4-5.5 6.5-5.5s5.7 1.9 6.5 5.5"/><path d="M16 4.8a3.3 3.3 0 0 1 0 6.4M18 14.8c2 .7 3.2 2.5 3.6 5.2"/>',balls:'<circle cx="7" cy="16" r="4"/><circle cx="17" cy="16" r="4"/><circle cx="12" cy="7" r="4"/>',grid:'<rect x="3" y="3" width="7" height="7" rx="1"/><rect x="14" y="3" width="7" height="7" rx="1"/><rect x="3" y="14" width="7" height="7" rx="1"/><rect x="14" y="14" width="7" height="7" rx="1"/>',clip:'<rect x="5" y="4" width="14" height="17" rx="2"/><path d="M9 4V3h6v1M9 10h6M9 14h6M9 18h3"/>',trophy:'<path d="M8 4h8v5a4 4 0 0 1-8 0z"/><path d="M8 6H4v1a3 3 0 0 0 4 3M16 6h4v1a3 3 0 0 1-4 3M12 13v4M8 21h8M9 17h6"/>',chart:'<path d="M4 20V10M10 20V4M16 20v-7M22 20H2"/>',cal:'<rect x="3" y="5" width="18" height="16" rx="2"/><path d="M3 10h18M8 3v4M16 3v4"/>',gear:'<circle cx="12" cy="12" r="3"/><path d="M12 2v3M12 19v3M2 12h3M19 12h3M4.9 4.9 7 7M17 17l2.1 2.1M4.9 19.1 7 17M17 7l2.1-2.1"/>',shield:'<path d="M12 3 4 6v6c0 4.5 3.4 8 8 9 4.6-1 8-4.5 8-9V6z"/><path d="m9 12 2 2 4-4"/>',user:'<circle cx="12" cy="8" r="4"/><path d="M4 21c1-4 4.2-6 8-6s7 2 8 6"/>',menu:'<path d="M4 6h16M4 12h16M4 18h16"/>',medal:'<path d="M7.5 2h3.5l2 5M16.5 2H13l-1.2 3"/><circle cx="12" cy="15" r="6.5"/><path d="m12 11.6 1 2.1 2.3.3-1.65 1.6.4 2.3L12 16.8l-2.05 1.1.4-2.3L8.7 14l2.3-.3z"/>'};
@@ -1518,9 +1666,11 @@ function borrarTodo(){
 }
 /* ---------- render ---------- */
 function render(){
+ if(location.hash==='#inscripcion'){$('#insPage').hidden=false;$('#landing').hidden=true;$('#app').hidden=true;$('#insBox').innerHTML=vInscPublica();bindInscPublica();return}
+ $('#insPage').hidden=true;
  const land=!DEMO&&!ROL;
  $('#landing').hidden=!land;$('#app').hidden=land;
- if(land){$('#lFecha').textContent=T?fmtF(T.fecha).replace(/ de \d{4}$/,''):'Un día a la semana';$('#lFecha2').textContent=T?'Jornada de esta semana':'Jornada semanal';$('#lDemo').hidden=false;return}
+ if(land){$('#lFecha').textContent=T?fmtF(T.fecha).replace(/ de \d{4}$/,''):'Un día a la semana';$('#lFecha2').textContent=T?'Jornada de esta semana':'Jornada semanal';$('#lDemo').hidden=false;$('#lInsc').hidden=!inscInfo()?.on;return}
  const vis=NAV.filter(n=>!n[3]||ADMIN).map(n=>n[0]);
  let tab=location.hash.slice(1);if(!vis.includes(tab))tab='inicio';
  const link=(n,cls)=>`<a class="${cls}${n[3]?' adm':''}" href="#${n[0]}"${n[0]===tab?' aria-current="page"':''}>${SV(IC[n[2]])}${n[1]}${n[3]&&cls?'<span class="tag">Admin</span>':''}</a>`;
@@ -1535,6 +1685,7 @@ function render(){
  $('#sFecha').textContent=`Navidad ${(T?.fecha||'2026').slice(0,4)} · ${T?.ciudad||'Pamplona'}`;
  $('#banner').innerHTML=DEMO?'<div class="banner row" style="justify-content:space-between"><span>Estás viendo un <b>demo</b> con 24 jugadores de ejemplo y resultados simulados. Cambia entre administrador y participante en el menú; nada se guarda.</span><button class="btn" data-salir>Salir del demo</button></div>':LOCAL?'<div class="banner">Modo de prueba: los datos se guardan solo en este navegador. Abre la app desde su enlace publicado para que los jugadores vean los resultados en vivo.</div>':(viewId&&idx&&viewId!==idx.actual?`<div class="banner">Estás viendo una jornada anterior. <a href="#inicio" id="bactual">Volver a la actual</a></div>`:'');
  if(T&&T.bingo&&tab!=='sorteo'){const b=T.bingo;$('#banner').insertAdjacentHTML('beforeend',`<div class="banner row"><span><b>Sorteo de grupos en vivo:</b> ${b.sal.length} de ${b.rest.length+b.sal.length} balotas.</span><a class="btn" href="#sorteo">Ver sorteo</a></div>`)}
+ {const a=avisoVivo();if(a&&tab!=='sorteo')$('#banner').insertAdjacentHTML('beforeend',`<div class="banner av"><span class="avbell">${SV('<path d="M6 8a6 6 0 0 1 12 0c0 7 3 9 3 9H3s3-2 3-9"/><path d="M10.3 21a1.94 1.94 0 0 0 3.4 0"/>')}</span><span><b>Sorteo de grupos anunciado</b>${a.hora?' · hoy a las '+a.hora:''} <span id="avcd">${faltaTxt(a.hora)}</span></span><span class="sp"></span>${!ADMIN&&notifEstado()==='default'?'<button class="btn" id="bnotif2">Activar notificaciones</button>':''}<a class="btn y" href="#sorteo">Ver sorteo</a></div>`)}
  const v=$('#view');
  if(!T){
   v.innerHTML=idx===undefined?'<div class="card empty">Cargando…</div>':`<div class="card empty"><div class="balls"><span class="ball bw"></span><span class="ball by"></span><span class="ball br"></span></div>${ADMIN?'Crea la primera jornada del relámpago para empezar a inscribir participantes.<div class="row" style="justify-content:center;margin-top:14px"><button class="btn y" id="bnew0">Crear la jornada de hoy</button></div>':'Todavía no se ha publicado ninguna jornada. Vuelve más tarde.'}</div>`;
@@ -1542,7 +1693,7 @@ function render(){
  }
  if(!ADMIN&&idx&&idx.publico===false&&!(typeof SESION!=='undefined'&&SESION)&&!DEMO){v.innerHTML=`<div class="card empty"><div class="balls"><span class="ball bw"></span><span class="ball by"></span><span class="ball br"></span></div><b>Consulta privada.</b><br>El organizador limitó la consulta del torneo a personas con cuenta.${typeof SB!=='undefined'&&SB?'<div class="row" style="justify-content:center;margin-top:14px"><button class="btn p" id="bpriv">Iniciar sesión</button></div>':''}</div>`;bind();const bp=$('#bpriv');if(bp)bp.onclick=()=>loginAdmin('part');return}
  const V={inicio:vInicio,participantes:vInscritos,sorteo:vSorteo,grupos:vGrupos,resultados:vResultados,llave:vLlave,premiacion:vPremios,estadisticas:vEstad,jornadas:vJornadas,configuracion:vConfig};
- v.innerHTML='<div class="vwrap"><span class="gorro" aria-hidden="true"></span>'+V[tab]()+'</div>';{const h=v.querySelector('.vwrap h2');const n=NAV.find(x=>x[0]===tab);if(h&&n){h.classList.add('vh');h.innerHTML=`<span class="hx">${SV(IC[n[2]])}</span><span class="vt"><small>Relámpago Navideño</small><span>${h.innerHTML}</span></span>`}}bind();if(tab==='resultados')filtraRes();if(tab==='llave')bindBk();if(tab==='premiacion')bindPremios();revisaCampeon();
+ v.innerHTML='<div class="vwrap"><span class="gorro" aria-hidden="true"></span>'+V[tab]()+'</div>';{const h=v.querySelector('.vwrap h2');const n=NAV.find(x=>x[0]===tab);if(h&&n){h.classList.add('vh');h.innerHTML=`<span class="hx">${SV(IC[n[2]])}</span><span class="vt"><small>Relámpago Navideño</small><span>${h.innerHTML}</span></span>`}}bind();if(tab==='resultados')filtraRes();if(tab==='llave')bindBk();if(tab==='premiacion')bindPremios();revisaCampeon();revisaAviso();watchInsc();
 }
 function bind(){
  const on=(s,ev,f)=>{const e=$(s);if(e)e[ev]=f};
@@ -1576,7 +1727,10 @@ function bind(){
  document.querySelectorAll('input[name=cng]').forEach(r=>r.onchange=()=>{T.cfg.ng=+r.value;save()});
  const go=()=>{if(conf().length<4){toast('Se necesitan al menos 4 jugadores confirmados.');location.hash='participantes';return}animarSorteo(sortear())};
  on('#bsort','onclick',()=>{if(conf().length<4){toast('Se necesitan al menos 4 jugadores confirmados.');location.hash='participantes';return}T.pg.some(m=>m.hecho)?ask('Un sorteo nuevo borra los resultados anotados al confirmarlo. ¿Continuar?',iniciarBingo,'Empezar sorteo'):iniciarBingo()});
- on('#bsacar','onclick',()=>sacarBalota());on('#bauto','onclick',()=>{AUTO?(pararAuto(),render()):autoBingo()});
+ on('#bsacar','onclick',()=>sacarBalota());
+ on('#binsOn','onclick',toggleInsc);on('#binsWa','onclick',waInsc);on('#binsCp','onclick',()=>copy(enlaceInsc()));on('#binsAll','onclick',()=>procesarInsc(PEND.map(r=>r.id),true));
+ document.querySelectorAll('[data-iok]').forEach(b=>b.onclick=()=>procesarInsc([b.dataset.iok],true));document.querySelectorAll('[data-ino]').forEach(b=>b.onclick=()=>ask('¿Rechazar esta solicitud de inscripción?',()=>procesarInsc([b.dataset.ino],false),'Rechazar'));
+ on('#bavisa','onclick',anunciar);on('#bwa','onclick',waAviso);on('#bavx','onclick',()=>{delete T.aviso;save();toast('Aviso retirado.')});on('#bnotif','onclick',activarNotif);on('#bnotif2','onclick',activarNotif);on('#bauto','onclick',()=>{AUTO?(pararAuto(),render()):autoBingo()});
  on('#bbcancel','onclick',()=>ask('¿Cancelar el sorteo en curso? Las balotas sacadas se pierden.',()=>{pararAuto();delete T.bingo;save()},'Cancelar sorteo'));
  on('#bbconf','onclick',confirmarBingo);on('#bbrep','onclick',()=>ask('¿Repetir el sorteo desde cero?',iniciarBingo,'Repetir'));
  on('#bcopyg','onclick',()=>copy(`TORNEO RELÁMPAGO NAVIDEÑO · 3 BANDAS\n${T.sede} · ${fmtF(T.fecha)}\n${distTxt(T.cfg.gCar,T.cfg.gEnt)}\n\n`+T.grupos.map(g=>`GRUPO ${g.n} · Mesa ${g.mesa}${g.turno>1?' (turno '+g.turno+')':''}\n`+g.ids.map((id,i)=>`${i+1}. ${nm(id)}`).join('\n')).join('\n\n')));
@@ -1610,7 +1764,7 @@ $('#tMenu').onclick=()=>$('#sheet').classList.add('on');
 document.addEventListener('keydown',e=>{if(e.key==='Escape'){close();$('#sheet').classList.remove('on')}});
 addEventListener('hashchange',()=>{render();window.scrollTo(0,0)});
 document.querySelectorAll('[data-rol]').forEach(b=>b.onclick=()=>elegirRol(b.dataset.rol));
-$('#lDemo').onclick=verDemo;
+$('#lDemo').onclick=verDemo;$('#lInsc').onclick=()=>{location.hash='inscripcion'};
 
 async function plantilla(){
  try{const d=await getDownloads();if(!d){toast('La plantilla se descarga desde el enlace publicado de la app.');return}
