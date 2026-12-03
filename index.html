@@ -793,6 +793,70 @@ input:focus,select:focus,textarea:focus{outline:none;border-color:#1d6b47!import
 .insc .linkbtn{display:inline-block;margin-top:14px;color:#1d6b47}
 @media(max-width:600px){.insf{grid-template-columns:1fr}.insc{margin:20px 12px;border-radius:18px}}
 .lins{margin:14px auto 0;display:flex}
+
+/* ===== panel lateral futurista ===== */
+@property --rg{syntax:"<angle>";inherits:false;initial-value:0deg}
+.side{background:
+ radial-gradient(420px 260px at -10% -5%,#2a8a6255,transparent 70%),
+ radial-gradient(380px 300px at 120% 105%,#c9a22722,transparent 70%),
+ linear-gradient(#ffffff06 1px,transparent 1px) 0 0/22px 22px,
+ linear-gradient(90deg,#ffffff06 1px,transparent 1px) 0 0/22px 22px,
+ linear-gradient(180deg,#0e3a2b 0%,#0a2b20 55%,#071f17 100%)!important;
+ box-shadow:inset -1px 0 0 #c9a22740,6px 0 24px -12px #0009!important;overflow:hidden}
+.side::after{content:"";position:absolute;right:0;top:-30%;width:2px;height:30%;background:linear-gradient(transparent,#f3dc9a,transparent);filter:drop-shadow(0 0 6px #f3dc9a);animation:edge 6s linear infinite;pointer-events:none}
+@keyframes edge{to{top:100%}}
+.side>*{position:relative;z-index:1}
+/* marca */
+.sbrand{padding:22px 18px 14px!important}
+.sbrand img{width:50px!important;height:50px!important;padding:3px;box-sizing:border-box;background:conic-gradient(from var(--rg),#f3dc9a,#c9a227 25%,#1d6b47 50%,#c9a227 75%,#f3dc9a);box-shadow:0 0 14px #c9a22766,0 4px 10px #0006!important;animation:rg 8s linear infinite}
+@keyframes rg{to{--rg:360deg}}
+.sbrand b{font-size:19px!important;background:linear-gradient(90deg,#fff,#f3e7c4);-webkit-background-clip:text;background-clip:text;color:transparent!important;text-shadow:none}
+.sbrand small{font-size:11.5px!important;letter-spacing:.18em;text-transform:uppercase;color:#e2c25a!important;margin-top:4px!important}
+/* riel */
+.srail{border:0!important;position:relative;margin:2px 18px 8px!important;padding:9px 4px!important}
+.srail::before,.srail::after{content:"";position:absolute;left:0;right:0;height:1px;background:linear-gradient(90deg,transparent,#c9a22799,transparent)}
+.srail::before{top:0}.srail::after{bottom:0}
+.srail i{background:#f3dc9a!important;opacity:1!important;width:5px!important;height:5px!important;box-shadow:0 0 6px #f3dc9a}
+.srail i:nth-child(odd){opacity:.45!important;box-shadow:none}
+/* grupos */
+.snav{padding:0 10px!important}
+.sgrp{margin-top:14px!important;gap:3px!important}
+.sgl{display:flex!important;align-items:center;gap:8px;font-size:10.5px!important;letter-spacing:.24em!important;color:#7fb79c!important;padding:0 8px 6px!important}
+.sgl::before{content:"";width:6px;height:6px;border:1px solid #e2c25a;transform:rotate(45deg);flex:none}
+.sgl::after{content:"";flex:1;height:1px;background:linear-gradient(90deg,#7fb79c55,transparent)}
+/* enlaces */
+.nl{padding:7px 10px!important;border-radius:12px!important;border:1px solid transparent;color:#cfe0d6!important;transition:background .2s,border-color .2s,transform .2s,color .2s;font-size:16px!important}
+.nl .ic{box-sizing:content-box!important;width:17px!important;height:17px!important;padding:7px!important;flex:none;color:#bfe6d1!important;background:linear-gradient(160deg,#ffffff14,#ffffff05)!important;clip-path:polygon(50% 0,100% 25%,100% 75%,50% 100%,0 75%,0 25%);border-radius:0!important;box-shadow:none!important;opacity:1!important;transition:background .2s,color .2s}
+.nl:hover{background:linear-gradient(90deg,#ffffff10,transparent)!important;border-color:#ffffff14;color:#fff!important;transform:translateX(3px)}
+.nl:hover .ic{color:#f3dc9a!important;background:linear-gradient(160deg,#c9a22740,#ffffff08)!important}
+.nl[aria-current]{background:linear-gradient(90deg,#c9a22738,#1d6b4722 60%,transparent)!important;border-color:#e2c25a66!important;color:#fff!important;font-weight:700;box-shadow:0 0 18px -6px #e2c25a88,inset 0 0 12px #c9a2271a!important}
+.nl[aria-current]::before{content:"";position:absolute;left:-10px;top:18%;bottom:18%;width:3px;border-radius:0 3px 3px 0;background:#f3dc9a;box-shadow:0 0 10px #f3dc9a,0 0 2px #fff}
+.nl[aria-current]::after{content:"";position:absolute;right:12px;top:50%;width:6px;height:6px;margin-top:-3px;border-radius:50%;background:#5fe0a0;box-shadow:0 0 8px #5fe0a0;animation:blink 1.6s infinite}
+.nl[aria-current] .ic{color:#0f3d2d!important;background:linear-gradient(160deg,#fff1c4,#d6ad45 60%,#a07a1c)!important;filter:drop-shadow(0 0 6px #e2c25a88)}
+/* tarjeta de usuario */
+.ubox{position:relative;margin:10px 12px 14px!important;padding:12px!important;border-radius:16px!important;border:1px solid transparent!important;
+ background:linear-gradient(#0d3628f0,#0a2b20f0) padding-box,linear-gradient(150deg,#e2c25a88,#ffffff10 40%,#ffffff10 60%,#5fe0a055) border-box!important;box-shadow:0 10px 24px -10px #000a,inset 0 1px 0 #ffffff12}
+.ubox::before{content:"";position:absolute;inset:6px;pointer-events:none;background:
+ linear-gradient(#e2c25a,#e2c25a) top left/10px 1px no-repeat,linear-gradient(#e2c25a,#e2c25a) top left/1px 10px no-repeat,
+ linear-gradient(#e2c25a,#e2c25a) bottom right/10px 1px no-repeat,linear-gradient(#e2c25a,#e2c25a) bottom right/1px 10px no-repeat;opacity:.8}
+.ubox .who .av{width:40px!important;height:40px!important;padding:2px;box-sizing:border-box;background:conic-gradient(from var(--rg),#f3dc9a,#1d6b47,#f3dc9a)!important;box-shadow:0 0 10px #c9a22755!important;animation:rg 6s linear infinite}
+.ubox .who .av .ic{width:100%!important;height:100%!important;box-sizing:border-box!important;padding:7px!important;border-radius:50%!important;background:#0b2e22!important;color:#f3dc9a!important}
+.ubox .who b{font-size:15px!important;letter-spacing:.02em}
+.ubox .who small{color:#7fb79c!important;font-family:ui-monospace,Menlo,monospace;font-size:11px!important;letter-spacing:.02em}
+.ubox .uacts{display:grid;gap:4px;border-top:1px solid #ffffff12;padding-top:8px}
+.ubox .ua{border:1px solid transparent!important;border-radius:10px!important;color:#cfe0d6!important;transition:background .2s,border-color .2s,color .2s}
+.ubox .ua:hover{background:linear-gradient(90deg,#c9a22722,transparent)!important;border-color:#e2c25a44!important;color:#fff!important}
+.ubox .ua .ic{color:#e2c25a!important}
+.ubox .ua:last-child:hover{background:linear-gradient(90deg,#a3162a33,transparent)!important;border-color:#e0465066!important}
+.ubox .ua:last-child:hover .ic{color:#ff8b8b!important}
+@media(prefers-reduced-motion:reduce){.side::after,.sbrand img,.ubox .who .av,.nl[aria-current]::after{animation:none}}
+.sbrand b{font-size:17px!important}.sbrand small{font-size:10.5px!important;letter-spacing:.12em}
+.sbrand>div{min-width:0}
+.snav{flex:1 1 auto;min-height:0;overflow-y:auto;scrollbar-width:thin;scrollbar-color:#c9a22755 transparent}
+.nl{padding:5px 10px!important}.sgrp{margin-top:10px!important}
+.ubox{flex:none}
+#uBox2 .who b{color:#fff!important}#uBox2 .who small{color:#7fb79c!important}
+#uBox2 .ua{background:transparent!important;color:#cfe0d6!important}#uBox2 .ua .ic{color:#e2c25a!important}
 </style>
 <script>new MutationObserver(()=>{for(const c of document.querySelectorAll('.stack td:not([data-l])')){let i=0,p=c;while(p=p.previousElementSibling)i+=p.colSpan;c.dataset.l=c.closest('table').rows[0].cells[i]?.textContent||''}}).observe(document,{childList:true,subtree:true})</script>
 </head>
