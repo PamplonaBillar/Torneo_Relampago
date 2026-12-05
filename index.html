@@ -926,6 +926,7 @@ input:focus,select:focus,textarea:focus{outline:none;border-color:#1d6b47!import
 .compprev{display:flex;gap:12px;align-items:center;margin-top:10px;padding:10px;border-radius:12px;background:#fff;border:1px solid #1d6b4733}
 .compprev img{width:74px;height:96px;object-fit:cover;border-radius:8px;box-shadow:0 0 0 1px var(--line)}.compprev div{display:grid;gap:2px}.compprev b{color:#1d6b47}
 .compprev .linkbtn{justify-self:start;padding:0;margin:0;min-height:0}
+div.f{display:grid;gap:5px;font-size:14px;color:var(--mute);font-weight:700}div.f .note{font-weight:400}div.f .row{font-weight:400}
 </style>
 <script>new MutationObserver(()=>{for(const c of document.querySelectorAll('.stack td:not([data-l])')){let i=0,p=c;while(p=p.previousElementSibling)i+=p.colSpan;c.dataset.l=c.closest('table').rows[0].cells[i]?.textContent||''}}).observe(document,{childList:true,subtree:true})</script>
 </head>
@@ -1228,7 +1229,7 @@ function vInscritos(){
   <div class="card"><h3>Agregar a mano</h3><form id="fadd" class="fields" style="margin-top:10px">
   <label class="f" style="grid-column:1/-1">Nombre completo<input type="text" id="an" required></label>
   <label class="f">Ciudad<input type="text" id="ac" value="Pamplona"></label><label class="f">Nacionalidad<input type="text" id="aN" value="Colombia"></label>
-  <label class="f">Club<input type="text" id="aC"></label><label class="f">Promedio<input type="text" inputmode="decimal" id="aP" placeholder="0,650"></label>
+  <label class="f">Club<input type="text" id="aC"></label><label class="f">Teléfono<input type="text" id="aT" inputmode="tel" placeholder="Opcional"></label>
   <button class="btn p" style="align-self:end">Agregar</button></form></div></div>`;
   if(impRows){
    const{head,rows,map}=impRows,opts=i=>`<option value="">— no usar —</option>`+head.map((x,k)=>`<option value="${k}"${map[i]===k?' selected':''}>${esc(x||'Columna '+(k+1))}</option>`).join('');
@@ -1908,7 +1909,7 @@ function bind(){
  on('#bplant','onclick',plantilla);
  document.querySelectorAll('[data-map]').forEach(s=>s.onchange=()=>{const v=s.value;if(v==='')delete impRows.map[s.dataset.map];else impRows.map[s.dataset.map]=+v;render()});
  on('#impx','onclick',()=>{impRows=null;render()});on('#impok','onclick',ejecutarImp);
- on('#fadd','onsubmit',e=>{e.preventDefault();const n=$('#an').value.trim();if(!n)return;if(T.jug.some(j=>norm(j.nombre)===norm(n))){toast('Ese jugador ya está inscrito.');return}const p=parseFloat($('#aP').value.replace(',','.'));T.jug.push({id:uid(),nombre:n,ciudad:$('#ac').value.trim(),nac:$('#aN').value.trim(),club:$('#aC').value.trim(),prom:isFinite(p)?p:null,tel:'',ok:true,cab:false});save()});
+ on('#fadd','onsubmit',e=>{e.preventDefault();const n=$('#an').value.trim();if(!n)return;if(T.jug.some(j=>norm(j.nombre)===norm(n))){toast('Ese jugador ya está inscrito.');return}T.jug.push({id:uid(),nombre:n,ciudad:$('#ac').value.trim(),nac:$('#aN').value.trim(),club:$('#aC').value.trim(),prom:null,tel:$('#aT').value.trim(),ok:true,cab:false});save()});
  on('#qbus','oninput',e=>{const q=norm(e.target.value);document.querySelectorAll('#tjug tbody tr').forEach(r=>r.hidden=q&&!r.dataset.q.includes(q))});
  document.querySelectorAll('[data-ok]').forEach(c=>c.onchange=()=>{J(c.dataset.ok).ok=c.checked;save()});
  document.querySelectorAll('[data-cab]').forEach(b=>b.onclick=()=>{const j=J(b.dataset.cab);j.cab=!j.cab;save()});
@@ -1950,12 +1951,12 @@ function bind(){
 }
 function editJug(id){
  const j=J(id);
- modal(`<h3>Editar jugador</h3><div class="fields" style="margin-top:10px"><label class="f" style="grid-column:1/-1">Nombre completo<input type="text" id="en" value="${esc(j.nombre)}"></label><label class="f">Ciudad<input type="text" id="ec" value="${esc(j.ciudad)}"></label><label class="f">Nacionalidad<input type="text" id="eN" value="${esc(j.nac)}"></label><label class="f">Club<input type="text" id="eC" value="${esc(j.club)}"></label><label class="f">Promedio<input type="text" inputmode="decimal" id="eP" value="${j.prom?f3(j.prom):''}"></label><label class="f">Teléfono<input type="text" id="eT" value="${esc(j.tel)}"></label>
+ modal(`<h3>Editar jugador</h3><div class="fields" style="margin-top:10px"><label class="f" style="grid-column:1/-1">Nombre completo<input type="text" id="en" value="${esc(j.nombre)}"></label><label class="f">Ciudad<input type="text" id="ec" value="${esc(j.ciudad)}"></label><label class="f">Nacionalidad<input type="text" id="eN" value="${esc(j.nac)}"></label><label class="f">Club<input type="text" id="eC" value="${esc(j.club)}"></label><label class="f">Teléfono<input type="text" id="eT" value="${esc(j.tel)}"></label>
  <div class="f efoto" style="grid-column:1/-1"><span>Foto</span><div class="row" style="align-items:center;gap:12px"><span id="eFprev">${avt(j.id)}</span><label class="btn">Cambiar foto<input type="file" id="eF" accept="image/*" hidden></label>${FOTOS[j.id]?'<button type="button" class="btn" id="eFx">Quitar foto</button>':''}</div><small class="note">Publica la foto solo con autorización del jugador.</small></div>
  <label class="f">Pago<select id="ePg"><option value="">—</option>${Object.entries(PAGOST).map(([k,v])=>`<option value="${k}"${j.pago===k?' selected':''}>${v}</option>`).join('')}</select></label>
  <div class="f"><span>Comprobante</span><div class="row">${j.comp?'<button type="button" class="btn" id="eCv">Ver</button>':''}<label class="btn">${j.comp?'Reemplazar':'Adjuntar'}<input type="file" id="eCp" accept="image/*" hidden></label></div></div>${T.cfg.hcOn?`<label class="f">Hándicap (vacío = automático: ${hcAuto(j.prom)})<input type="number" min="1" id="eH" value="${j.hcMan&&j.hc>0?j.hc:''}"></label>`:''}</div>
  <div class="row" style="justify-content:space-between;margin-top:16px"><button class="btn d" id="edel">Eliminar</button><div class="row"><button class="btn" data-a="x">Cancelar</button><button class="btn p" id="eok">Guardar</button></div></div>`);
- $('#eok').onclick=()=>{const p=parseFloat($('#eP').value.replace(',','.'));Object.assign(j,{nombre:$('#en').value.trim()||j.nombre,ciudad:$('#ec').value.trim(),nac:$('#eN').value.trim(),club:$('#eC').value.trim(),tel:$('#eT').value.trim(),prom:isFinite(p)?p:null});if($('#eH')){const h=parseInt($('#eH').value,10);if(h>0){j.hc=h;j.hcMan=true}else{delete j.hc;j.hcMan=false}}close();save()};
+ $('#eok').onclick=()=>{const p=j.prom;Object.assign(j,{nombre:$('#en').value.trim()||j.nombre,ciudad:$('#ec').value.trim(),nac:$('#eN').value.trim(),club:$('#eC').value.trim(),tel:$('#eT').value.trim(),prom:isFinite(p)?p:null});if($('#eH')){const h=parseInt($('#eH').value,10);if(h>0){j.hc=h;j.hcMan=true}else{delete j.hc;j.hcMan=false}}close();save()};
  let nF,nC;$('#eF').onchange=async e=>{try{nF=await fotoCuadrada(e.target.files[0]);$('#eFprev').innerHTML=`<img class="avt" src="${nF}" alt="">`}catch(err){toast('No se pudo leer la foto.')}};
  {const x=$('#eFx');if(x)x.onclick=()=>{nF=null;$('#eFprev').innerHTML=`<span class="avt ini">${esc(iniciales(j.nombre))}</span>`}}
  {const v=$('#eCv');if(v)v.onclick=()=>verCompJug(id)}
