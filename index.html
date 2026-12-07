@@ -974,6 +974,8 @@ tr.pg-pendiente td{background:linear-gradient(90deg,#fde9ea,#fff7f7)!important}t
 
 .ntf{display:flex;gap:12px;align-items:center;flex-wrap:wrap;margin-top:14px;padding:12px 14px;border-radius:12px;background:linear-gradient(90deg,#f1f8f3,#fffdf6);border:1px solid #1d6b4733}
 .ntf>.ic{width:26px;height:26px;color:#a8843f;flex:none}.ntf>div:first-of-type{flex:1;min-width:220px}.ntf .stp{margin-left:8px}
+#iErr:not(:empty){display:block;padding:10px 12px;border-radius:10px;background:#fdecec;border:1px solid #c0392b55;color:#a3162a!important;font-weight:700}
+#ov{z-index:60}
 </style>
 <script>new MutationObserver(()=>{for(const c of document.querySelectorAll('.stack td:not([data-l])')){let i=0,p=c;while(p=p.previousElementSibling)i+=p.colSpan;c.dataset.l=c.closest('table').rows[0].cells[i]?.textContent||''}}).observe(document,{childList:true,subtree:true})</script>
 </head>
@@ -1690,6 +1692,7 @@ function bindInscPublica(){
  const iFx=$('#iFx');if(iFx)iFx.onclick=()=>{FOTO=null;$('#iFprev').innerHTML=SV(IC.user);iFx.hidden=true;$('#iFokL').hidden=true;$('#iFok').checked=false;$('#iF').value=''};
  const onComp=async e=>{const fl=e.target.files[0];if(!fl)return;const pv=$('#iCompPrev');pv.hidden=false;pv.innerHTML='<span class="note">Procesando…</span>';try{COMP=await leerComprobante(fl);pv.innerHTML=`<img src="${COMP}" alt="Comprobante"><div><b>Comprobante adjunto ✓</b><span class="note">${esc(fl.name||'Foto tomada')}</span><button type="button" class="linkbtn" id="iCompX">Quitar</button></div>`;$('#iCompX').onclick=()=>{COMP=null;pv.hidden=true;pv.innerHTML='';$('#iComp').value='';$('#iCompCam').value=''}}catch(err){COMP=null;pv.innerHTML=`<span class="note" style="color:var(--red)">${err?.message==='grande'?'El archivo es muy pesado (máx. 8 MB).':'No se pudo leer el archivo. Usa una foto, captura (JPG/PNG) o un PDF.'}</span>`}e.target.value=''};
  ['#iComp','#iCompCam'].forEach(s=>{const x=$(s);if(x)x.onchange=onComp});
+ {const eb=$('#iErr');if(eb&&!eb.dataset.obs){eb.dataset.obs=1;new MutationObserver(()=>{if(eb.textContent.trim()){eb.scrollIntoView({behavior:'smooth',block:'center'});toast(eb.textContent.trim())}}).observe(eb,{childList:true,characterData:true,subtree:true})}}
  f.onsubmit=async e=>{e.preventDefault();const I=inscInfo();if(!I?.on)return;if($('#iH').value)return;
   const n=$('#iN').value.trim().replace(/\s+/g,' '),t=$('#iT').value.trim();
   if(n.split(' ').length<2){$('#iErr').textContent='Escribe tu nombre y apellido.';return}
