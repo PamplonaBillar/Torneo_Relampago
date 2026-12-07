@@ -1703,7 +1703,7 @@ function bindInscPublica(){
   modal(textoConsent(I,!!FOTO,!!P));const ca=$('#cAcep'),ck=$('#cOk');ca.onchange=()=>{ck.disabled=!ca.checked};
   ck.onclick=async()=>{if(!ca.checked)return;close();datos.consent={t:Date.now(),v:CONS_V,foto:!!FOTO};$('#iSend').disabled=true;
   try{await INSC.add(I.id,datos);try{localStorage.setItem('relampago:insc:'+I.id,n)}catch(e){}render();window.scrollTo(0,0)}
-  catch(err){$('#iSend').disabled=false;$('#iErr').textContent=/sin cuenta/.test(err?.message||'')?'Para inscribirte aquí necesitas iniciar sesión.':'No se pudo enviar. Revisa la conexión e inténtalo de nuevo.'}}};
+  catch(err){$('#iSend').disabled=false;$('#iErr').textContent=/sin cuenta/.test(err?.message||'')?'Para inscribirte aquí necesitas iniciar sesión.':/row-level|policy|42501/i.test(err?.message||'')?'No se pudo enviar: las inscripciones están cerradas o el comprobante es muy pesado. Avisa al organizador.':'No se pudo enviar. Revisa la conexión e inténtalo de nuevo.'+(err?.message?' ('+String(err.message).slice(0,120)+')':'')}}};
 }
 
 /* ---------- fotos, pagos y documentos auxiliares ---------- */
