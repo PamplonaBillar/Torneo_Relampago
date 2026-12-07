@@ -971,6 +971,9 @@ tr.pg-pendiente td{background:linear-gradient(90deg,#fde9ea,#fff7f7)!important}t
 .cons .eyb{padding-left:48px}
 .repb{grid-column:1/-1;gap:8px;margin-top:6px}.repc .repb .btn{margin:0}
 .btn.pdfb{background:linear-gradient(135deg,#c0392b,#8e1b14)!important;border-color:#8e1b14!important;color:#fff!important}.btn.pdfb .ic{color:#fff}
+
+.ntf{display:flex;gap:12px;align-items:center;flex-wrap:wrap;margin-top:14px;padding:12px 14px;border-radius:12px;background:linear-gradient(90deg,#f1f8f3,#fffdf6);border:1px solid #1d6b4733}
+.ntf>.ic{width:26px;height:26px;color:#a8843f;flex:none}.ntf>div:first-of-type{flex:1;min-width:220px}.ntf .stp{margin-left:8px}
 </style>
 <script>new MutationObserver(()=>{for(const c of document.querySelectorAll('.stack td:not([data-l])')){let i=0,p=c;while(p=p.previousElementSibling)i+=p.colSpan;c.dataset.l=c.closest('table').rows[0].cells[i]?.textContent||''}}).observe(document,{childList:true,subtree:true})</script>
 </head>
@@ -1628,7 +1631,17 @@ const INSC={mem:[],cbs:new Set(),
   if(!db)return()=>{};try{return db.collection('inscripciones').where('torneo','==',tid).onSnapshot(qs=>cb(qs.docs.map(d=>({id:d.id,...d.data()}))),()=>{})}catch(e){return()=>{}}}
 };
 let PEND=[],INSW=null,INSWID=null,INSOK=null;
-function watchInsc(){const id=ADMIN&&T?T.id+(DEMO?':d':''):null;if(id===INSWID)return;if(INSW){INSW();INSW=null}PEND=[];INSWID=id;if(id)INSW=INSC.watch(T.id,l=>{const k=JSON.stringify(l.map(x=>x.id));const cambio=k!==JSON.stringify(PEND.map(x=>x.id));const nuevos=l.length>PEND.length&&PEND!==null;PEND=l.slice().sort((a,b)=>(a.t||0)-(b.t||0));if(cambio){if(nuevos&&INSOK)toast('Nueva inscripción recibida: '+(l[l.length-1]?.data?.nombre||''));INSOK=true;render()}})}
+function watchInsc(){const id=ADMIN&&T?T.id+(DEMO?':d':''):null;if(id===INSWID)return;if(INSW){INSW();INSW=null}PEND=[];INSWID=id;tituloPend();if(!id)return;let primera=true;
+ INSW=INSC.watch(T.id,l=>{const prev=new Set(PEND.map(x=>x.id)),nuevos=l.filter(x=>!prev.has(x.id)),cambio=nuevos.length||l.length!==PEND.length;
+  PEND=l.slice().sort((a,b)=>(a.t||0)-(b.t||0));tituloPend();if(!cambio&&!primera)return;if(!primera&&nuevos.length)avisoInsc(nuevos);primera=false;render()})}
+const TIT0=document.title;function tituloPend(){document.title=(ADMIN&&PEND.length?`(${PEND.length}) `:'')+TIT0}
+function avisoInsc(nv){const r=nv[nv.length-1],d=r.data||{},txt=nv.length>1?`${nv.length} inscripciones nuevas`:`${d.nombre||'Nuevo jugador'}${d.tel?' · '+d.tel:''}`;
+ toast('Nueva inscripción recibida: '+(nv.length>1?nv.length+' jugadores':(d.nombre||'')));campana();
+ if(notifEstado()==='granted'){try{const n=new Notification('🎱 Nueva inscripción · '+(T.nombre||'Torneo Relámpago'),{body:txt+(d.pago?.comp?'\nComprobante de pago adjunto':''),icon:'logo-m.png',tag:'relampago-insc',renotify:true});n.onclick=()=>{window.focus();location.hash='participantes';n.close()}}catch(e){}}}
+function notifAdminHTML(){const e=notifEstado();
+ return`<div class="ntf">${SV('<path d="M6 8a6 6 0 0 1 12 0c0 7 3 9 3 9H3s3-2 3-9"/><path d="M10.3 21a1.94 1.94 0 0 0 3.4 0"/>')}<div><b>Avisos de nuevas inscripciones</b>${e==='granted'?'<span class="stp ok">Activados en este dispositivo</span>':''}
+ <p class="note" style="margin:2px 0 0">${e==='granted'?'Con la app abierta (aunque estés en otra pestaña o programa) suena una campana y llega una notificación por cada inscripción.':e==='denied'?'El navegador tiene bloqueadas las notificaciones de esta página. Actívalas desde el candado de la barra de direcciones.':e==='na'?'Este navegador no admite notificaciones; igual sonará una campana con la app abierta.':'Actívalos para que suene una campana y llegue una notificación por cada inscripción mientras la app esté abierta.'} Para recibirlos con la app cerrada, usa Telegram.</p></div>
+ <div class="row">${e==='default'?'<button class="btn y" id="bntf">Activar notificaciones</button>':''}<button class="btn" id="bntfp">Probar aviso</button></div></div>`}
 async function toggleInsc(){T.insOn=!T.insOn;save();if(!DEMO&&!LOCAL){await syncInsc()}toast(T.insOn?'Inscripciones abiertas: comparte el enlace.':'Inscripciones cerradas.')}
 function aceptarInsc(r){const d=r.data||{};const n=String(d.nombre||'').trim();if(!n)return null;let j=T.jug.find(x=>norm(x.nombre)===norm(n));const p=parseFloat(String(d.prom??'').replace(',','.'));
  if(j)Object.assign(j,{ciudad:d.ciudad||j.ciudad,nac:d.nac||j.nac,club:d.club||j.club,tel:d.tel||j.tel,prom:isFinite(p)?p:j.prom,ok:true});
@@ -1646,7 +1659,7 @@ function cardInscWeb(){
  return`<div class="card insw${on?' on':''}" style="margin-bottom:18px"><div class="row" style="justify-content:space-between;align-items:flex-start;gap:12px">
  <div><h3>Inscripción por enlace <span class="stp ${on?'ok':''}">${on?'Abiertas':'Cerradas'}</span></h3><p class="note" style="margin:4px 0 0">Comparte el enlace: cada jugador llena sus datos y su solicitud aparece aquí para que la aceptes. Al aceptarla entra a la lista como confirmado.</p></div>
  <button class="btn ${on?'':'y'}" id="binsOn">${on?'Cerrar inscripciones':'Abrir inscripciones'}</button></div>
- <div class="lkbox"><input type="text" readonly value="${esc(lk)}" id="inslk"><button class="btn" id="binsCp">Copiar enlace</button><button class="btn wa" id="binsWa">Compartir por WhatsApp</button><a class="btn" href="#inscripcion">Ver formulario</a></div>
+ ${notifAdminHTML()}<div class="lkbox"><input type="text" readonly value="${esc(lk)}" id="inslk"><button class="btn" id="binsCp">Copiar enlace</button><button class="btn wa" id="binsWa">Compartir por WhatsApp</button><a class="btn" href="#inscripcion">Ver formulario</a></div>
  ${PEND.length?`<div class="pend"><div class="row" style="justify-content:space-between"><h4>Solicitudes pendientes <span class="cnt">${PEND.length}</span></h4><button class="btn y" id="binsAll">Aceptar todas</button></div>
  <div class="scroll"><table class="gtb"><thead><tr><th>Jugador</th><th>Celular</th><th>Ciudad</th><th>Club</th><th>Pago</th><th>Recibida</th><th></th></tr></thead><tbody>${PEND.map(r=>{const d=r.data||{},dup=T.jug.some(x=>norm(x.nombre)===norm(d.nombre||''));return`<tr><td><div class="gn">${okImg(d.foto)?`<img class="avt" src="${d.foto}" alt="">`:''}${bandera(d.nac)}<span><b>${esc(d.nombre||'—')}</b>${dup?'<small>Ya estaba inscrito: se actualizan sus datos</small>':''}</span></div></td><td>${esc(d.tel||'—')}</td><td>${esc(d.ciudad||'—')}</td><td>${esc(d.club||'—')}</td><td>${pagoInsc(r)}</td><td>${r.t?new Date(r.t).toLocaleString('es-CO',{day:'numeric',month:'short',hour:'numeric',minute:'2-digit'}):''}</td><td class="n" style="white-space:nowrap"><button class="btn sm y" data-iok="${esc(r.id)}">Aceptar</button> <button class="btn sm" data-ino="${esc(r.id)}">Rechazar</button></td></tr>`}).join('')}</tbody></table></div></div>`:`<p class="note" style="margin:12px 0 0">${on?'Aún no llegan solicitudes. Aparecerán aquí en vivo.':'Abre las inscripciones para empezar a recibir solicitudes.'}</p>`}
  </div>`;
@@ -2060,7 +2073,7 @@ function bind(){
  on('#bsort','onclick',()=>{if(conf().length<4){toast('Se necesitan al menos 4 jugadores confirmados.');location.hash='participantes';return}T.pg.some(m=>m.hecho)?ask('Un sorteo nuevo borra los resultados anotados al confirmarlo. ¿Continuar?',iniciarBingo,'Empezar sorteo'):iniciarBingo()});
  on('#bsacar','onclick',()=>sacarBalota());
  bindPago();document.querySelectorAll('[data-pago]').forEach(x=>x.onchange=()=>{const j=J(x.dataset.pago);if(j){j.pago=x.value||undefined;save()}});document.querySelectorAll('[data-comp]').forEach(b=>b.onclick=()=>verCompJug(b.dataset.comp));document.querySelectorAll('[data-icomp]').forEach(b=>b.onclick=()=>{const r=PEND.find(x=>x.id===b.dataset.icomp);verComprobante(r?.data?.pago?.comp,'Comprobante · '+(r?.data?.nombre||''))});
- on('#binsOn','onclick',toggleInsc);on('#binsWa','onclick',waInsc);on('#binsCp','onclick',()=>copy(enlaceInsc()));on('#binsAll','onclick',()=>procesarInsc(PEND.map(r=>r.id),true));
+ on('#binsOn','onclick',toggleInsc);on('#bntf','onclick',async()=>{try{await Notification.requestPermission()}catch(e){}render();if(notifEstado()==='granted')toast('Notificaciones activadas en este dispositivo.')});on('#bntfp','onclick',()=>avisoInsc([{id:'x',data:{nombre:'Jugador de prueba',tel:'300 000 0000'}}]));on('#binsWa','onclick',waInsc);on('#binsCp','onclick',()=>copy(enlaceInsc()));on('#binsAll','onclick',()=>procesarInsc(PEND.map(r=>r.id),true));
  document.querySelectorAll('[data-iok]').forEach(b=>b.onclick=()=>procesarInsc([b.dataset.iok],true));document.querySelectorAll('[data-ino]').forEach(b=>b.onclick=()=>ask('¿Rechazar esta solicitud de inscripción?',()=>procesarInsc([b.dataset.ino],false),'Rechazar'));
  on('#bavisa','onclick',anunciar);on('#bwa','onclick',waAviso);on('#bavx','onclick',()=>{delete T.aviso;save();toast('Aviso retirado.')});on('#bnotif','onclick',activarNotif);on('#bnotif2','onclick',activarNotif);on('#bauto','onclick',()=>{AUTO?(pararAuto(),render()):autoBingo()});
  on('#bbcancel','onclick',()=>ask('¿Cancelar el sorteo en curso? Las balotas sacadas se pierden.',()=>{pararAuto();delete T.bingo;save()},'Cancelar sorteo'));
