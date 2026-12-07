@@ -950,6 +950,25 @@ div.f{display:grid;gap:5px;font-size:14px;color:var(--mute);font-weight:700}div.
 @media(max-width:1000px){#santa{width:80px;right:6px;bottom:calc(66px + env(safe-area-inset-bottom))}#santa .sbub{font-size:13px;padding:6px 10px}.vwrap{padding-bottom:80px}}
 @media(prefers-reduced-motion:reduce){#santa svg,#santa .wave{animation:none}}
 @media(max-width:1000px){#santa{z-index:9}#santa.min .sfig{transform:translateY(58%)}}
+
+/* ===== consentimiento, reportes y colores de pago ===== */
+.cons .eyb{display:block;font-size:11.5px;letter-spacing:.24em;text-transform:uppercase;color:#a8843f;font-weight:700}
+.cons h3{margin:4px 0 10px;font-size:22px;color:#0f3d2d}
+.consb{max-height:52vh;overflow:auto;padding:12px 14px;border:1px solid var(--line);border-radius:12px;background:#fbfaf6;font-size:15px;line-height:1.45}
+.consb ol{padding-left:20px;margin:8px 0}.consb li{margin:5px 0}
+.cons .chk{display:flex;gap:10px;align-items:flex-start;margin-top:12px;font-size:15px}.cons .chk input{width:20px;height:20px;flex:none;margin-top:2px}
+tr.pg-pagado td{background:linear-gradient(90deg,#e3f5e8,#f3fbf5)!important}tr.pg-pagado td:first-child{box-shadow:inset 4px 0 0 #2e9d5b}
+tr.pg-revisar td{background:linear-gradient(90deg,#fff4d6,#fffaf0)!important}tr.pg-revisar td:first-child{box-shadow:inset 4px 0 0 #d6a520}
+tr.pg-pendiente td{background:linear-gradient(90deg,#fde9ea,#fff7f7)!important}tr.pg-pendiente td:first-child{box-shadow:inset 4px 0 0 #c0392b}
+.pglegend{display:flex;flex-wrap:wrap;gap:8px 16px;margin:0 0 10px;font-size:13.5px;color:var(--mute)}.pglegend i{display:inline-block;width:12px;height:12px;border-radius:3px;margin-right:6px;vertical-align:-1px}
+.freg{white-space:nowrap;font-size:13px;color:var(--mute)}.freg small{display:block;font-size:11.5px;color:#a8843f}
+.pkp .pg-ok b{color:#2e9d5b}.pkp .pg-rv b{color:#b8860b}.pkp .pg-pe b{color:#c0392b}
+.repall{display:flex;justify-content:space-between;align-items:center;gap:14px;flex-wrap:wrap;margin-bottom:16px}
+.repall .btn .ic,.repc .btn .ic{width:18px;height:18px;margin-right:6px}
+.repg{display:grid;grid-template-columns:repeat(auto-fill,minmax(300px,1fr));gap:14px}
+.repc{display:grid;grid-template-columns:auto 1fr;gap:6px 14px;align-items:start}.repc h3{margin:0;font-size:18px}.repc .note{margin:2px 0 0}.repc .btn{grid-column:1/-1;justify-self:start;margin-top:6px}
+.hx.sm{width:42px;height:46px}.hx.sm .ic{width:20px;height:20px}
+.cons .eyb{padding-left:48px}
 </style>
 <script>new MutationObserver(()=>{for(const c of document.querySelectorAll('.stack td:not([data-l])')){let i=0,p=c;while(p=p.previousElementSibling)i+=p.colSpan;c.dataset.l=c.closest('table').rows[0].cells[i]?.textContent||''}}).observe(document,{childList:true,subtree:true})</script>
 </head>
@@ -1236,7 +1255,7 @@ function ejecutarImp(){
   const hv=parseInt(g('hc'),10);const d={nombre,ciudad:g('ciudad'),nac:g('nac'),club:g('club'),tel:g('tel'),prom:isFinite(p)?p:null};if(hv>0){d.hc=hv;d.hcMan=true}
   const ex=T.jug.find(j=>norm(j.nombre)===norm(nombre));
   if(ex){Object.assign(ex,Object.fromEntries(Object.entries(d).filter(([k,v])=>v!==''&&v!==null)));act++}
-  else{T.jug.push({id:uid(),...d,ok:true,cab:false});nuevos++}
+  else{T.jug.push({id:uid(),...d,ok:true,cab:false,orig:'excel',fReg:Date.now()});nuevos++}
  });
  impRows=null;save();toast(`${nuevos} nuevos${act?` · ${act} actualizados`:''}.`);
 }
@@ -1264,8 +1283,8 @@ function vInscritos(){
  }
  if(!js.length)return h+`<div class="card empty"><div class="balls"><span class="ball bw"></span><span class="ball by"></span><span class="ball br"></span></div>Todavía no hay participantes inscritos en esta jornada.${ADMIN?`<div class="row" style="justify-content:center;margin-top:14px"><button class="btn" id="bdemo">Probar con 24 jugadores de ejemplo</button></div>`:''}</div>`;
  h+=`<div class="card"><div class="row" style="justify-content:space-between;margin-bottom:8px"><input type="text" id="qbus" placeholder="Buscar jugador o ciudad" style="max-width:320px">${ADMIN?`<div class="row"><button class="btn" id="ball1">Confirmar todos</button><button class="btn d" id="bvac">Vaciar lista</button></div>`:''}</div>
- <div class="scroll"><table class="stack" id="tjug"><thead><tr>${ADMIN?'<th>Juega</th>':''}<th>Jugador</th><th>Ciudad</th><th>Nacionalidad</th><th>Club</th>${T.cfg.hcOn?'<th class="n">Hándicap</th>':''}${PG?'<th>Pago</th>':''}${ADMIN?'<th>Cabeza</th><th></th>':''}</tr></thead><tbody>
- ${js.map(j=>`<tr data-q="${esc(norm(j.nombre+' '+j.ciudad+' '+j.club))}">${ADMIN?`<td><input type="checkbox" data-ok="${j.id}"${j.ok!==false?' checked':''} aria-label="Confirmado" style="width:22px;height:22px"></td>`:''}<td><div class="jn">${avt(j.id)}<b>${esc(j.nombre)}</b></div></td><td>${esc(j.ciudad)}</td><td>${flag(j.nac)}${esc(j.nac)}</td><td>${esc(j.club)}</td>${T.cfg.hcOn?`<td class="n"><b>${hcDe(j.id)}</b> <span class="pill">${j.hcMan&&j.hc>0?'ajustado':'auto'}</span></td>`:''}${PG?`<td>${pagoCell(j)}</td>`:''}${ADMIN?`<td><button class="star${j.cab?' on':''}" data-cab="${j.id}" aria-label="Cabeza de serie">★</button></td><td><button class="btn" data-ed="${j.id}">Editar</button></td>`:''}</tr>`).join('')}
+ ${PG?'<div class="pglegend"><span><i style="background:#2e9d5b"></i>Pagado</span><span><i style="background:#d6a520"></i>Por verificar</span><span><i style="background:#c0392b"></i>Pendiente</span><span><i style="background:#e5e1d6"></i>Sin registrar</span></div>':''}<div class="scroll"><table class="stack" id="tjug"><thead><tr>${ADMIN?'<th>Juega</th>':''}<th>Jugador</th><th>Ciudad</th><th>Nacionalidad</th><th>Club</th>${T.cfg.hcOn?'<th class="n">Hándicap</th>':''}${ADMIN?'<th>Registro</th>':''}${PG?'<th>Pago</th>':''}${ADMIN?'<th>Cabeza</th><th></th>':''}</tr></thead><tbody>
+ ${js.map(j=>`<tr data-q="${esc(norm(j.nombre+' '+j.ciudad+' '+j.club))}"${ADMIN&&j.pago?` class="pg-${j.pago}"`:''}>${ADMIN?`<td><input type="checkbox" data-ok="${j.id}"${j.ok!==false?' checked':''} aria-label="Confirmado" style="width:22px;height:22px"></td>`:''}<td><div class="jn">${avt(j.id)}<b>${esc(j.nombre)}</b></div></td><td>${esc(j.ciudad)}</td><td>${flag(j.nac)}${esc(j.nac)}</td><td>${esc(j.club)}</td>${T.cfg.hcOn?`<td class="n"><b>${hcDe(j.id)}</b> <span class="pill">${j.hcMan&&j.hc>0?'ajustado':'auto'}</span></td>`:''}${ADMIN?`<td class="freg">${j.fReg?new Date(j.fReg).toLocaleString('es-CO',{day:'2-digit',month:'short',hour:'numeric',minute:'2-digit'}):'—'}${j.orig||j.web?`<small>${ORIG[j.orig||'web']}</small>`:''}</td>`:''}${PG?`<td>${pagoCell(j)}</td>`:''}${ADMIN?`<td><button class="star${j.cab?' on':''}" data-cab="${j.id}" aria-label="Cabeza de serie">★</button></td><td><button class="btn" data-ed="${j.id}">Editar</button></td>`:''}</tr>`).join('')}
  </tbody></table></div></div>`;
  return h;
 }
@@ -1611,7 +1630,8 @@ function watchInsc(){const id=ADMIN&&T?T.id+(DEMO?':d':''):null;if(id===INSWID)r
 async function toggleInsc(){T.insOn=!T.insOn;save();if(!DEMO&&!LOCAL){await syncInsc()}toast(T.insOn?'Inscripciones abiertas: comparte el enlace.':'Inscripciones cerradas.')}
 function aceptarInsc(r){const d=r.data||{};const n=String(d.nombre||'').trim();if(!n)return null;let j=T.jug.find(x=>norm(x.nombre)===norm(n));const p=parseFloat(String(d.prom??'').replace(',','.'));
  if(j)Object.assign(j,{ciudad:d.ciudad||j.ciudad,nac:d.nac||j.nac,club:d.club||j.club,tel:d.tel||j.tel,prom:isFinite(p)?p:j.prom,ok:true});
- else{j={id:uid(),nombre:n,ciudad:d.ciudad||'',nac:d.nac||'Colombia',club:d.club||'',prom:isFinite(p)?p:null,tel:d.tel||'',ok:true,cab:false,web:true};T.jug.push(j)}
+ else{j={id:uid(),nombre:n,ciudad:d.ciudad||'',nac:d.nac||'Colombia',club:d.club||'',prom:isFinite(p)?p:null,tel:d.tel||'',ok:true,cab:false,web:true,orig:'web',fReg:r.t||Date.now()};T.jug.push(j)}
+ if(d.consent)j.cons=d.consent;
  if(d.pago){j.pagoMed=d.pago.med;j.pago=d.pago.comp?'revisar':(j.pago||'pendiente');if(d.pago.comp)j.comp=true}
  if(d.fotoOk&&okImg(d.foto))j._foto=d.foto;return j}
 async function procesarInsc(ids,aceptar){const rs=PEND.filter(r=>ids.includes(r.id));
@@ -1644,7 +1664,7 @@ function vInscPublica(){
  <label class="f">Nacionalidad<input type="text" id="iP" maxlength="30" value="Colombia"></label>
  <label class="f">Club<input type="text" id="iK" maxlength="50" placeholder="Opcional"></label>
  <input type="text" id="iH" tabindex="-1" autocomplete="off" class="hp" aria-hidden="true">
- ${bloqueFoto(I)}${bloquePago(I)}<label class="chk full"><input type="checkbox" id="iOk" required>Autorizo el tratamiento de mis datos personales (Ley 1581 de 2012) solo para organizar el torneo.</label>
+ ${bloqueFoto(I)}${bloquePago(I)}<p class="note full" style="margin:0">🔒 Al enviar se te pedirá aceptar la autorización de tratamiento de datos personales (Ley 1581 de 2012).</p>
  <p class="note full" id="iErr" style="color:var(--red);margin:0"></p>
  <button class="btn y full big" id="iSend">Enviar inscripción</button></form><div style="text-align:center">${back}</div></div>`;
 }
@@ -1663,9 +1683,12 @@ function bindInscPublica(){
   if(FOTO&&!$('#iFok').checked){$('#iErr').textContent='Marca la autorización para publicar tu foto, o quítala.';return}
   if(P){if(!COMP){$('#iErr').textContent='Adjunta la foto, captura o documento del pago.';return}if(!$('#iPok').checked){$('#iErr').textContent='Marca la casilla sobre el pago para continuar.';return}}
   const extra={};if(FOTO){extra.foto=FOTO;extra.fotoOk=true}if(P)extra.pago={med:'comprobante',comp:COMP};
-  $('#iSend').disabled=true;$('#iErr').textContent='';
-  try{await INSC.add(I.id,{nombre:n,tel:t,ciudad:$('#iC').value.trim(),nac:$('#iP').value.trim(),club:$('#iK').value.trim(),...extra});try{localStorage.setItem('relampago:insc:'+I.id,n)}catch(e){}render();window.scrollTo(0,0)}
-  catch(err){$('#iSend').disabled=false;$('#iErr').textContent=/sin cuenta/.test(err?.message||'')?'Para inscribirte aquí necesitas iniciar sesión.':'No se pudo enviar. Revisa la conexión e inténtalo de nuevo.'}};
+  $('#iErr').textContent='';
+  const datos={nombre:n,tel:t,ciudad:$('#iC').value.trim(),nac:$('#iP').value.trim(),club:$('#iK').value.trim(),...extra};
+  modal(textoConsent(I,!!FOTO,!!P));const ca=$('#cAcep'),ck=$('#cOk');ca.onchange=()=>{ck.disabled=!ca.checked};
+  ck.onclick=async()=>{if(!ca.checked)return;close();datos.consent={t:Date.now(),v:CONS_V,foto:!!FOTO};$('#iSend').disabled=true;
+  try{await INSC.add(I.id,datos);try{localStorage.setItem('relampago:insc:'+I.id,n)}catch(e){}render();window.scrollTo(0,0)}
+  catch(err){$('#iSend').disabled=false;$('#iErr').textContent=/sin cuenta/.test(err?.message||'')?'Para inscribirte aquí necesitas iniciar sesión.':'No se pudo enviar. Revisa la conexión e inténtalo de nuevo.'}}};
 }
 
 /* ---------- fotos, pagos y documentos auxiliares ---------- */
@@ -1728,10 +1751,50 @@ function santa(tab){let el=$('#santa');
   try{if(localStorage.getItem('relampago:santa')==='min')el.classList.add('min')}catch(e){}}
  el.hidden=!tab;if(!tab){SANTAV=null;return}
  if(tab!==SANTAV){SANTAV=tab;const b=el.querySelector('.sbub');b.textContent=SANTA_MSG[tab]||'¡Feliz Navidad!';b.classList.remove('on');void b.offsetWidth;b.classList.add('on')}}
+
+/* ---------- consentimiento (Ley 1581 de 2012) ---------- */
+const CONS_V='2026-12';
+function textoConsent(I,conFoto,conPago){const resp=esc(I.sede||'Massé Club de Billar');
+ return`<div class="cons"><span class="eyb">Habeas Data · Ley 1581 de 2012</span><h3>Autorización para el tratamiento de datos personales</h3>
+ <div class="consb"><p>De acuerdo con el <b>artículo 9 de la Ley Estatutaria 1581 de 2012</b>, el tratamiento de tus datos requiere tu <b>autorización previa, expresa e informada</b>. Antes de enviar tu inscripción, lee lo siguiente:</p>
+ <ol><li><b>Responsable:</b> ${resp}, organizador del ${esc(I.nombre||'Torneo Relámpago')}.</li>
+ <li><b>Datos que se recogen:</b> nombre completo, celular, ciudad, nacionalidad y club${conFoto?', tu <b>foto</b> (opcional)':''}${conPago?' y el <b>comprobante de pago</b>':''}.</li>
+ <li><b>Finalidad:</b> organizar el torneo (inscripción, sorteo de grupos, resultados, premiación y avisos por WhatsApp)${conFoto?'; la foto se muestra junto a tu nombre dentro de la app':''}${conPago?'; el comprobante solo lo ve el organizador para verificar el pago':''}. No se venden ni se ceden a terceros.</li>
+ <li><b>Tus derechos (artículo 8):</b> conocer, actualizar y rectificar tus datos, pedir prueba de esta autorización, ser informado del uso que se les da, revocar la autorización o pedir que se eliminen, y presentar quejas ante la Superintendencia de Industria y Comercio.</li>
+ ${conFoto?'<li><b>Foto:</b> es voluntaria; no estás obligado a entregarla para inscribirte.</li>':''}
+ <li><b>Cómo ejercerlos:</b> escribe al organizador del torneo por WhatsApp o pídelo en la sede.</li></ol>
+ <p class="note">Al aceptar, queda registrada la fecha y hora de tu autorización como prueba, según el Decreto 1377 de 2013.</p></div>
+ <label class="chk"><input type="checkbox" id="cAcep"><span>He leído y <b>autorizo</b> el tratamiento de mis datos personales en los términos anteriores.</span></label>
+ <div class="row" style="justify-content:flex-end;gap:8px;margin-top:12px"><button class="btn" data-a="x">No acepto</button><button class="btn y" id="cOk" disabled>Acepto y envío mi inscripción</button></div></div>`}
+/* ---------- reportes ---------- */
+const fFecha=t=>t?new Date(t).toLocaleString('es-CO',{day:'2-digit',month:'short',year:'numeric',hour:'numeric',minute:'2-digit'}):'';
+const ORIG={web:'Formulario web',manual:'Registro manual',excel:'Excel'};
+async function bajar(nombre,buf){let d=null;try{d=typeof getDownloads==='function'?await getDownloads():(window.claude?await window.claude.use('downloads'):null)}catch(e){}
+ if(d){await d.save({filename:nombre,data:new Uint8Array(buf)});return}
+ const a=document.createElement('a');a.href=URL.createObjectURL(new Blob([buf],{type:'application/vnd.openxmlformats-officedocument.spreadsheetml.sheet'}));a.download=nombre;document.body.appendChild(a);a.click();a.remove();setTimeout(()=>URL.revokeObjectURL(a.href),3000)}
+const REP={
+ participantes:{n:'Participantes y pagos',d:'Lista completa con contacto, origen, fecha de registro, estado del pago y autorizaciones.',f(){return[['#','Nombre','Ciudad','Nacionalidad','Club','Teléfono','Juega','Cabeza de grupo','Origen','Fecha de registro','Estado del pago','Comprobante','Autorización de datos','Autorización de foto'],...T.jug.slice().sort((a,b)=>(a.fReg||0)-(b.fReg||0)).map((j,i)=>[i+1,j.nombre,j.ciudad||'',j.nac||'',j.club||'',j.tel||'',j.ok?'Sí':'No',j.cab?'Sí':'No',ORIG[j.orig||(j.web?'web':'')]||'',fFecha(j.fReg),PAGOST[j.pago]||'Sin registrar',j.comp?'Sí':'No',j.cons?fFecha(j.cons.t):'',okImg(FOTOS[j.id])?'Sí':'No'])]}},
+ pagos:{n:'Resumen de pagos',d:'Totales de pagados, por verificar y pendientes, y el recaudo verificado.',f(){const v=prem().insc||0,c=k=>T.jug.filter(j=>j.pago===k).length;return[['Concepto','Valor'],['Inscritos',T.jug.length],['Confirmados para jugar',conf().length],['Pagados (verificados)',c('pagado')],['Por verificar',c('revisar')],['Pendientes',c('pendiente')],['Sin registrar',T.jug.filter(j=>!j.pago).length],['Valor de la inscripción',v],['Recaudo verificado',c('pagado')*v],[],['Jugador','Estado','Comprobante','Teléfono'],...T.jug.map(j=>[j.nombre,PAGOST[j.pago]||'Sin registrar',j.comp?'Sí':'No',j.tel||''])]}},
+ grupos:{n:'Posiciones de grupos',d:'Tabla de cada grupo con puntos, promedio, serie mayor y clasificados.',f(){const r=[['Grupo','Mesa','Posición','Jugador','PJ','PG','PE','PP','Puntos','Carambolas','Entradas','Promedio','Serie mayor','Clasifica']];T.grupos.forEach((g,gi)=>statsGrupo(gi).forEach((s,i)=>r.push([g.n,g.mesa,i+1,nm(s.id),s.pj,s.pg,s.pe,s.pp,s.pts,s.car,s.ent,+s.prom.toFixed(3),s.sm,i<T.cfg.clas?'Sí':'No'])));return r}},
+ resultados:{n:'Resultados de partidas',d:'Todas las partidas de grupos y del cuadro final con marcador, entradas y series.',f(){const r=[['Fase','Grupo / Ronda','Jugador A','Carambolas A','Jugador B','Carambolas B','Entradas','Serie mayor A','Serie mayor B','Ganador','Estado']];
+  T.pg.forEach(m=>{const g=T.grupos[m.g],w=gana(m);r.push(['Grupos','Grupo '+(g?.n||'')+' · R'+m.r,nm(m.a),m.hecho?m.ca:'',nm(m.b),m.hecho?m.cb:'',m.hecho?m.e:'',m.hecho?m.sa:'',m.hecho?m.sb:'',m.hecho?(w==='a'?nm(m.a):w==='b'?nm(m.b):'Empate'):'',m.hecho?'Jugada':'Pendiente'])});
+  const R=T.llave?.rondas||[];R.forEach((ro,ri)=>ro.forEach(m=>{if(m.a===null||m.b===null)return;r.push(['Cuadro final',nomRonda(ri,R.length),m.a?nm(m.a):'Por definir',m.hecho?m.ca:'',m.b?nm(m.b):'Por definir',m.hecho?m.cb:'',m.hecho?m.e:'',m.hecho?m.sa:'',m.hecho?m.sb:'',m.w?nm(m.w):'',m.hecho?'Jugada':'Pendiente'])}));return r}},
+ estadisticas:{n:'Estadísticas generales',d:'Ranking de la jornada por promedio general y serie mayor.',f(){return[['#','Jugador','PJ','PG','Carambolas','Entradas','Promedio','Serie mayor'],...statsTodos().filter(x=>x.ent).sort((a,b)=>b.prom-a.prom).map((x,i)=>[i+1,nm(x.id),x.pj,x.pg,x.car,x.ent,+x.prom.toFixed(3),x.sm])]}},
+ premiacion:{n:'Premiación',d:'Puestos, ganadores, valores y premios en especie.',f(){const C=premCalc();return[['Puesto','Ganador(es)','Valor por jugador','Total','En especie'],...C.filas.map(f=>[f.n,f.ids.map(nm).join(', ')||'Por definir',f.cu,f.tot,f.e||'']),...C.esp.map(x=>[x.n,x.ids.map(o=>nm(o.id)).join(', ')||'Por definir',x.v||0,x.v||0,x.e||'']),[],['Bolsa de premios',C.bolsa],['Total a repartir',C.rep],['Recaudo',C.rec]]}}
+};
+async function descargarRep(keys){try{await loadXLSX();const wb=XLSX.utils.book_new();
+ for(const k of keys){const a=REP[k].f(),ws=XLSX.utils.aoa_to_sheet(a);ws['!cols']=(a[0]||[]).map((h,i)=>({wch:Math.min(40,Math.max(String(h||'').length+2,...a.slice(1,200).map(r=>String(r[i]??'').length+2)))}));XLSX.utils.book_append_sheet(wb,ws,REP[k].n.slice(0,31))}
+ const nom=`relampago_${(T.fecha||hoy()).replace(/-/g,'')}_${keys.length>1?'reporte_completo':keys[0]}.xlsx`;
+ await bajar(nom,XLSX.write(wb,{type:'array',bookType:'xlsx'}));toast('Reporte descargado.')}catch(e){if(e?.code!=='declined')toast('No se pudo generar el reporte. Revisa la conexión e inténtalo de nuevo.')}}
+function vReportes(){const pc=k=>T.jug.filter(j=>j.pago===k).length;
+ return`<h2>Reportes</h2><p class="lead">Descarga la información de la jornada en Excel para llevar el control o compartirla.</p>
+ <div class="pkp"><div><span>Inscritos</span><b>${T.jug.length}</b></div><div class="pg-ok"><span>Pagados</span><b>${pc('pagado')}</b></div><div class="pg-rv"><span>Por verificar</span><b>${pc('revisar')}</b></div><div class="pg-pe"><span>Pendientes</span><b>${pc('pendiente')+T.jug.filter(j=>!j.pago).length}</b></div></div>
+ <div class="card repall"><div><h3>Reporte completo</h3><p class="note" style="margin:2px 0 0">Un solo archivo de Excel con una hoja por cada reporte.</p></div><button class="btn y" data-rep="*">${SV(IC.download)}Descargar todo</button></div>
+ <div class="repg">${Object.entries(REP).map(([k,r])=>`<div class="card repc"><span class="hx sm">${SV(IC.download)}</span><div><h3>${r.n}</h3><p class="note">${r.d}</p></div><button class="btn" data-rep="${k}">Descargar Excel</button></div>`).join('')}</div>`}
 /* ---------- roles y navegación ---------- */
 const SV=p=>`<svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">${p}</svg>`;
-const IC={home:'<path d="M3 10.5 12 3l9 7.5V21H3z"/><path d="M9 21v-7h6v7"/>',users:'<circle cx="9" cy="8" r="3.5"/><path d="M2.5 20c.8-3.6 3.4-5.5 6.5-5.5s5.7 1.9 6.5 5.5"/><path d="M16 4.8a3.3 3.3 0 0 1 0 6.4M18 14.8c2 .7 3.2 2.5 3.6 5.2"/>',balls:'<circle cx="7" cy="16" r="4"/><circle cx="17" cy="16" r="4"/><circle cx="12" cy="7" r="4"/>',grid:'<rect x="3" y="3" width="7" height="7" rx="1"/><rect x="14" y="3" width="7" height="7" rx="1"/><rect x="3" y="14" width="7" height="7" rx="1"/><rect x="14" y="14" width="7" height="7" rx="1"/>',clip:'<rect x="5" y="4" width="14" height="17" rx="2"/><path d="M9 4V3h6v1M9 10h6M9 14h6M9 18h3"/>',trophy:'<path d="M8 4h8v5a4 4 0 0 1-8 0z"/><path d="M8 6H4v1a3 3 0 0 0 4 3M16 6h4v1a3 3 0 0 1-4 3M12 13v4M8 21h8M9 17h6"/>',chart:'<path d="M4 20V10M10 20V4M16 20v-7M22 20H2"/>',cal:'<rect x="3" y="5" width="18" height="16" rx="2"/><path d="M3 10h18M8 3v4M16 3v4"/>',gear:'<circle cx="12" cy="12" r="3"/><path d="M12 2v3M12 19v3M2 12h3M19 12h3M4.9 4.9 7 7M17 17l2.1 2.1M4.9 19.1 7 17M17 7l2.1-2.1"/>',shield:'<path d="M12 3 4 6v6c0 4.5 3.4 8 8 9 4.6-1 8-4.5 8-9V6z"/><path d="m9 12 2 2 4-4"/>',user:'<circle cx="12" cy="8" r="4"/><path d="M4 21c1-4 4.2-6 8-6s7 2 8 6"/>',menu:'<path d="M4 6h16M4 12h16M4 18h16"/>',medal:'<path d="M7.5 2h3.5l2 5M16.5 2H13l-1.2 3"/><circle cx="12" cy="15" r="6.5"/><path d="m12 11.6 1 2.1 2.3.3-1.65 1.6.4 2.3L12 16.8l-2.05 1.1.4-2.3L8.7 14l2.3-.3z"/>'};
-const NAV=[['inicio','Inicio','home'],['participantes','Participantes','users'],['sorteo','Sorteo','balls'],['grupos','Grupos','grid'],['resultados','Resultados','clip'],['llave','Cuadro final','trophy'],['premiacion','Premiación','medal'],['estadisticas','Estadísticas','chart'],['jornadas','Jornadas','cal'],['configuracion','Configuración','gear',1]];
+const IC={home:'<path d="M3 10.5 12 3l9 7.5V21H3z"/><path d="M9 21v-7h6v7"/>',users:'<circle cx="9" cy="8" r="3.5"/><path d="M2.5 20c.8-3.6 3.4-5.5 6.5-5.5s5.7 1.9 6.5 5.5"/><path d="M16 4.8a3.3 3.3 0 0 1 0 6.4M18 14.8c2 .7 3.2 2.5 3.6 5.2"/>',balls:'<circle cx="7" cy="16" r="4"/><circle cx="17" cy="16" r="4"/><circle cx="12" cy="7" r="4"/>',grid:'<rect x="3" y="3" width="7" height="7" rx="1"/><rect x="14" y="3" width="7" height="7" rx="1"/><rect x="3" y="14" width="7" height="7" rx="1"/><rect x="14" y="14" width="7" height="7" rx="1"/>',clip:'<rect x="5" y="4" width="14" height="17" rx="2"/><path d="M9 4V3h6v1M9 10h6M9 14h6M9 18h3"/>',trophy:'<path d="M8 4h8v5a4 4 0 0 1-8 0z"/><path d="M8 6H4v1a3 3 0 0 0 4 3M16 6h4v1a3 3 0 0 1-4 3M12 13v4M8 21h8M9 17h6"/>',chart:'<path d="M4 20V10M10 20V4M16 20v-7M22 20H2"/>',cal:'<rect x="3" y="5" width="18" height="16" rx="2"/><path d="M3 10h18M8 3v4M16 3v4"/>',gear:'<circle cx="12" cy="12" r="3"/><path d="M12 2v3M12 19v3M2 12h3M19 12h3M4.9 4.9 7 7M17 17l2.1 2.1M4.9 19.1 7 17M17 7l2.1-2.1"/>',shield:'<path d="M12 3 4 6v6c0 4.5 3.4 8 8 9 4.6-1 8-4.5 8-9V6z"/><path d="m9 12 2 2 4-4"/>',user:'<circle cx="12" cy="8" r="4"/><path d="M4 21c1-4 4.2-6 8-6s7 2 8 6"/>',menu:'<path d="M4 6h16M4 12h16M4 18h16"/>',download:'<path d="M12 3v12"/><path d="m7 10 5 5 5-5"/><path d="M4 17v3h16v-3"/>',medal:'<path d="M7.5 2h3.5l2 5M16.5 2H13l-1.2 3"/><circle cx="12" cy="15" r="6.5"/><path d="m12 11.6 1 2.1 2.3.3-1.65 1.6.4 2.3L12 16.8l-2.05 1.1.4-2.3L8.7 14l2.3-.3z"/>'};
+const NAV=[['inicio','Inicio','home'],['participantes','Participantes','users'],['sorteo','Sorteo','balls'],['grupos','Grupos','grid'],['resultados','Resultados','clip'],['llave','Cuadro final','trophy'],['premiacion','Premiación','medal'],['estadisticas','Estadísticas','chart'],['jornadas','Jornadas','cal'],['reportes','Reportes','download',1],['configuracion','Configuración','gear',1]];
 const MOBILE=['inicio','grupos','resultados','llave'];
 let ROL=null,CAN=false,READY=false,readyRes;const readyP=new Promise(r=>readyRes=r);
 try{ROL=localStorage.getItem('relampago:rol')}catch(e){}
@@ -1907,7 +1970,7 @@ function render(){
  let tab=location.hash.slice(1);if(!vis.includes(tab))tab='inicio';
  const link=(n,cls)=>`<a class="${cls}${n[3]?' adm':''}" href="#${n[0]}"${n[0]===tab?' aria-current="page"':''}>${SV(IC[n[2]])}${n[1]}${n[3]&&cls?'<span class="tag">Admin</span>':''}</a>`;
  $('#crumb').innerHTML=`Relámpago Navideño / <b>${NAV.find(n=>n[0]===tab)[1]}</b>`;
- {const GR=[['Principal',['inicio']],['Torneo',['participantes','sorteo','grupos','resultados','llave','premiacion']],['Análisis',['estadisticas','jornadas']],['Administración',['configuracion']]];
+ {const GR=[['Principal',['inicio']],['Torneo',['participantes','sorteo','grupos','resultados','llave','premiacion']],['Análisis',['estadisticas','jornadas']],['Administración',['reportes','configuracion']]];
   $('#sNav').innerHTML=GR.map(([t,ks])=>{const it=NAV.filter(n=>ks.includes(n[0])&&vis.includes(n[0]));return it.length?`<div class="sgrp"><span class="sgl">${t}</span>${it.map(n=>link(n,'nl').replace('<span class="tag">Admin</span>','')).join('')}</div>`:''}).join('')}
  $('#sGrid').innerHTML=NAV.filter(n=>vis.includes(n[0])).map(n=>link(n,'')).join('');
  $('#bNav').innerHTML=NAV.filter(n=>MOBILE.includes(n[0])).map(n=>link(n,'')).join('')+`<button type="button" id="bMas">${SV(IC.menu)}Más</button>`;
@@ -1924,8 +1987,8 @@ function render(){
   bind();return;
  }
  if(!ADMIN&&idx&&idx.publico===false&&!(typeof SESION!=='undefined'&&SESION)&&!DEMO){v.innerHTML=`<div class="card empty"><div class="balls"><span class="ball bw"></span><span class="ball by"></span><span class="ball br"></span></div><b>Consulta privada.</b><br>El organizador limitó la consulta del torneo a personas con cuenta.${typeof SB!=='undefined'&&SB?'<div class="row" style="justify-content:center;margin-top:14px"><button class="btn p" id="bpriv">Iniciar sesión</button></div>':''}</div>`;bind();const bp=$('#bpriv');if(bp)bp.onclick=()=>loginAdmin('part');return}
- const V={inicio:vInicio,participantes:vInscritos,sorteo:vSorteo,grupos:vGrupos,resultados:vResultados,llave:vLlave,premiacion:vPremios,estadisticas:vEstad,jornadas:vJornadas,configuracion:vConfig};
- v.innerHTML='<div class="vwrap"><span class="gorro" aria-hidden="true"></span>'+V[tab]()+'</div>';{const h=v.querySelector('.vwrap h2');const n=NAV.find(x=>x[0]===tab);if(h&&n){h.classList.add('vh');h.innerHTML=`<span class="hx">${SV(IC[n[2]])}</span><span class="vt"><small>Relámpago Navideño</small><span>${h.innerHTML}</span></span>`}}bind();if(tab==='resultados')filtraRes();if(tab==='llave')bindBk();if(tab==='premiacion')bindPremios();revisaCampeon();revisaAviso();watchInsc();watchFotos();santa(tab);
+ const V={inicio:vInicio,participantes:vInscritos,sorteo:vSorteo,grupos:vGrupos,resultados:vResultados,llave:vLlave,premiacion:vPremios,reportes:vReportes,estadisticas:vEstad,jornadas:vJornadas,configuracion:vConfig};
+ v.innerHTML='<div class="vwrap"><span class="gorro" aria-hidden="true"></span>'+V[tab]()+'</div>';{const h=v.querySelector('.vwrap h2');const n=NAV.find(x=>x[0]===tab);if(h&&n){h.classList.add('vh');h.innerHTML=`<span class="hx">${SV(IC[n[2]])}</span><span class="vt"><small>Relámpago Navideño</small><span>${h.innerHTML}</span></span>`}}bind();if(tab==='resultados')filtraRes();if(tab==='llave')bindBk();if(tab==='premiacion')bindPremios();document.querySelectorAll('[data-rep]').forEach(b=>b.onclick=()=>descargarRep(b.dataset.rep==='*'?Object.keys(REP):[b.dataset.rep]));revisaCampeon();revisaAviso();watchInsc();watchFotos();santa(tab);
 }
 function bind(){
  const on=(s,ev,f)=>{const e=$(s);if(e)e[ev]=f};
@@ -1944,7 +2007,7 @@ function bind(){
  on('#bplant','onclick',plantilla);
  document.querySelectorAll('[data-map]').forEach(s=>s.onchange=()=>{const v=s.value;if(v==='')delete impRows.map[s.dataset.map];else impRows.map[s.dataset.map]=+v;render()});
  on('#impx','onclick',()=>{impRows=null;render()});on('#impok','onclick',ejecutarImp);
- on('#fadd','onsubmit',e=>{e.preventDefault();const n=$('#an').value.trim();if(!n)return;if(T.jug.some(j=>norm(j.nombre)===norm(n))){toast('Ese jugador ya está inscrito.');return}T.jug.push({id:uid(),nombre:n,ciudad:$('#ac').value.trim(),nac:$('#aN').value.trim(),club:$('#aC').value.trim(),prom:null,tel:$('#aT').value.trim(),ok:true,cab:false});save()});
+ on('#fadd','onsubmit',e=>{e.preventDefault();const n=$('#an').value.trim();if(!n)return;if(T.jug.some(j=>norm(j.nombre)===norm(n))){toast('Ese jugador ya está inscrito.');return}T.jug.push({id:uid(),nombre:n,ciudad:$('#ac').value.trim(),nac:$('#aN').value.trim(),club:$('#aC').value.trim(),prom:null,tel:$('#aT').value.trim(),orig:'manual',fReg:Date.now(),ok:true,cab:false});save()});
  on('#qbus','oninput',e=>{const q=norm(e.target.value);document.querySelectorAll('#tjug tbody tr').forEach(r=>r.hidden=q&&!r.dataset.q.includes(q))});
  document.querySelectorAll('[data-ok]').forEach(c=>c.onchange=()=>{J(c.dataset.ok).ok=c.checked;save()});
  document.querySelectorAll('[data-cab]').forEach(b=>b.onclick=()=>{const j=J(b.dataset.cab);j.cab=!j.cab;save()});
@@ -2017,7 +2080,7 @@ async function plantilla(){
 }
 /* ---------- demo ---------- */
 function demoJug(){const N=['Andrés Gómez','Carlos Rincón','Luis Parada','Jorge Villamizar','Mauricio Duarte','Fabián Contreras','Hernán Jaimes','Óscar Rojas','Ricardo Peña','Iván Suárez','Diego Cárdenas','Julián Mendoza','Pedro Ortega','Camilo Lizcano','Nelson Ramírez','Wilson Flórez','Edgar Sanabria','Rafael Quintero','Alexis Mora','Gustavo Leal','Javier Ibáñez','Sergio Blanco','Martín Acevedo','Raúl Bautista'],C=['Pamplona','Pamplona','Cúcuta','Pamplona','Bucaramanga','Cúcuta','Pamplona','Chitagá'];
- return N.map((n,i)=>({id:uid(),nombre:n,ciudad:C[i%8],nac:i===5||i===17?'Venezuela':'Colombia',club:i%3?'Massé':'Club Santander',prom:Math.round((0.35+((i*37)%50)/100)*1000)/1000,tel:'',ok:true,cab:false}))}
+ return N.map((n,i)=>({id:uid(),nombre:n,ciudad:C[i%8],nac:i===5||i===17?'Venezuela':'Colombia',club:i%3?'Massé':'Club Santander',prom:Math.round((0.35+((i*37)%50)/100)*1000)/1000,tel:'300 '+String(1000000+i*7919).slice(0,3)+' '+String(1000+i*37).slice(0,4),fReg:Date.now()-(24-i)*5400e3,orig:i%3?'web':'manual',pago:['pagado','pagado','revisar','pendiente','pagado'][i%5],comp:i%5<3,cons:i%3?{t:Date.now()-(24-i)*5400e3,v:'2026-12'}:undefined,ok:true,cab:false}))}
 function verDemo(){
  DEMO={T,viewId,ROL};ROL='admin';setAdmin();
  T=blank(demoJug());T.nombre='Relámpago Navideño (demo)';
