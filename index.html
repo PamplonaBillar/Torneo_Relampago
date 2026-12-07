@@ -969,6 +969,8 @@ tr.pg-pendiente td{background:linear-gradient(90deg,#fde9ea,#fff7f7)!important}t
 .repc{display:grid;grid-template-columns:auto 1fr;gap:6px 14px;align-items:start}.repc h3{margin:0;font-size:18px}.repc .note{margin:2px 0 0}.repc .btn{grid-column:1/-1;justify-self:start;margin-top:6px}
 .hx.sm{width:42px;height:46px}.hx.sm .ic{width:20px;height:20px}
 .cons .eyb{padding-left:48px}
+.repb{grid-column:1/-1;gap:8px;margin-top:6px}.repc .repb .btn{margin:0}
+.btn.pdfb{background:linear-gradient(135deg,#c0392b,#8e1b14)!important;border-color:#8e1b14!important;color:#fff!important}.btn.pdfb .ic{color:#fff}
 </style>
 <script>new MutationObserver(()=>{for(const c of document.querySelectorAll('.stack td:not([data-l])')){let i=0,p=c;while(p=p.previousElementSibling)i+=p.colSpan;c.dataset.l=c.closest('table').rows[0].cells[i]?.textContent||''}}).observe(document,{childList:true,subtree:true})</script>
 </head>
@@ -1780,17 +1782,51 @@ const REP={
   T.pg.forEach(m=>{const g=T.grupos[m.g],w=gana(m);r.push(['Grupos','Grupo '+(g?.n||'')+' · R'+m.r,nm(m.a),m.hecho?m.ca:'',nm(m.b),m.hecho?m.cb:'',m.hecho?m.e:'',m.hecho?m.sa:'',m.hecho?m.sb:'',m.hecho?(w==='a'?nm(m.a):w==='b'?nm(m.b):'Empate'):'',m.hecho?'Jugada':'Pendiente'])});
   const R=T.llave?.rondas||[];R.forEach((ro,ri)=>ro.forEach(m=>{if(m.a===null||m.b===null)return;r.push(['Cuadro final',nomRonda(ri,R.length),m.a?nm(m.a):'Por definir',m.hecho?m.ca:'',m.b?nm(m.b):'Por definir',m.hecho?m.cb:'',m.hecho?m.e:'',m.hecho?m.sa:'',m.hecho?m.sb:'',m.w?nm(m.w):'',m.hecho?'Jugada':'Pendiente'])}));return r}},
  estadisticas:{n:'Estadísticas generales',d:'Ranking de la jornada por promedio general y serie mayor.',f(){return[['#','Jugador','PJ','PG','Carambolas','Entradas','Promedio','Serie mayor'],...statsTodos().filter(x=>x.ent).sort((a,b)=>b.prom-a.prom).map((x,i)=>[i+1,nm(x.id),x.pj,x.pg,x.car,x.ent,+x.prom.toFixed(3),x.sm])]}},
- premiacion:{n:'Premiación',d:'Puestos, ganadores, valores y premios en especie.',f(){const C=premCalc();return[['Puesto','Ganador(es)','Valor por jugador','Total','En especie'],...C.filas.map(f=>[f.n,f.ids.map(nm).join(', ')||'Por definir',f.cu,f.tot,f.e||'']),...C.esp.map(x=>[x.n,x.ids.map(o=>nm(o.id)).join(', ')||'Por definir',x.v||0,x.v||0,x.e||'']),[],['Bolsa de premios',C.bolsa],['Total a repartir',C.rep],['Recaudo',C.rec]]}}
+ premiacion:{n:'Premiación',d:'Puestos, ganadores, valores y premios en especie.',f(){const C=premCalc();return[['Puesto','Ganador(es)','Valor por jugador','Total','En especie'],...C.filas.map(f=>[f.n,f.ids.map(nm).join(', ')||'Por definir',f.cu,f.tot,f.e||'']),...C.esp.map(x=>[x.n,x.ids.map(o=>nm(o.id)).join(', ')||'Por definir',x.v||0,x.v||0,x.e||'']),[],['Resumen','Valor'],['Bolsa de premios',C.bolsa],['Total a repartir',C.rep],['Recaudo',C.rec]]}}
 };
-async function descargarRep(keys){try{await loadXLSX();const wb=XLSX.utils.book_new();
- for(const k of keys){const a=REP[k].f(),ws=XLSX.utils.aoa_to_sheet(a);ws['!cols']=(a[0]||[]).map((h,i)=>({wch:Math.min(40,Math.max(String(h||'').length+2,...a.slice(1,200).map(r=>String(r[i]??'').length+2)))}));XLSX.utils.book_append_sheet(wb,ws,REP[k].n.slice(0,31))}
- const nom=`relampago_${(T.fecha||hoy()).replace(/-/g,'')}_${keys.length>1?'reporte_completo':keys[0]}.xlsx`;
- await bajar(nom,XLSX.write(wb,{type:'array',bookType:'xlsx'}));toast('Reporte descargado.')}catch(e){if(e?.code!=='declined')toast('No se pudo generar el reporte. Revisa la conexión e inténtalo de nuevo.')}}
+function cargarJS(src,ok){return new Promise((res,rej)=>{if(ok())return res();const s=document.createElement('script');s.src=src;s.onload=()=>res();s.onerror=()=>rej(new Error('red'));document.head.appendChild(s)})}
+async function loadPDF(){await cargarJS('https://cdnjs.cloudflare.com/ajax/libs/jspdf/2.5.1/jspdf.umd.min.js',()=>!!window.jspdf);await cargarJS('https://cdnjs.cloudflare.com/ajax/libs/jspdf-autotable/3.8.2/jspdf.plugin.autotable.min.js',()=>!!window.jspdf?.jsPDF?.API?.autoTable)}
+let LOGO64=null;async function logo64(){if(LOGO64!==null)return LOGO64;try{const b=await(await fetch('logo-m.png')).blob();LOGO64=await new Promise(r=>{const f=new FileReader();f.onload=()=>r(f.result);f.onerror=()=>r('');f.readAsDataURL(b)})}catch(e){LOGO64=''}return LOGO64}
+const ANCHOS={participantes:1,resultados:1,grupos:1};
+function encab(k){return[T.nombre||'Torneo Relámpago',[fmtF(T.fecha||hoy()),T.hora,T.sede||'Massé Club de Billar',T.ciudad].filter(Boolean).join(' · '),REP[k].n+' · generado el '+fFecha(Date.now())]}
+function segmentos(a){const out=[];let cur=[];a.forEach(r=>{if(!r||!r.length){if(cur.length)out.push(cur);cur=[]}else cur.push(r)});if(cur.length)out.push(cur);return out}
+const esDinero=(h,l)=>/valor|total|recaudo|bolsa/i.test(String(h||''))||/valor|recaudo|bolsa|total/i.test(String(l||''));
+async function pdfRep(keys){await loadPDF();const{jsPDF}=window.jspdf,lg=await logo64();let doc=null;
+ for(const k of keys){const ori=ANCHOS[k]?'landscape':'portrait';if(!doc)doc=new jsPDF({orientation:ori,unit:'pt',format:'letter'});else doc.addPage('letter',ori);
+  const W=doc.internal.pageSize.getWidth(),[t1,t2,t3]=encab(k);
+  const head=()=>{doc.setFillColor(15,61,45);doc.rect(0,0,W,78,'F');doc.setFillColor(201,162,39);doc.rect(0,78,W,3,'F');
+   if(lg){try{doc.addImage(lg,'PNG',28,13,52,52)}catch(e){}}
+   doc.setTextColor(255,255,255);doc.setFont('times','bold');doc.setFontSize(19);doc.text(t1,lg?92:28,36);
+   doc.setFont('times','normal');doc.setFontSize(11);doc.setTextColor(243,220,154);doc.text(t2,lg?92:28,55);
+   doc.setTextColor(15,61,45);doc.setFont('times','bold');doc.setFontSize(15);doc.text(REP[k].n,28,108);
+   doc.setFont('times','italic');doc.setFontSize(9.5);doc.setTextColor(110,115,125);doc.text('Generado el '+fFecha(Date.now()),W-28,108,{align:'right'})};
+  head();let y=120;
+  for(const seg of segmentos(REP[k].f())){const h=seg[0],body=seg.slice(1).map(r=>r.map((c,i)=>typeof c==='number'&&esDinero(h[i],r[0])&&Math.abs(c)>=100?cop(c):(c===undefined||c===null?'':String(c))));
+   doc.autoTable({head:[h.map(String)],body,startY:y,margin:{top:122,left:28,right:28,bottom:40},theme:'grid',
+    styles:{font:'times',fontSize:ANCHOS[k]?8.5:10,cellPadding:4,lineColor:[221,213,192],lineWidth:.5,textColor:[34,48,40],overflow:'linebreak'},
+    headStyles:{fillColor:[29,107,71],textColor:[255,255,255],fontStyle:'bold',halign:'left'},alternateRowStyles:{fillColor:[247,244,236]},
+    didParseCell:d=>{if(k==='participantes'&&d.section==='body'){const v=d.row.raw[10];if(v==='Pagado')d.cell.styles.fillColor=[227,245,232];else if(v==='Por verificar')d.cell.styles.fillColor=[255,244,214];else if(v==='Pendiente')d.cell.styles.fillColor=[253,233,234]}},
+    didDrawPage:()=>head()});
+   y=doc.lastAutoTable.finalY+22}
+ }
+ const n=doc.getNumberOfPages();for(let i=1;i<=n;i++){doc.setPage(i);const W=doc.internal.pageSize.getWidth(),H=doc.internal.pageSize.getHeight();
+  doc.setDrawColor(201,162,39);doc.setLineWidth(.8);doc.line(28,H-30,W-28,H-30);doc.setFont('times','normal');doc.setFontSize(9);doc.setTextColor(110,115,125);
+  doc.text((T.nombre||'Torneo Relámpago')+' · '+(T.sede||'Massé Club de Billar'),28,H-17);doc.text('Página '+i+' de '+n,W-28,H-17,{align:'right'})}
+ return doc.output('arraybuffer')}
+async function descargarRep(keys,fmt='xlsx'){try{
+ const nom=`relampago_${(T.fecha||hoy()).replace(/-/g,'')}_${keys.length>1?'reporte_completo':keys[0]}.${fmt}`;
+ if(fmt==='pdf'){await bajar(nom,await pdfRep(keys));toast('PDF descargado.');return}
+ await loadXLSX();const wb=XLSX.utils.book_new();
+ for(const k of keys){const a=REP[k].f(),e=encab(k),nc=Math.max(...a.map(r=>r.length),2),ws=XLSX.utils.aoa_to_sheet([[e[0]],[e[1]],[e[2]],[],...a]);
+  ws['!merges']=[0,1,2].map(r=>({s:{r,c:0},e:{r,c:nc-1}}));
+  ws['!cols']=(a[0]||[]).map((h,i)=>({wch:Math.min(40,Math.max(String(h||'').length+2,...a.slice(1,200).map(r=>String(r[i]??'').length+2)))}));XLSX.utils.book_append_sheet(wb,ws,REP[k].n.slice(0,31))}
+ await bajar(nom,XLSX.write(wb,{type:'array',bookType:'xlsx'}));toast('Excel descargado.')}catch(e){if(e?.code!=='declined')toast('No se pudo generar el reporte. Revisa la conexión e inténtalo de nuevo.')}}
+
 function vReportes(){const pc=k=>T.jug.filter(j=>j.pago===k).length;
- return`<h2>Reportes</h2><p class="lead">Descarga la información de la jornada en Excel para llevar el control o compartirla.</p>
+ return`<h2>Reportes</h2><p class="lead">Descarga la información de la jornada en Excel o PDF, con el encabezado del torneo, para llevar el control o compartirla.</p>
  <div class="pkp"><div><span>Inscritos</span><b>${T.jug.length}</b></div><div class="pg-ok"><span>Pagados</span><b>${pc('pagado')}</b></div><div class="pg-rv"><span>Por verificar</span><b>${pc('revisar')}</b></div><div class="pg-pe"><span>Pendientes</span><b>${pc('pendiente')+T.jug.filter(j=>!j.pago).length}</b></div></div>
- <div class="card repall"><div><h3>Reporte completo</h3><p class="note" style="margin:2px 0 0">Un solo archivo de Excel con una hoja por cada reporte.</p></div><button class="btn y" data-rep="*">${SV(IC.download)}Descargar todo</button></div>
- <div class="repg">${Object.entries(REP).map(([k,r])=>`<div class="card repc"><span class="hx sm">${SV(IC.download)}</span><div><h3>${r.n}</h3><p class="note">${r.d}</p></div><button class="btn" data-rep="${k}">Descargar Excel</button></div>`).join('')}</div>`}
+ <div class="card repall"><div><h3>Reporte completo</h3><p class="note" style="margin:2px 0 0">Todos los reportes en un solo archivo, con el encabezado del torneo: en Excel (una hoja por reporte) o en PDF.</p></div><div class="row"><button class="btn y" data-rep="*" data-fmt="xlsx">${SV(IC.download)}Todo en Excel</button><button class="btn pdfb" data-rep="*" data-fmt="pdf">${SV(IC.download)}Todo en PDF</button></div></div>
+ <div class="repg">${Object.entries(REP).map(([k,r])=>`<div class="card repc"><span class="hx sm">${SV(IC.download)}</span><div><h3>${r.n}</h3><p class="note">${r.d}</p></div><div class="row repb"><button class="btn" data-rep="${k}" data-fmt="xlsx">Excel</button><button class="btn pdfb" data-rep="${k}" data-fmt="pdf">PDF</button></div></div>`).join('')}</div>`}
 /* ---------- roles y navegación ---------- */
 const SV=p=>`<svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">${p}</svg>`;
 const IC={home:'<path d="M3 10.5 12 3l9 7.5V21H3z"/><path d="M9 21v-7h6v7"/>',users:'<circle cx="9" cy="8" r="3.5"/><path d="M2.5 20c.8-3.6 3.4-5.5 6.5-5.5s5.7 1.9 6.5 5.5"/><path d="M16 4.8a3.3 3.3 0 0 1 0 6.4M18 14.8c2 .7 3.2 2.5 3.6 5.2"/>',balls:'<circle cx="7" cy="16" r="4"/><circle cx="17" cy="16" r="4"/><circle cx="12" cy="7" r="4"/>',grid:'<rect x="3" y="3" width="7" height="7" rx="1"/><rect x="14" y="3" width="7" height="7" rx="1"/><rect x="3" y="14" width="7" height="7" rx="1"/><rect x="14" y="14" width="7" height="7" rx="1"/>',clip:'<rect x="5" y="4" width="14" height="17" rx="2"/><path d="M9 4V3h6v1M9 10h6M9 14h6M9 18h3"/>',trophy:'<path d="M8 4h8v5a4 4 0 0 1-8 0z"/><path d="M8 6H4v1a3 3 0 0 0 4 3M16 6h4v1a3 3 0 0 1-4 3M12 13v4M8 21h8M9 17h6"/>',chart:'<path d="M4 20V10M10 20V4M16 20v-7M22 20H2"/>',cal:'<rect x="3" y="5" width="18" height="16" rx="2"/><path d="M3 10h18M8 3v4M16 3v4"/>',gear:'<circle cx="12" cy="12" r="3"/><path d="M12 2v3M12 19v3M2 12h3M19 12h3M4.9 4.9 7 7M17 17l2.1 2.1M4.9 19.1 7 17M17 7l2.1-2.1"/>',shield:'<path d="M12 3 4 6v6c0 4.5 3.4 8 8 9 4.6-1 8-4.5 8-9V6z"/><path d="m9 12 2 2 4-4"/>',user:'<circle cx="12" cy="8" r="4"/><path d="M4 21c1-4 4.2-6 8-6s7 2 8 6"/>',menu:'<path d="M4 6h16M4 12h16M4 18h16"/>',download:'<path d="M12 3v12"/><path d="m7 10 5 5 5-5"/><path d="M4 17v3h16v-3"/>',medal:'<path d="M7.5 2h3.5l2 5M16.5 2H13l-1.2 3"/><circle cx="12" cy="15" r="6.5"/><path d="m12 11.6 1 2.1 2.3.3-1.65 1.6.4 2.3L12 16.8l-2.05 1.1.4-2.3L8.7 14l2.3-.3z"/>'};
@@ -1988,7 +2024,7 @@ function render(){
  }
  if(!ADMIN&&idx&&idx.publico===false&&!(typeof SESION!=='undefined'&&SESION)&&!DEMO){v.innerHTML=`<div class="card empty"><div class="balls"><span class="ball bw"></span><span class="ball by"></span><span class="ball br"></span></div><b>Consulta privada.</b><br>El organizador limitó la consulta del torneo a personas con cuenta.${typeof SB!=='undefined'&&SB?'<div class="row" style="justify-content:center;margin-top:14px"><button class="btn p" id="bpriv">Iniciar sesión</button></div>':''}</div>`;bind();const bp=$('#bpriv');if(bp)bp.onclick=()=>loginAdmin('part');return}
  const V={inicio:vInicio,participantes:vInscritos,sorteo:vSorteo,grupos:vGrupos,resultados:vResultados,llave:vLlave,premiacion:vPremios,reportes:vReportes,estadisticas:vEstad,jornadas:vJornadas,configuracion:vConfig};
- v.innerHTML='<div class="vwrap"><span class="gorro" aria-hidden="true"></span>'+V[tab]()+'</div>';{const h=v.querySelector('.vwrap h2');const n=NAV.find(x=>x[0]===tab);if(h&&n){h.classList.add('vh');h.innerHTML=`<span class="hx">${SV(IC[n[2]])}</span><span class="vt"><small>Relámpago Navideño</small><span>${h.innerHTML}</span></span>`}}bind();if(tab==='resultados')filtraRes();if(tab==='llave')bindBk();if(tab==='premiacion')bindPremios();document.querySelectorAll('[data-rep]').forEach(b=>b.onclick=()=>descargarRep(b.dataset.rep==='*'?Object.keys(REP):[b.dataset.rep]));revisaCampeon();revisaAviso();watchInsc();watchFotos();santa(tab);
+ v.innerHTML='<div class="vwrap"><span class="gorro" aria-hidden="true"></span>'+V[tab]()+'</div>';{const h=v.querySelector('.vwrap h2');const n=NAV.find(x=>x[0]===tab);if(h&&n){h.classList.add('vh');h.innerHTML=`<span class="hx">${SV(IC[n[2]])}</span><span class="vt"><small>Relámpago Navideño</small><span>${h.innerHTML}</span></span>`}}bind();if(tab==='resultados')filtraRes();if(tab==='llave')bindBk();if(tab==='premiacion')bindPremios();document.querySelectorAll('[data-rep]').forEach(b=>b.onclick=async()=>{if(b.disabled)return;b.disabled=true;const tx=b.innerHTML;b.innerHTML='Generando…';await descargarRep(b.dataset.rep==='*'?Object.keys(REP):[b.dataset.rep],b.dataset.fmt||'xlsx');b.disabled=false;b.innerHTML=tx});revisaCampeon();revisaAviso();watchInsc();watchFotos();santa(tab);
 }
 function bind(){
  const on=(s,ev,f)=>{const e=$(s);if(e)e[ev]=f};
