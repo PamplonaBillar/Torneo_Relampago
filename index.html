@@ -2013,7 +2013,9 @@ function borrarTodo(){
 /* ---------- render ---------- */
 function render(){
  {const se=$('#santa');if(se)se.hidden=true}
- if(location.hash==='#inscripcion'){$('#insPage').hidden=false;$('#landing').hidden=true;$('#app').hidden=true;$('#insBox').innerHTML=vInscPublica();bindInscPublica();return}
+ if(location.hash==='#inscripcion'){$('#insPage').hidden=false;$('#landing').hidden=true;$('#app').hidden=true;
+  {const I=inscInfo();let ya='';try{ya=I?localStorage.getItem('relampago:insc:'+I.id)||'':''}catch(e){}const k=JSON.stringify([idx===undefined,I,ya]);const bx=$('#insBox');if(bx.dataset.k===k&&$('#finsc'))return;bx.dataset.k=k}
+  $('#insBox').innerHTML=vInscPublica();bindInscPublica();return}
  $('#insPage').hidden=true;
  const land=!DEMO&&!ROL;
  $('#landing').hidden=!land;$('#app').hidden=land;
@@ -2156,8 +2158,9 @@ const SBDB={doc(path){const ref={
  async set(d){const{error}=await SB.from(TB).upsert({path,data:d,updated_at:new Date().toISOString()});if(error)throw sbErr(error)},
  async delete(){const{error}=await SB.from(TB).delete().eq('path',path);if(error)throw sbErr(error)},
  onSnapshot(next,err){let vivo=true;
-  const leer=()=>ref.get().then(s=>{if(vivo)next(s)},e=>{if(vivo&&err)err(e)});leer();
-  const ch=SB.channel('d-'+path.replace(/[^a-z0-9]/gi,'_')+'-'+Math.random().toString(36).slice(2,7)).on('postgres_changes',{event:'*',schema:'public',table:TB,filter:'path=eq.'+path},p=>{if(!vivo)return;const r=p.new;if(r&&r.data)next({exists:true,data:()=>r.data,metadata:{fromCache:false,hasPendingWrites:false}});else leer()}).subscribe();
+  let ult;const dar=s=>{const k=s.exists?JSON.stringify(s.data()):'∅';if(k===ult)return;ult=k;next(s)};
+  const leer=()=>ref.get().then(s=>{if(vivo)dar(s)},e=>{if(vivo&&err)err(e)});leer();
+  const ch=SB.channel('d-'+path.replace(/[^a-z0-9]/gi,'_')+'-'+Math.random().toString(36).slice(2,7)).on('postgres_changes',{event:'*',schema:'public',table:TB,filter:'path=eq.'+path},p=>{if(!vivo)return;const r=p.new;if(r&&r.data)dar({exists:true,data:()=>r.data,metadata:{fromCache:false,hasPendingWrites:false}});else leer()}).subscribe();
   const poll=setInterval(()=>{if(document.visibilityState==='visible')leer()},30000);
   return()=>{vivo=false;clearInterval(poll);SB.removeChannel(ch)}}};return ref}};
 let SESION=false,EMAIL='';
