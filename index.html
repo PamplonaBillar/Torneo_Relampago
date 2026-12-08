@@ -1157,6 +1157,39 @@ input[type=datetime-local]{border-radius:10px;border:1px solid #dcd3bf;padding:8
 #santa.min .sfig{transform:translateY(52%)!important}
 #santa .sbub{right:70%!important;bottom:74%!important}
 @media(max-width:1000px){#santa{width:104px!important;right:4px!important;z-index:30!important}#santa svg,#santa .wave{animation:sbob 4s ease-in-out infinite!important}#santa .wave{animation:swave 1.8s ease-in-out infinite!important}}
+
+/* ===== estilo unificado de secciones ===== */
+.vwrap .card:not(.hud *):not(.empty){position:relative;background:linear-gradient(180deg,#fffef9,#fbf7ec);border:1px solid #e3d3a4;border-radius:18px;box-shadow:0 1px 0 #fff inset,0 1px 2px #0f3d2d0d,0 16px 34px -22px #0f3d2d55}
+.vwrap .card:not(.hud *):not(.empty)::after{content:"";position:absolute;left:22px;right:22px;top:-1px;height:2px;border-radius:2px;background:linear-gradient(90deg,transparent,#d4a93a,transparent);pointer-events:none}
+.vwrap .card.danger:not(.hud *)::after{background:linear-gradient(90deg,transparent,#c0392b,transparent)}
+.vwrap .card:not(.hud *)>h3,.vwrap .card:not(.hud *)>.row>h3,.vwrap .card:not(.hud *)>.row>div>h3,.vwrap .card:not(.hud *)>div:first-child>h3{display:flex;align-items:center;gap:10px;color:#0f3d2d;letter-spacing:.01em}
+.vwrap .card:not(.hud *)>h3::before,.vwrap .card:not(.hud *)>.row>h3::before,.vwrap .card:not(.hud *)>.row>div>h3::before,.vwrap .card:not(.hud *)>div:first-child>h3::before{content:"";flex:none;width:13px;height:15px;clip-path:polygon(50% 0,100% 25%,100% 75%,50% 100%,0 75%,0 25%);background:linear-gradient(160deg,#f6dc8c,#b48a2c);box-shadow:0 0 8px #d4a93a}
+.vwrap .card.empty{border-radius:18px;border:1px dashed #d9c48c;background:repeating-linear-gradient(135deg,#fffdf6 0 12px,#fbf6e8 12px 24px)}
+/* tiras de cifras (premiación, reportes) */
+.vwrap .pkp>div,.pkp>div:not(.hl){position:relative;overflow:hidden;isolation:isolate;background:linear-gradient(155deg,#14432f 0%,#0b2a1e 60%,#071c14 100%)!important;border:1px solid #d9b45a55!important;border-radius:16px!important;box-shadow:0 14px 30px -20px #0b2a1ecc!important;padding:14px 18px 16px!important}
+.vwrap .pkp>div::before{content:"";position:absolute;inset:0;z-index:-1;background-image:linear-gradient(#ffffff08 1px,transparent 1px),linear-gradient(90deg,#ffffff08 1px,transparent 1px);background-size:20px 20px}
+.vwrap .pkp>div::after{content:"";position:absolute;left:16px;right:16px;top:0;height:2px;background:linear-gradient(90deg,transparent,#f3d27a,transparent)}
+.pkp span{color:#a9c9b8!important;font-weight:700;letter-spacing:.14em!important}
+.pkp b{color:#f3d27a!important;font-size:26px!important;margin-top:2px}
+.pkp small{color:#ffffff8c!important}
+.pkp .hl{box-shadow:0 0 0 1px #f3d27a88,0 0 24px -4px #f3d27a66,0 14px 30px -20px #000!important}
+.pkp .hl b{font-size:30px!important;background:linear-gradient(180deg,#fff6d6,#e7bf55);-webkit-background-clip:text;background-clip:text;color:transparent!important}
+.pkp b.neg,.pkp .pg-pe b{color:#ff8f86!important}
+.pkp .pg-ok b{color:#7ef0ae!important}
+.pkp .pg-rv b{color:#ffd76a!important}
+/* tablas */
+.vwrap .card:not(.hud *) table:not(.pcfg) th{background:linear-gradient(180deg,#155038,#0d3324)!important;color:#f3d27a!important;font-size:11.5px;text-transform:uppercase;letter-spacing:.12em;font-weight:800;border-bottom:2px solid #d4a93a!important}
+.vwrap .card:not(.hud *) table:not(.pcfg) thead th:first-child{border-top-left-radius:12px}
+.vwrap .card:not(.hud *) table:not(.pcfg) thead th:last-child{border-top-right-radius:12px}
+.vwrap .card:not(.hud *) table:not(.pcfg) tbody tr:hover td{background-color:#f4efe0}
+/* grupos sorteados (vista simple) */
+.g{border-radius:16px!important;border:1px solid #e3d3a4!important;border-top:1px solid #e3d3a4!important;box-shadow:0 16px 30px -22px #0f3d2d66!important}
+.g header{background:linear-gradient(135deg,#1d5c42,#0b2a1e)!important;color:#fff!important;padding:13px 16px!important;border-bottom:2px solid #d4a93a!important;display:flex;align-items:center;justify-content:space-between}
+.g header b{color:#fff!important;font-size:19px}
+.g header span{color:#f3d27a!important;font-size:11.5px;letter-spacing:.12em;text-transform:uppercase;font-weight:800;border:1px solid #f3d27a88;border-radius:999px;padding:2px 10px}
+/* títulos de sección secundarios */
+.vwrap h3.sec2,.vwrap .row>h3:only-child{color:#0f3d2d}
+@media(max-width:700px){.pkp{grid-template-columns:repeat(2,minmax(0,1fr))!important;gap:10px!important}.vwrap .pkp>div{padding:12px 12px 14px!important}.pkp span{font-size:10.5px!important;letter-spacing:.08em!important}.pkp b,.pkp .hl b{font-size:20px!important;white-space:nowrap}.pkp .hl:only-child{grid-column:1/-1}.pkp .hl b{font-size:22px!important}}
 </style>
 <script>new MutationObserver(()=>{for(const c of document.querySelectorAll('.stack td:not([data-l])')){let i=0,p=c;while(p=p.previousElementSibling)i+=p.colSpan;c.dataset.l=c.closest('table').rows[0].cells[i]?.textContent||''}}).observe(document,{childList:true,subtree:true})</script>
 </head>
