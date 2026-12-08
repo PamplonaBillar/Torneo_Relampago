@@ -987,6 +987,27 @@ tr.pg-pendiente td{background:linear-gradient(90deg,#fde9ea,#fff7f7)!important}t
 .pagrec{border-top:0;margin-top:14px;padding:12px;border-radius:12px;background:#fffaf0;border:1px solid #d6a52055}
 .ilink{min-height:34px;padding:4px 8px;font-size:14px;max-width:220px}
 .pgc small.med{display:block;width:100%;font-size:11.5px;color:#8a6413}
+
+/* ===== anuncio ===== */
+.anun{position:relative;display:grid;grid-template-columns:minmax(0,1fr);overflow:hidden;border-radius:18px;margin:0 0 20px;color:#fff;
+ background:radial-gradient(120% 140% at 0 0,#8e1b14 0,#5e0a12 45%,#0f3d2d 100%);box-shadow:0 18px 40px -20px #000a,inset 0 0 0 1px #e2c25a66}
+.anun::after{content:"";position:absolute;inset:0;background:radial-gradient(circle,#ffffff22 1px,transparent 1.5px) 0 0/22px 22px;pointer-events:none;opacity:.6}
+.anun:has(.anunimg){grid-template-columns:minmax(0,300px) minmax(0,1fr)}
+.anunimg{width:100%;height:100%;max-height:420px;object-fit:cover;position:relative;z-index:1}
+.anunb{position:relative;z-index:1;padding:20px 22px}
+.anuneyb{display:inline-flex;align-items:center;gap:6px;font-size:11.5px;letter-spacing:.24em;text-transform:uppercase;color:#f3dc9a;font-weight:700}.anuneyb .ic{width:16px;height:16px}
+.anun h3{margin:6px 0 10px;font-size:24px;color:#fff;text-shadow:0 2px 8px #0006}
+.anuntx{white-space:pre-line;font-size:16px;line-height:1.5;color:#f6efe0}
+.anun.portada{margin:14px auto 18px;max-width:640px;text-align:left}.anun.portada .anuntx{max-height:260px;overflow:auto;font-size:15px}
+.anun.insc{max-width:640px;margin:28px auto -28px}.anun.insc .anuntx{max-height:220px;overflow:auto;font-size:15px}
+@media(max-width:700px){.anun:has(.anunimg){grid-template-columns:1fr}.anunimg{max-height:260px}.anun.insc{margin:16px 12px -8px}}
+.anun{text-align:left}.anun .row{justify-content:flex-start}
+.plimit{display:flex;gap:12px;align-items:flex-start;padding:12px 14px;border-radius:12px;background:#fff4d6;border:1px solid #d6a520;color:#5a4208;text-align:left}
+.plimit .plic .ic{width:24px;height:24px;color:#b8860b;flex:none}.plimit b{color:#7a5a06}.plimit p{margin:2px 0 0;font-size:15px}
+.plimit.venc{background:#fdecec;border-color:#c0392b}.plimit.venc .plic .ic,.plimit.venc b{color:#a3162a}
+.plimit .chk{display:flex;gap:10px;align-items:flex-start;margin-top:8px;font-weight:700}.plimit .chk input{width:20px;height:20px;flex:none;margin-top:2px}
+.plfecha{font-size:14px;color:#7a5a06}
+input[type=datetime-local]{border-radius:10px;border:1px solid #dcd3bf;padding:8px 11px;min-height:44px;font:inherit;background:#fffffff0}
 </style>
 <script>new MutationObserver(()=>{for(const c of document.querySelectorAll('.stack td:not([data-l])')){let i=0,p=c;while(p=p.previousElementSibling)i+=p.colSpan;c.dataset.l=c.closest('table').rows[0].cells[i]?.textContent||''}}).observe(document,{childList:true,subtree:true})</script>
 </head>
@@ -1005,6 +1026,7 @@ tr.pg-pendiente td{background:linear-gradient(90deg,#fde9ea,#fff7f7)!important}t
     <div class="cell c2"><svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="7" cy="16" r="4"/><circle cx="17" cy="16" r="4"/><circle cx="12" cy="7" r="4"/></svg><span>Modalidad</span><b>Tres bandas</b><small>Grupos y cuadro final</small></div>
     <div class="cell c3"><svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 21s-7-6.2-7-11.5A7 7 0 0 1 19 9.5C19 14.8 12 21 12 21z"/><circle cx="12" cy="9.5" r="2.5"/></svg><span>Sede</span><b>Massé</b><small>Club de Billar · Pamplona</small></div>
    </div>
+   <div id="lAnun"></div>
    <p class="choose">Elige cómo quieres entrar</p>
    <div class="roles">
     <button class="rolebtn wine" data-rol="admin" type="button"><svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3 4 6v6c0 4.5 3.4 8 8 9 4.6-1 8-4.5 8-9V6z"/><path d="m9 12 2 2 4-4"/></svg><b>Administrador</b><small>Gestión del torneo</small></button>
@@ -1523,9 +1545,9 @@ function celebrar(){
 
 
 /* ---------- premiación ---------- */
-const PREM0=()=>({insc:20000,pagan:0,pct:80,extra:0,modo:'pct',pub:true,mil:true,
- p:[{k:'1',n:'Campeón',c:1,pct:45,v:0,e:'Trofeo'},{k:'2',n:'Subcampeón',c:1,pct:25,v:0,e:'Medalla de plata'},{k:'3',n:'Semifinalistas (3.º y 4.º)',c:2,pct:15,v:0,e:'Medalla de bronce'},{k:'5',n:'Cuartofinalistas (5.º al 8.º)',c:4,pct:15,v:0,e:''}],
- s:[{k:'mp',n:'Mejor promedio general',v:0,e:''},{k:'sm',n:'Serie mayor',v:0,e:''}]});
+const PREM0=()=>({insc:20000,pagan:0,pct:80,extra:0,modo:'fijo',pub:true,mil:true,
+ p:[{k:'1',n:'Campeón',c:1,pct:50,v:1500000,e:'Trofeo'},{k:'2',n:'Subcampeón',c:1,pct:16.5,v:500000,e:'Medalla de plata'},{k:'3',n:'Terceros (dos semifinalistas)',c:2,pct:16.5,v:250000,e:'Medalla de bronce'},{k:'5',n:'Del 5.º al 8.º puesto',c:4,pct:13.5,v:100000,e:''}],
+ s:[{k:'mp',n:'Mejor promedio general',v:0,e:''},{k:'sm',n:'Mejor serie',v:100000,e:''}]});
 function prem(){if(!T.prem)T.prem=PREM0();return T.prem}
 const cop=v=>'$ '+Math.round(v||0).toLocaleString('es-CO');
 function premCalc(){
@@ -1689,7 +1711,7 @@ function vInscPublica(){
  if(!I||!I.on)return`<div class="insc">${logo}<h1>Inscripciones <span class="xm">cerradas</span></h1><p class="lead">En este momento no hay inscripciones abiertas para el relámpago. Consulta con el organizador.</p>${back}</div>`;
  let ya=null;try{ya=localStorage.getItem('relampago:insc:'+I.id)}catch(e){}
  const head=`${logo}<span class="eyb">Inscripción</span><h1>${esc(I.nombre||'Torneo Relámpago Navideño')}</h1><div class="insmeta"><span>${SV(IC.cal)}${esc(fmtF(I.fecha||hoy()))}${I.hora?' · '+esc(I.hora):''}</span><span>${SV('<path d="M12 21s-7-6.2-7-11.5A7 7 0 0 1 19 9.5C19 14.8 12 21 12 21z"/><circle cx="12" cy="9.5" r="2.5"/>')}${esc(I.sede||'Massé Club de Billar')}</span></div>`;
- if(ya)return`<div class="insc">${head}<div class="insok"><span class="avbell">${SV('<path d="m5 12 5 5 9-10"/>')}</span><h2>¡Inscripción enviada!</h2><p><b>${esc(ya)}</b>, el organizador revisará tu solicitud y te confirmará en la lista de participantes.</p></div>${I.pago?.on?(()=>{let md='';try{md=localStorage.getItem('relampago:insc:med:'+I.id)||''}catch(e){}return md==='comp'?'':`<div class="pagob" style="text-align:left;margin-bottom:14px"><b>${md==='club'?'Recuerda pagar en el club antes del sorteo.':'Sube tu comprobante antes del sorteo'}</b><p class="note" style="margin:4px 0 10px">${md==='club'?'Si prefieres pagar por transferencia, también puedes subir el comprobante aquí:':'Cuando pagues, entra a este enlace con el mismo celular con el que te inscribiste:'}</p><a class="btn y" href="#pago">Subir comprobante de pago</a><p class="note" style="margin:8px 0 0;word-break:break-all">${esc(enlacePago())}</p></div>`})():''}<div class="row" style="justify-content:center;gap:10px"><button class="btn" id="insOtra">Inscribir a otro jugador</button>${back}</div></div>`;
+ if(ya)return`<div class="insc">${head}<div class="insok"><span class="avbell">${SV('<path d="m5 12 5 5 9-10"/>')}</span><h2>¡Inscripción enviada!</h2><p><b>${esc(ya)}</b>, el organizador revisará tu solicitud y te confirmará en la lista de participantes.</p></div>${I.pago?.on?(()=>{let md='';try{md=localStorage.getItem('relampago:insc:med:'+I.id)||''}catch(e){}return md==='comp'?'':`<div class="pagob" style="text-align:left;margin-bottom:14px"><b>${md==='club'?'Recuerda pagar en el club antes del sorteo.':'Sube tu comprobante antes del sorteo'}</b>${I.pago.limite?`<p class="plfecha" style="margin:4px 0 0">Fecha límite: <b>${esc(fLim(I.pago.limite))}</b>. ${esc(I.pago.aviso||AVISO0)}</p>`:`<p class="plfecha" style="margin:4px 0 0">${esc(I.pago.aviso||AVISO0)}</p>`}<p class="note" style="margin:4px 0 10px">${md==='club'?'Si prefieres pagar por transferencia, también puedes subir el comprobante aquí:':'Cuando pagues, entra a este enlace con el mismo celular con el que te inscribiste:'}</p><a class="btn y" href="#pago">Subir comprobante de pago</a><p class="note" style="margin:8px 0 0;word-break:break-all">${esc(enlacePago())}</p></div>`})():''}<div class="row" style="justify-content:center;gap:10px"><button class="btn" id="insOtra">Inscribir a otro jugador</button>${back}</div></div>`;
  return`<div class="insc">${head}<form id="finsc" class="insf" autocomplete="on">
  <label class="f full">Nombre completo *<input type="text" id="iN" required minlength="5" maxlength="80" autocomplete="name" placeholder="Nombres y apellidos"></label>
  <label class="f">Celular / WhatsApp *<input type="tel" id="iT" required inputmode="tel" maxlength="20" autocomplete="tel" placeholder="300 123 4567"></label>
@@ -1717,7 +1739,7 @@ function bindInscPublica(){
   const P=I.pago&&I.pago.on?I.pago:null;
   if(FOTO&&!$('#iFok').checked){$('#iErr').textContent='Marca la autorización para publicar tu foto, o quítala.';return}
   const med=f.querySelector('[name=iMed]:checked')?.value||'';
-  if(P){if(!med){$('#iErr').textContent='Elige cómo vas a pagar la inscripción.';return}if(med==='comp'){if(!COMP){$('#iErr').textContent='Adjunta la foto, captura o documento del pago.';return}if(!$('#iPok').checked){$('#iErr').textContent='Marca la casilla sobre el comprobante para continuar.';return}}}
+  if(P){if(!med){$('#iErr').textContent='Elige cómo vas a pagar la inscripción.';return}if(!$('#iLim')?.checked){$('#iErr').textContent='Marca «Entiendo y acepto esta condición» sobre el plazo de pago.';return}if(med==='comp'){if(!COMP){$('#iErr').textContent='Adjunta la foto, captura o documento del pago.';return}if(!$('#iPok').checked){$('#iErr').textContent='Marca la casilla sobre el comprobante para continuar.';return}}}
   const extra={};if(FOTO){extra.foto=FOTO;extra.fotoOk=true}if(P)extra.pago={med,comp:med==='comp'?COMP:null};try{localStorage.setItem('relampago:insc:med:'+I.id,med)}catch(e){}
   $('#iErr').textContent='';
   const datos={nombre:n,tel:t,ciudad:$('#iC').value.trim(),nac:$('#iP').value.trim(),club:$('#iK').value.trim(),...extra};
@@ -1747,7 +1769,7 @@ async function pdfAImagen(file){if(file.size>8e6)throw new Error('grande');const
 async function leerComprobante(file){if(!file)throw new Error('vacio');if(/pdf$/i.test(file.type)||/\.pdf$/i.test(file.name))return pdfAImagen(file);return comprimir(file,1100,.6)}
 function fotoCuadrada(file){return new Promise((res,rej)=>{comprimir(file,600,.9).then(u=>{const im=new Image();im.onload=()=>{const s=Math.min(im.width,im.height),c=document.createElement('canvas');c.width=c.height=160;c.getContext('2d').drawImage(im,(im.width-s)/2,(im.height-s)/2,s,s,0,0,160,160);res(c.toDataURL('image/jpeg',.72))};im.onerror=rej;im.src=u}).catch(rej)})}
 const PAGOST={pendiente:'Pendiente',revisar:'Por verificar',pagado:'Pagado'};
-function pagoCfg(){if(!T.pagoCfg)T.pagoCfg={on:false,valor:prem().insc||20000,medios:'',link:'',qr:'',comp:'opc',efectivo:true};return T.pagoCfg}
+function pagoCfg(){if(!T.pagoCfg)T.pagoCfg={on:false,valor:prem().insc||20000,medios:'Número de cuentas:\n\n• Nequi 3103316451\n  Juan Medina\n\n• Llave Bold\n  @bold3135530545',link:'',qr:'',comp:'opc',efectivo:true};return T.pagoCfg}
 async function syncInsc(){if(DEMO||LOCAL)return;const pc=T.pagoCfg?.on?{...T.pagoCfg}:null;try{await saveIdx({...(idx||{actual:T.id,lista:[]}),insc:{on:!!T.insOn,id:T.id,nombre:T.nombre,fecha:T.fecha,sede:T.sede,hora:T.hora||'',foto:T.fotoOn!==false,pago:pc}})}catch(e){toast('No se pudo publicar la configuración de la inscripción.')}}
 function verComprobante(src,tit){modal(`<h3>${esc(tit||'Comprobante de pago')}</h3>${okImg(src)?`<img src="${src}" alt="Comprobante" class="compimg">`:'<p class="note">No se encontró la imagen del comprobante.</p>'}<div class="row" style="justify-content:flex-end;margin-top:12px"><button class="btn" data-a="x">Cerrar</button></div>`)}
 async function verCompJug(id){const v=await dref('privado/c-'+id).get().catch(()=>null);verComprobante(v?.img,'Comprobante · '+nm(id))}
@@ -1758,6 +1780,8 @@ function cardPago(){const P=pagoCfg(),on=!!P.on;
  <label class="tg" style="margin-top:12px"><input type="checkbox" id="pfOn"${T.fotoOn!==false?' checked':''}><span class="sw"></span><span><b>Pedir foto del jugador (opcional para él).</b> Solo se publica si el jugador marca la autorización.</span></label>
  <label class="tg"><input type="checkbox" id="ppOn"${on?' checked':''}><span class="sw"></span><span><b>Cobrar la inscripción al registrarse.</b> Se muestran el valor y tus medios de pago, y el jugador debe adjuntar el comprobante.</span></label>
  <div class="fields" style="margin-top:10px"><label class="f">Valor de la inscripción ($)<input type="number" id="ppVal" min="0" step="1000" value="${P.valor||0}"></label>
+ <label class="f">Fecha y hora límite para pagar<input type="datetime-local" id="ppLim" value="${esc(P.limite||'')}"></label>
+ <label class="f" style="grid-column:1/-1">Aviso sobre el plazo de pago (lo verá el jugador y deberá aceptarlo)<textarea id="ppAv" rows="2" maxlength="400">${esc(P.aviso||AVISO0)}</textarea></label>
  <label class="f" style="grid-column:1/-1">Medios de pago (lo que verá el jugador)<textarea id="ppMed" rows="3" maxlength="400" placeholder="Ej.: Nequi 300 123 4567 · Bancolombia ahorros 123-456789-00 a nombre de Massé Club de Billar">${esc(P.medios||'')}</textarea></label></div>
  <div class="row" style="align-items:center;gap:14px;margin-top:10px">${okImg(P.qr)?`<img src="${P.qr}" class="qrprev" alt="Código QR">`:'<span class="qrprev vac">QR</span>'}<div><b>Código QR de pago (opcional)</b><p class="note" style="margin:2px 0 8px">Sube la imagen del QR de Nequi, Daviplata o Bancolombia.</p><div class="row"><label class="btn">Subir QR<input type="file" id="ppQr" accept="image/*" hidden></label>${P.qr?'<button class="btn" id="ppQrX">Quitar</button>':''}</div></div></div>
  <label class="tg" style="margin-top:12px"><input type="checkbox" id="ppClub"${P.club!==false?' checked':''}><span class="sw"></span><span><b>Permitir «Pagaré en el club».</b> El jugador se inscribe y paga al llegar; queda «Pendiente» hasta que lo marques como «Pagado».</span></label>
@@ -1766,7 +1790,7 @@ function cardPago(){const P=pagoCfg(),on=!!P.on;
  <div class="lkbox"><input type="text" readonly value="${esc(enlacePago())}"><button class="btn" id="ppLkCp">Copiar enlace</button><button class="btn wa" id="ppLkWa">Compartir por WhatsApp</button><a class="btn" href="#pago">Ver página</a></div>
  <div class="row" style="justify-content:flex-end;margin-top:12px"><button class="btn y" id="ppSave">Guardar</button></div></div>`}
 function bindPago(){const c=$('#cpago');if(!c)return;
- const tomar=()=>{const P=pagoCfg();Object.assign(P,{on:$('#ppOn').checked,valor:Math.max(0,parseFloat($('#ppVal').value)||0),comp:'obl',medios:$('#ppMed').value.trim(),link:'',efectivo:false,club:$('#ppClub').checked,despues:$('#ppDesp').checked});T.fotoOn=$('#pfOn').checked;if(P.valor)prem().insc=P.valor;return true};
+ const tomar=()=>{const P=pagoCfg();Object.assign(P,{on:$('#ppOn').checked,valor:Math.max(0,parseFloat($('#ppVal').value)||0),comp:'obl',medios:$('#ppMed').value.trim(),link:'',efectivo:false,club:$('#ppClub').checked,despues:$('#ppDesp').checked,limite:$('#ppLim').value||'',aviso:$('#ppAv').value.trim()||AVISO0});T.fotoOn=$('#pfOn').checked;if(P.valor)prem().insc=P.valor;return true};
  $('#ppQr').onchange=async e=>{try{const u=await comprimir(e.target.files[0],520,.85);tomar();pagoCfg().qr=u;save();syncInsc()}catch(err){toast('No se pudo leer la imagen del QR.')}};
  const x=$('#ppQrX');if(x)x.onclick=()=>{tomar();pagoCfg().qr='';save();syncInsc()};
  $('#ppSave').onclick=()=>{tomar();save();syncInsc();toast('Configuración de foto y pago guardada.')};
@@ -1777,6 +1801,7 @@ function bloqueFoto(I){if(I.foto===false)return'';return`<div class="full fotob"
 function bloquePago(I){const P=I.pago;if(!P||!P.on)return'';
  return`<div class="full pagob"><div class="pagoh"><span>Valor de la inscripción</span><b>${cop(P.valor)}</b></div>
  ${P.medios?`<p class="pmed">${esc(P.medios)}</p>`:''}${okImg(P.qr)?`<img src="${P.qr}" class="qrpub" alt="Código QR de pago">`:''}
+ ${avisoLimHTML(P,true)}
  <fieldset class="pmeds"><legend>¿Cómo vas a pagar? *</legend>
  <label class="opt"><input type="radio" name="iMed" value="comp"><span><b>Ya pagué y adjunto el comprobante</b><small>Foto, captura de pantalla o PDF del pago.</small></span></label>
  ${P.club!==false?'<label class="opt"><input type="radio" name="iMed" value="club"><span><b>Pagaré en el club</b><small>En efectivo o transferencia al llegar, antes del sorteo.</small></span></label>':''}
@@ -1872,6 +1897,10 @@ function vReportes(){const pc=k=>T.jug.filter(j=>j.pago===k).length;
  <div class="repg">${Object.entries(REP).map(([k,r])=>`<div class="card repc"><span class="hx sm">${SV(IC.download)}</span><div><h3>${r.n}</h3><p class="note">${r.d}</p></div><div class="row repb"><button class="btn" data-rep="${k}" data-fmt="xlsx">Excel</button><button class="btn pdfb" data-rep="${k}" data-fmt="pdf">PDF</button></div></div>`).join('')}</div>`}
 
 /* ---------- pago en el club / comprobante después ---------- */
+const AVISO0='El jugador que no cancele la inscripción dentro de las fechas estipuladas no será tenido en cuenta para el sorteo.';
+const fLim=l=>{if(!l)return'';const d=new Date(l);return isNaN(d)?'':d.toLocaleString('es-CO',{weekday:'long',day:'numeric',month:'long',hour:'numeric',minute:'2-digit'})};
+function avisoLimHTML(P,conCheck){const lim=fLim(P.limite),venc=P.limite&&new Date(P.limite)<new Date();
+ return`<div class="plimit${venc?' venc':''}"><span class="plic">${SV('<path d="M12 3 2 20h20z"/><path d="M12 10v4M12 17v.5"/>')}</span><div><b>Importante</b><p>${esc(P.aviso||AVISO0)}</p>${lim?`<p class="plfecha">${venc?'El plazo para pagar venció el':'Fecha límite para pagar:'} <b>${esc(lim)}</b></p>`:''}${conCheck?'<label class="chk"><input type="checkbox" id="iLim"><span>Entiendo y acepto esta condición.</span></label>':''}</div></div>`}
 const enlacePago=()=>location.origin+location.pathname+'#pago';
 const MEDP={comp:'Comprobante adjunto',comprobante:'Comprobante adjunto',club:'Pagará en el club',despues:'Subirá el comprobante después'};
 function digitos(t){return String(t||'').replace(/\D/g,'').slice(-10)}
@@ -1889,7 +1918,7 @@ function vPagoPublica(){
  return`<div class="insc">${head}<p class="lead" style="margin-top:0">¿Ya te inscribiste y pagaste después? Escribe el mismo celular con el que te inscribiste y adjunta el comprobante.</p>
  <form id="fpago" class="insf"><label class="f">Celular con el que te inscribiste *<input type="tel" id="qT" required inputmode="tel" maxlength="20" placeholder="300 123 4567"></label><label class="f">Nombre completo<input type="text" id="qN" maxlength="80" placeholder="Para identificarte mejor"></label>
  <input type="text" id="qH" tabindex="-1" autocomplete="off" class="hp" aria-hidden="true">
- <div class="full pagob"><div class="pagoh"><span>Valor de la inscripción</span><b>${cop(P.valor)}</b></div>${P.medios?`<p class="pmed">${esc(P.medios)}</p>`:''}${okImg(P.qr)?`<img src="${P.qr}" class="qrpub" alt="Código QR de pago">`:''}
+ <div class="full pagob"><div class="pagoh"><span>Valor de la inscripción</span><b>${cop(P.valor)}</b></div>${avisoLimHTML(P,false)}${P.medios?`<p class="pmed">${esc(P.medios)}</p>`:''}${okImg(P.qr)?`<img src="${P.qr}" class="qrpub" alt="Código QR de pago">`:''}
  <div class="compup"><b>Comprobante de pago *</b><p class="note" style="margin:2px 0 8px">Foto, captura de pantalla o documento (PDF) del pago.</p>
  <div class="row"><label class="btn">${SV('<path d="M4 8h3l2-3h6l2 3h3v11H4z"/><circle cx="12" cy="13" r="3.5"/>')}Tomar foto<input type="file" id="qCam" accept="image/*" capture="environment" hidden></label><label class="btn">${SV('<path d="M14 3H6v18h12V7z"/><path d="M14 3v4h4M9 13h6M9 17h6"/>')}Subir captura o documento<input type="file" id="qFile" accept="image/*,application/pdf,.pdf" hidden></label></div><div class="compprev" id="qPrev" hidden></div></div>
  <label class="chk"><input type="checkbox" id="qOk"><span>Confirmo que el comprobante corresponde a mi pago y autorizo que el organizador lo use solo para verificarlo (Ley 1581 de 2012).</span></label></div>
@@ -1906,6 +1935,30 @@ function bindPagoPublica(){
   catch(x){$('#qSend').disabled=false;$('#qSend').textContent='Enviar comprobante';err(/row-level|policy|42501/i.test(x?.message||'')?'No se pudo enviar: en este momento no se están recibiendo comprobantes. Avisa al organizador.':'No se pudo enviar. Revisa la conexión e inténtalo de nuevo.'+(x?.message?' ('+String(x.message).slice(0,120)+')':''))}};
 }
 function waPago(){const P=pagoCfg();const txt=`🎱 *${T.nombre}*\n💳 ¿Te inscribiste y vas a pagar después? Sube aquí tu comprobante de pago (${cop(P.valor)}) antes del sorteo 👉 ${enlacePago()}`;window.open('https://wa.me/?text='+encodeURIComponent(txt),'_blank','noopener')}
+
+/* ---------- anuncio / publicidad ---------- */
+const ANUN0=()=>({on:false,titulo:'Despedida de año Massé · 18 y 19 de diciembre',texto:"🎄🎱 ¡Bueno, familia Massé!\n\nAlístense para cerrar el año como se debe, haciendo lo que más nos gusta y disfrutando de esa pasión que nos une: ¡el billar!\n\nEste 18 y 19 de diciembre queremos compartir un rato agradable entre amigos, celebrar todo lo vivido durante este año y disfrutar de una buena competencia, música en vivo, sorteos y una cena de integración.\n\nY, como no podía faltar, vamos a ver quién será el encargado de llevarse el tan esperado ¡Trofeo del Año Viejo! 🏆\n\nMás allá de la competencia, queremos celebrar la amistad y la bonita comunidad que hemos construido alrededor de las mesas.\n\n¡Los esperamos para despedir el año por todo lo alto! 🥂🎱",img:'',portada:true,inicio:true,insc:true});
+function anuncioInfo(){return(DEMO||LOCAL)?(T?.anuncio||null):(idx?.anuncio||null)}
+function anuncioHTML(lugar){const A=anuncioInfo();if(!A||!A.on||!A[lugar]||!(A.titulo||A.texto))return'';
+ return`<div class="anun ${lugar}">${okImg(A.img)?`<img class="anunimg" src="${A.img}" alt="">`:''}<div class="anunb"><span class="anuneyb">${SV('<path d="M3 11v2a1 1 0 0 0 1 1h2l5 4V6L6 10H4a1 1 0 0 0-1 1z"/><path d="M15.5 8.5a5 5 0 0 1 0 7M18.5 5.5a9 9 0 0 1 0 13"/>')}Anuncio</span>${A.titulo?`<h3>${esc(A.titulo)}</h3>`:''}<div class="anuntx">${esc(A.texto||'')}</div>
+ <div class="row" style="gap:8px;margin-top:12px"><button type="button" class="btn wa" data-anunwa>Compartir por WhatsApp</button></div></div></div>`}
+function bindAnuncio(){document.querySelectorAll('[data-anunwa]').forEach(b=>b.onclick=()=>{const A=anuncioInfo();if(!A)return;window.open('https://wa.me/?text='+encodeURIComponent((A.titulo?'*'+A.titulo+'*\n\n':'')+(A.texto||'')+'\n\n👉 '+location.origin+location.pathname),'_blank','noopener')})}
+async function syncAnuncio(){if(DEMO||LOCAL)return;try{await saveIdx({...(idx||{actual:T.id,lista:[]}),anuncio:T.anuncio?{...T.anuncio}:null})}catch(e){toast('No se pudo publicar el anuncio.')}}
+function cardAnuncio(){const A=T.anuncio||ANUN0();
+ return`<div class="card" id="canun" style="margin-bottom:20px"><div class="row" style="justify-content:space-between;align-items:flex-start"><div><h3>Anuncio / publicidad <span class="stp ${A.on?'ok':''}">${A.on?'Publicado':'Sin publicar'}</span></h3><p class="note" style="margin:4px 0 0">Un aviso destacado para promocionar eventos del club (despedida de año, torneos especiales, promociones). Lo ven todos, también quienes no han iniciado sesión.</p></div></div>
+ <div class="fields" style="margin-top:12px;grid-template-columns:1fr"><label class="f">Título<input type="text" id="anT" maxlength="120" value="${esc(A.titulo||'')}"></label>
+ <label class="f">Texto del anuncio<textarea id="anX" rows="12" maxlength="3000">${esc(A.texto||'')}</textarea></label></div>
+ <div class="row" style="align-items:center;gap:14px;margin-top:10px">${okImg(A.img)?`<img src="${A.img}" class="qrprev" style="object-fit:cover" alt="">`:'<span class="qrprev vac">Imagen</span>'}<div><b>Imagen o afiche (opcional)</b><p class="note" style="margin:2px 0 8px">Por ejemplo, el afiche del evento.</p><div class="row"><label class="btn">Subir imagen<input type="file" id="anI" accept="image/*" hidden></label>${A.img?'<button class="btn" id="anIx">Quitar</button>':''}</div></div></div>
+ <p style="margin:14px 0 6px"><b>Dónde se muestra</b></p><div class="row" style="gap:16px;flex-wrap:wrap">
+ <label class="row" style="gap:8px"><input type="checkbox" id="anP"${A.portada!==false?' checked':''} style="width:20px;height:20px">Portada (pantalla de entrada)</label>
+ <label class="row" style="gap:8px"><input type="checkbox" id="anN"${A.inicio!==false?' checked':''} style="width:20px;height:20px">Inicio de la app</label>
+ <label class="row" style="gap:8px"><input type="checkbox" id="anS"${A.insc!==false?' checked':''} style="width:20px;height:20px">Formulario de inscripción</label></div>
+ <div class="row" style="justify-content:flex-end;gap:8px;margin-top:14px">${A.on?'<button class="btn" id="anOff">Retirar anuncio</button>':''}<button class="btn y" id="anOn">${A.on?'Guardar cambios':'Publicar anuncio'}</button></div></div>`}
+function bindCardAnuncio(){if(!$('#canun'))return;const tomar=()=>{const A=T.anuncio||ANUN0();Object.assign(A,{titulo:$('#anT').value.trim(),texto:$('#anX').value.trim(),portada:$('#anP').checked,inicio:$('#anN').checked,insc:$('#anS').checked});T.anuncio=A;return A};
+ $('#anI').onchange=async e=>{try{const u=await comprimir(e.target.files[0],1000,.72);tomar().img=u;save();syncAnuncio()}catch(x){toast('No se pudo leer la imagen.')}};
+ {const x=$('#anIx');if(x)x.onclick=()=>{tomar().img='';save();syncAnuncio()}}
+ $('#anOn').onclick=()=>{const A=tomar();if(!A.titulo&&!A.texto){toast('Escribe el título o el texto del anuncio.');return}A.on=true;save();syncAnuncio();toast('Anuncio publicado.')};
+ {const x=$('#anOff');if(x)x.onclick=()=>{tomar().on=false;save();syncAnuncio();toast('Anuncio retirado.')}}}
 /* ---------- roles y navegación ---------- */
 const SV=p=>`<svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">${p}</svg>`;
 const IC={home:'<path d="M3 10.5 12 3l9 7.5V21H3z"/><path d="M9 21v-7h6v7"/>',users:'<circle cx="9" cy="8" r="3.5"/><path d="M2.5 20c.8-3.6 3.4-5.5 6.5-5.5s5.7 1.9 6.5 5.5"/><path d="M16 4.8a3.3 3.3 0 0 1 0 6.4M18 14.8c2 .7 3.2 2.5 3.6 5.2"/>',balls:'<circle cx="7" cy="16" r="4"/><circle cx="17" cy="16" r="4"/><circle cx="12" cy="7" r="4"/>',grid:'<rect x="3" y="3" width="7" height="7" rx="1"/><rect x="14" y="3" width="7" height="7" rx="1"/><rect x="3" y="14" width="7" height="7" rx="1"/><rect x="14" y="14" width="7" height="7" rx="1"/>',clip:'<rect x="5" y="4" width="14" height="17" rx="2"/><path d="M9 4V3h6v1M9 10h6M9 14h6M9 18h3"/>',trophy:'<path d="M8 4h8v5a4 4 0 0 1-8 0z"/><path d="M8 6H4v1a3 3 0 0 0 4 3M16 6h4v1a3 3 0 0 1-4 3M12 13v4M8 21h8M9 17h6"/>',chart:'<path d="M4 20V10M10 20V4M16 20v-7M22 20H2"/>',cal:'<rect x="3" y="5" width="18" height="16" rx="2"/><path d="M3 10h18M8 3v4M16 3v4"/>',gear:'<circle cx="12" cy="12" r="3"/><path d="M12 2v3M12 19v3M2 12h3M19 12h3M4.9 4.9 7 7M17 17l2.1 2.1M4.9 19.1 7 17M17 7l2.1-2.1"/>',shield:'<path d="M12 3 4 6v6c0 4.5 3.4 8 8 9 4.6-1 8-4.5 8-9V6z"/><path d="m9 12 2 2 4-4"/>',user:'<circle cx="12" cy="8" r="4"/><path d="M4 21c1-4 4.2-6 8-6s7 2 8 6"/>',menu:'<path d="M4 6h16M4 12h16M4 18h16"/>',download:'<path d="M12 3v12"/><path d="m7 10 5 5 5-5"/><path d="M4 17v3h16v-3"/>',medal:'<path d="M7.5 2h3.5l2 5M16.5 2H13l-1.2 3"/><circle cx="12" cy="15" r="6.5"/><path d="m12 11.6 1 2.1 2.3.3-1.65 1.6.4 2.3L12 16.8l-2.05 1.1.4-2.3L8.7 14l2.3-.3z"/>'};
@@ -1953,7 +2006,7 @@ function vInicio(){
  const L=T.grupos.length?llaveInfo(T.grupos.length):null,cls=R?T.llave.seeds.length:(T.grupos.length?T.grupos.length*c.clas:0);
  const kp=(ic,col,lab,val,sub='')=>`<div class="kp"><span class="kt" style="--k:${col}">${SV(IC[ic])}</span><div><span>${lab}</span><b>${val}</b>${sub?`<small>${sub}</small>`:''}</div></div>`;
  const champ=fin&&fin.w?statsTodos().find(x=>x.id===fin.w):null;
- return`<section class="hero2"><div class="h2bg" aria-hidden="true"></div>
+ return anuncioHTML('inicio')+`<section class="hero2"><div class="h2bg" aria-hidden="true"></div>
   <div class="h2txt"><span class="h2badge">${ADMIN?'Panel del administrador':'Consulta del torneo'}</span><h1>${esc(T.nombre)}</h1><p class="h2sub">${esc(T.subtitulo||'Relámpago de billar a 3 bandas · Edición navideña')}</p>
   <p class="h2meta"><span>${SV(IC.cal)}${esc(fmtF(T.fecha))}${T.hora?' · '+esc(T.hora):''}</span><span>${SV('<path d="M12 21s-7-6.2-7-11.5A7 7 0 0 1 19 9.5C19 14.8 12 21 12 21z"/><circle cx="12" cy="9.5" r="2.5"/>')}${esc(T.sede||'Massé Club de Billar')}${T.ciudad?' · '+esc(T.ciudad):''}</span>${T.organizador?`<span>${SV(IC.users)}${esc(T.organizador)}</span>`:''}</p>${acc?`<div class="row" style="margin-top:6px">${acc}</div>`:''}</div>
   <div class="h2fase"><span>Fase actual</span><b>${esc(fase[0])}</b><small>${esc(fase[1])}</small></div></section>
@@ -2025,7 +2078,7 @@ function vJornadas(){
 }
 function vConfig(){
  const c=T.cfg;
- return`<h2>Configuración</h2><p class="lead">Datos y distancias de esta jornada. Lo del sorteo (jugadores por grupo, clasificados, mesas) se ajusta en Sorteo.</p>
+ return`<h2>Configuración</h2><p class="lead">Datos y distancias de esta jornada. Lo del sorteo (jugadores por grupo, clasificados, mesas) se ajusta en Sorteo.</p>${cardAnuncio()}
  <div class="card" style="margin-bottom:20px"><h3 style="margin-bottom:12px">Datos generales</h3><div class="dg">
  <label class="f">Nombre del campeonato<input type="text" id="jn" value="${esc(T.nombre)}"></label><label class="f">Subtítulo<input type="text" id="jsub" value="${esc(T.subtitulo||'')}"></label>
  <label class="f">Ciudad<input type="text" id="jc" value="${esc(T.ciudad||'')}"></label><label class="f">Sede<input type="text" id="js" value="${esc(T.sede)}"></label>
@@ -2078,11 +2131,11 @@ function render(){
  {const se=$('#santa');if(se)se.hidden=true}
  if(location.hash==='#inscripcion'||location.hash==='#pago'){const pg=location.hash==='#pago';$('#insPage').hidden=false;$('#landing').hidden=true;$('#app').hidden=true;
   {const I=inscInfo();let ya='';try{ya=I?localStorage.getItem((pg?'relampago:pago:':'relampago:insc:')+I.id)||'':''}catch(e){}const k=JSON.stringify([pg,idx===undefined,I,ya]);const bx=$('#insBox');if(bx.dataset.k===k&&$(pg?'#fpago':'#finsc'))return;bx.dataset.k=k}
-  $('#insBox').innerHTML=pg?vPagoPublica():vInscPublica();pg?bindPagoPublica():bindInscPublica();return}
+  $('#insBox').innerHTML=(pg?'':anuncioHTML('insc'))+(pg?vPagoPublica():vInscPublica());bindAnuncio();pg?bindPagoPublica():bindInscPublica();return}
  $('#insPage').hidden=true;
  const land=!DEMO&&!ROL;
  $('#landing').hidden=!land;$('#app').hidden=land;
- if(land){$('#lFecha').textContent=T?fmtF(T.fecha).replace(/ de \d{4}$/,''):'Un día a la semana';$('#lFecha2').textContent=T?'Jornada de esta semana':'Jornada semanal';$('#lDemo').hidden=!(LOCAL||idx?.demo||location.hash==='#demo');$('#lInsc').hidden=!inscInfo()?.on;return}
+ if(land){$('#lFecha').textContent=T?fmtF(T.fecha).replace(/ de \d{4}$/,''):'Un día a la semana';$('#lFecha2').textContent=T?'Jornada de esta semana':'Jornada semanal';$('#lAnun').innerHTML=anuncioHTML('portada');bindAnuncio();$('#lDemo').hidden=!(LOCAL||idx?.demo||location.hash==='#demo');$('#lInsc').hidden=!inscInfo()?.on;return}
  const vis=NAV.filter(n=>!n[3]||ADMIN).map(n=>n[0]);
  let tab=location.hash.slice(1);if(!vis.includes(tab))tab='inicio';
  const link=(n,cls)=>`<a class="${cls}${n[3]?' adm':''}" href="#${n[0]}"${n[0]===tab?' aria-current="page"':''}>${SV(IC[n[2]])}${n[1]}${n[3]&&cls?'<span class="tag">Admin</span>':''}</a>`;
@@ -2105,7 +2158,7 @@ function render(){
  }
  if(!ADMIN&&idx&&idx.publico===false&&!(typeof SESION!=='undefined'&&SESION)&&!DEMO){v.innerHTML=`<div class="card empty"><div class="balls"><span class="ball bw"></span><span class="ball by"></span><span class="ball br"></span></div><b>Consulta privada.</b><br>El organizador limitó la consulta del torneo a personas con cuenta.${typeof SB!=='undefined'&&SB?'<div class="row" style="justify-content:center;margin-top:14px"><button class="btn p" id="bpriv">Iniciar sesión</button></div>':''}</div>`;bind();const bp=$('#bpriv');if(bp)bp.onclick=()=>loginAdmin('part');return}
  const V={inicio:vInicio,participantes:vInscritos,sorteo:vSorteo,grupos:vGrupos,resultados:vResultados,llave:vLlave,premiacion:vPremios,reportes:vReportes,estadisticas:vEstad,jornadas:vJornadas,configuracion:vConfig};
- v.innerHTML='<div class="vwrap"><span class="gorro" aria-hidden="true"></span>'+V[tab]()+'</div>';{const h=v.querySelector('.vwrap h2');const n=NAV.find(x=>x[0]===tab);if(h&&n){h.classList.add('vh');h.innerHTML=`<span class="hx">${SV(IC[n[2]])}</span><span class="vt"><small>Relámpago Navideño</small><span>${h.innerHTML}</span></span>`}}bind();if(tab==='resultados')filtraRes();if(tab==='llave')bindBk();if(tab==='premiacion')bindPremios();document.querySelectorAll('[data-rep]').forEach(b=>b.onclick=async()=>{if(b.disabled)return;b.disabled=true;const tx=b.innerHTML;b.innerHTML='Generando…';await descargarRep(b.dataset.rep==='*'?Object.keys(REP):[b.dataset.rep],b.dataset.fmt||'xlsx');b.disabled=false;b.innerHTML=tx});revisaCampeon();revisaAviso();watchInsc();watchFotos();santa(tab);
+ v.innerHTML='<div class="vwrap"><span class="gorro" aria-hidden="true"></span>'+V[tab]()+'</div>';{const h=v.querySelector('.vwrap h2');const n=NAV.find(x=>x[0]===tab);if(h&&n){h.classList.add('vh');h.innerHTML=`<span class="hx">${SV(IC[n[2]])}</span><span class="vt"><small>Relámpago Navideño</small><span>${h.innerHTML}</span></span>`}}bind();if(tab==='resultados')filtraRes();if(tab==='llave')bindBk();if(tab==='premiacion')bindPremios();bindAnuncio();bindCardAnuncio();document.querySelectorAll('[data-rep]').forEach(b=>b.onclick=async()=>{if(b.disabled)return;b.disabled=true;const tx=b.innerHTML;b.innerHTML='Generando…';await descargarRep(b.dataset.rep==='*'?Object.keys(REP):[b.dataset.rep],b.dataset.fmt||'xlsx');b.disabled=false;b.innerHTML=tx});revisaCampeon();revisaAviso();watchInsc();watchFotos();santa(tab);
 }
 function bind(){
  const on=(s,ev,f)=>{const e=$(s);if(e)e[ev]=f};
