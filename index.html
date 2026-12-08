@@ -1293,14 +1293,14 @@ input[type=datetime-local]{border-radius:10px;border:1px solid #dcd3bf;padding:8
 </div>
 <div id="app" class="app" hidden>
  <aside class="side">
-  <div class="sbrand"><img src="logo-m.png" alt=""><div><b>Fin de Año 2026</b><small id="sFecha">Massé · Pamplona</small></div></div>
+  <div class="sbrand"><img src="logo-m.png" alt=""><div><b>Torneo Fin de Año</b><small id="sFecha">Pamplona 2026</small></div></div>
   <div class="srail" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i><i></i><i></i></div>
   <div class="dia" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i><i></i><i></i></div>
   <nav class="snav" id="sNav" aria-label="Secciones"></nav>
   <div class="ubox" id="uBox"></div>
   <img src="masse.png" alt="Massé Club de Billar" class="smasse">
  </aside>
- <header class="top"><img src="logo-m.png" alt=""><div><b>Fin de Año 2026</b><small id="tRol"></small></div><button id="tMenu" type="button" aria-label="Menú"><svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M4 6h16M4 12h16M4 18h16"/></svg></button></header>
+ <header class="top"><img src="logo-m.png" alt=""><div><b>Torneo Fin de Año</b><small id="tRol"></small></div><button id="tMenu" type="button" aria-label="Menú"><svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M4 6h16M4 12h16M4 18h16"/></svg></button></header>
  <main class="main">
   <div class="phead"><div class="crumb" id="crumb"></div><div class="phr"><span class="st" id="stSave"></span><span class="badge" id="pBadge"></span></div></div>
   <div id="banner"></div>
@@ -2438,7 +2438,7 @@ function render(){
  const vis=NAV.filter(n=>!n[3]||ADMIN).map(n=>n[0]);
  let tab=location.hash.slice(1);if(!vis.includes(tab))tab='inicio';
  const link=(n,cls)=>`<a class="${cls}${n[3]?' adm':''}" href="#${n[0]}"${n[0]===tab?' aria-current="page"':''}>${SV(IC[n[2]])}${n[1]}${n[3]&&cls?'<span class="tag">Admin</span>':''}</a>`;
- $('#crumb').innerHTML=`Fin de Año 2026 / <b>${NAV.find(n=>n[0]===tab)[1]}</b>`;
+ $('#crumb').innerHTML=`Torneo Fin de Año / <b>${NAV.find(n=>n[0]===tab)[1]}</b>`;
  {const GR=[['Principal',['inicio']],['Torneo',['participantes','sorteo','grupos','resultados','llave','premiacion']],['Análisis',['estadisticas','jornadas']],['Administración',['reportes','configuracion']]];
   $('#sNav').innerHTML=GR.map(([t,ks])=>{const it=NAV.filter(n=>ks.includes(n[0])&&vis.includes(n[0]));return it.length?`<div class="sgrp"><span class="sgl">${t}</span>${it.map(n=>link(n,'nl').replace('<span class="tag">Admin</span>','')).join('')}</div>`:''}).join('')}
  $('#sGrid').innerHTML=NAV.filter(n=>vis.includes(n[0])).map(n=>link(n,'')).join('');
@@ -2446,7 +2446,7 @@ function render(){
  $('#uBox').innerHTML=uboxHTML();$('#uBox2').innerHTML=uboxHTML();
  $('#tRol').textContent=ADMIN?'Administrador':'Consulta';
  $('#pBadge').className='badge'+(ADMIN?'':' part');$('#pBadge').innerHTML=ADMIN?SV(IC.shield)+'Administrador':SV(IC.user)+'Participante';
- $('#sFecha').textContent=`Fin de año ${(T?.fecha||'2026').slice(0,4)} · ${T?.ciudad||'Pamplona'}`;
+ $('#sFecha').textContent=`${T?.ciudad||'Pamplona'} ${(T?.fecha||'2026').slice(0,4)}`;
  $('#banner').innerHTML=DEMO?'<div class="banner row" style="justify-content:space-between"><span>Estás viendo un <b>demo</b> con 24 jugadores de ejemplo y resultados simulados. Cambia entre administrador y participante en el menú; nada se guarda.</span><button class="btn" data-salir>Salir del demo</button></div>':LOCAL?'<div class="banner">Modo de prueba: los datos se guardan solo en este navegador. Abre la app desde su enlace publicado para que los jugadores vean los resultados en vivo.</div>':(viewId&&idx&&viewId!==idx.actual?`<div class="banner">Estás viendo una jornada anterior. <a href="#inicio" id="bactual">Volver a la actual</a></div>`:'');
  if(T&&T.bingo&&tab!=='sorteo'){const b=T.bingo;$('#banner').insertAdjacentHTML('beforeend',`<div class="banner row"><span><b>Sorteo de grupos en vivo:</b> ${b.sal.length} de ${b.rest.length+b.sal.length} balotas.</span><a class="btn" href="#sorteo">Ver sorteo</a></div>`)}
  {const a=avisoVivo();if(a&&tab!=='sorteo')$('#banner').insertAdjacentHTML('beforeend',`<div class="banner av"><span class="avbell">${SV('<path d="M6 8a6 6 0 0 1 12 0c0 7 3 9 3 9H3s3-2 3-9"/><path d="M10.3 21a1.94 1.94 0 0 0 3.4 0"/>')}</span><span><b>Sorteo de grupos anunciado</b>${a.hora?' · hoy a las '+a.hora:''} <span id="avcd">${faltaTxt(a.hora)}</span></span><span class="sp"></span>${!ADMIN&&notifEstado()==='default'?'<button class="btn" id="bnotif2">Activar notificaciones</button>':''}<a class="btn y" href="#sorteo">Ver sorteo</a></div>`)}
@@ -2457,7 +2457,7 @@ function render(){
  }
  if(!ADMIN&&idx&&idx.publico===false&&!(typeof SESION!=='undefined'&&SESION)&&!DEMO){v.innerHTML=`<div class="card empty"><div class="balls"><span class="ball bw"></span><span class="ball by"></span><span class="ball br"></span></div><b>Consulta privada.</b><br>El organizador limitó la consulta del torneo a personas con cuenta.${typeof SB!=='undefined'&&SB?'<div class="row" style="justify-content:center;margin-top:14px"><button class="btn p" id="bpriv">Iniciar sesión</button></div>':''}</div>`;bind();const bp=$('#bpriv');if(bp)bp.onclick=()=>loginAdmin('part');return}
  const V={inicio:vInicio,participantes:vInscritos,sorteo:vSorteo,grupos:vGrupos,resultados:vResultados,llave:vLlave,premiacion:vPremios,reportes:vReportes,estadisticas:vEstad,jornadas:vJornadas,configuracion:vConfig};
- v.innerHTML='<div class="vwrap"><span class="gorro" aria-hidden="true"></span>'+V[tab]()+'</div>';{const h=v.querySelector('.vwrap h2');const n=NAV.find(x=>x[0]===tab);if(h&&n){h.classList.add('vh');h.innerHTML=`<span class="hx">${SV(IC[n[2]])}</span><span class="vt"><small>Fin de Año 2026</small><span>${h.innerHTML}</span></span>`}}bind();if(tab==='resultados')filtraRes();if(tab==='llave')bindBk();if(tab==='premiacion')bindPremios();bindAnuncio();bindCardAnuncio();document.querySelectorAll('[data-rep]').forEach(b=>b.onclick=async()=>{if(b.disabled)return;b.disabled=true;const tx=b.innerHTML;b.innerHTML='Generando…';await descargarRep(b.dataset.rep==='*'?Object.keys(REP):[b.dataset.rep],b.dataset.fmt||'xlsx');b.disabled=false;b.innerHTML=tx});revisaCampeon();revisaAviso();watchInsc();watchFotos();santa(tab);autoSync();
+ v.innerHTML='<div class="vwrap"><span class="gorro" aria-hidden="true"></span>'+V[tab]()+'</div>';{const h=v.querySelector('.vwrap h2');const n=NAV.find(x=>x[0]===tab);if(h&&n){h.classList.add('vh');h.innerHTML=`<span class="hx">${SV(IC[n[2]])}</span><span class="vt"><small>Torneo Fin de Año</small><span>${h.innerHTML}</span></span>`}}bind();if(tab==='resultados')filtraRes();if(tab==='llave')bindBk();if(tab==='premiacion')bindPremios();bindAnuncio();bindCardAnuncio();document.querySelectorAll('[data-rep]').forEach(b=>b.onclick=async()=>{if(b.disabled)return;b.disabled=true;const tx=b.innerHTML;b.innerHTML='Generando…';await descargarRep(b.dataset.rep==='*'?Object.keys(REP):[b.dataset.rep],b.dataset.fmt||'xlsx');b.disabled=false;b.innerHTML=tx});revisaCampeon();revisaAviso();watchInsc();watchFotos();santa(tab);autoSync();
 }
 function bind(){
  const on=(s,ev,f)=>{const e=$(s);if(e)e[ev]=f};
