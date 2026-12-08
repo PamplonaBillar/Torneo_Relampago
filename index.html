@@ -1096,6 +1096,60 @@ input[type=datetime-local]{border-radius:10px;border:1px solid #dcd3bf;padding:8
 #insPage .plimit{flex-wrap:nowrap}
 #insPage .plimit .plic{flex:none;display:flex}
 @media(max-width:480px){#insPage .pagoh b{font-size:26px}#insPage .plimit{padding:12px}}
+
+/* HUD panel */
+.hud .kp,.hud>.card{position:relative;overflow:hidden;isolation:isolate;background:linear-gradient(155deg,#14432f 0%,#0b2a1e 55%,#071c14 100%)!important;border:1px solid #d9b45a55!important;border-radius:18px!important;color:#eaf3ee;box-shadow:0 1px 0 #ffffff14 inset,0 18px 40px -22px #0b2a1ecc!important}
+.hud .kp::before,.hud>.card::before{content:"";position:absolute;inset:0;z-index:-1;background-image:linear-gradient(#ffffff08 1px,transparent 1px),linear-gradient(90deg,#ffffff08 1px,transparent 1px);background-size:22px 22px;-webkit-mask:radial-gradient(120% 90% at 100% 0,#000 20%,transparent 75%);mask:radial-gradient(120% 90% at 100% 0,#000 20%,transparent 75%)}
+.hud .kp::after,.hud>.card::after{content:"";position:absolute;left:18px;right:18px;top:0;height:2px;background:linear-gradient(90deg,transparent,#f3d27a,transparent);opacity:.85}
+.hud .kp{min-height:118px;transition:transform .25s,box-shadow .25s}
+.hud .kp:hover{transform:translateY(-3px);box-shadow:0 0 0 1px #f3d27a66,0 22px 44px -20px #000c!important}
+.hud .kpx{min-width:0}
+.hud .kp span:not(.kt){color:#a9c9b8;font-size:12.5px;letter-spacing:.16em;text-transform:uppercase;font-weight:700}
+.hud .kp b{font-size:36px;margin:2px 0;background:linear-gradient(180deg,#fff6d6,#e7bf55)!important;-webkit-background-clip:text!important;background-clip:text!important;color:transparent!important;text-shadow:none}
+.hud .kp small{color:#ffffff8c;font-size:13.5px;display:block}
+.hud .kp.kz b{background:linear-gradient(180deg,#ffffff70,#ffffff40)!important;-webkit-background-clip:text!important;background-clip:text!important}
+.hud .kt{box-shadow:none!important;filter:drop-shadow(0 0 10px #e7bf5555)}
+.hud .kpl{position:absolute;right:16px;bottom:14px;width:34px;height:4px;border-radius:4px;background:linear-gradient(90deg,#e7bf55,#f3d27a00)}
+.hud .kp.kz .kpl{background:linear-gradient(90deg,#ffffff40,#ffffff00)}
+.hud>.card{padding:22px 22px 20px}
+.hud>.card>h3{display:flex;align-items:center;gap:12px;color:#f3d27a!important;font-size:13px!important;letter-spacing:.22em;text-transform:uppercase;font-weight:800;margin:0 0 6px}
+.hud>.card>h3::after{content:"";flex:1;height:1px;background:linear-gradient(90deg,#f3d27a88,transparent)}
+.hud .note{color:#ffffffa0!important}
+.hud .steps{position:relative;margin-top:14px}
+.hud .steps li{border-top:0!important;padding:10px 0 14px;position:relative;color:#fff;font-size:18px;font-weight:700}
+.hud .steps li:not(:last-child)::before{content:"";position:absolute;left:9px;top:34px;bottom:-4px;width:2px;background:linear-gradient(#f3d27a99,#ffffff1a)}
+.hud .steps li.off:not(:last-child)::before{background:#ffffff1a}
+.hud .steps li>div{flex:1;min-width:0}
+.hud .steps small{color:#ffffff99!important;font-weight:400;font-size:14.5px;margin-top:2px}
+.hud .steps li.off{color:#ffffffb0}
+.hud .steps li.off .ball{opacity:.35}
+.hud .steps li.cur .ball{box-shadow:0 0 0 4px #f3d27a33,0 0 16px #f3d27aaa}
+.hud .chp{float:right;font-style:normal;font-size:11px;letter-spacing:.12em;text-transform:uppercase;font-weight:800;padding:3px 9px;border-radius:999px;border:1px solid #ffffff2e;color:#ffffff90;margin-top:3px}
+.hud .chp.ok{color:#8ff0b8;border-color:#4fd18b77;background:#4fd18b1a}
+.hud .chp.cur{color:#f3d27a;border-color:#f3d27a88;background:#f3d27a1a;animation:chpP 2s ease-in-out infinite}
+@keyframes chpP{50%{box-shadow:0 0 12px #f3d27a66}}
+.hud .pod .card{background:#ffffff0a!important;border:1px solid #ffffff1f!important;border-radius:14px!important;box-shadow:none!important;color:#fff}
+.hud .pod .card .note{font-size:12px;letter-spacing:.14em;text-transform:uppercase;color:#a9c9b8!important;font-weight:700}
+.hud .pod .big{color:#fff;font-size:19px;display:flex;align-items:center;gap:8px;flex-wrap:wrap}
+.hud .res{color:#fff;border-top:1px solid #ffffff14!important}
+.hud .res.ed:hover{background:#ffffff0d!important}
+.hud .res .rn b{color:#fff}.hud .res .rn small{color:#ffffff90}
+.hud .res .l{opacity:.6}
+.hud .res .e span{background:#ffffff0f!important;border-color:#ffffff22!important;color:#ffffffaa!important}
+.hud .res .sc{background:#06170f;box-shadow:0 0 0 1px #f3d27a44}
+.hud .res .sc.pend{color:#f3d27a!important;border-color:#f3d27a66!important}
+@media(max-width:700px){.hud .kp b{font-size:28px}.hud .kp span:not(.kt){font-size:11px;letter-spacing:.1em}.hud .kp{min-height:96px}}
+
+.hud .kt{position:relative;background:linear-gradient(160deg,#f6dc8c,#a8822e 60%,#6b5118)!important;filter:drop-shadow(0 4px 10px #00000066)}
+.hud .kt::before{content:"";position:absolute;inset:2px;clip-path:polygon(50% 0,100% 25%,100% 75%,50% 100%,0 75%,0 25%);background:linear-gradient(160deg,#2b7f5b,#0f3d2d 60%,#082419)}
+.hud .kt .ic{position:relative;z-index:1}
+.hud .kp{padding-bottom:22px}
+.hud .kp span:not(.kt){white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+@media(min-width:1180px){.cards3.hud{grid-template-columns:minmax(250px,1fr) minmax(400px,1.55fr) minmax(250px,1fr)}}
+@media(max-width:700px){.hud .kp{gap:10px;padding:14px 12px 18px}.hud .kt{width:40px!important;height:40px!important}.hud .kt .ic{width:20px;height:20px}.hud .kp span:not(.kt){font-size:10.5px;letter-spacing:.08em}.hud .kpl{right:12px;bottom:10px;width:24px;height:3px}.hud .kp small{font-size:12.5px}.hud .chp{font-size:10px;padding:2px 7px}}
+
+.hud .chp{float:none;display:inline-block;margin:0 0 0 10px;vertical-align:3px}
+@media(max-width:700px){.hud .kp span:not(.kt){letter-spacing:.03em}}
 </style>
 <script>new MutationObserver(()=>{for(const c of document.querySelectorAll('.stack td:not([data-l])')){let i=0,p=c;while(p=p.previousElementSibling)i+=p.colSpan;c.dataset.l=c.closest('table').rows[0].cells[i]?.textContent||''}}).observe(document,{childList:true,subtree:true})</script>
 </head>
@@ -2103,7 +2157,9 @@ function vInicio(){
  const pj=T.pg.filter(m=>m.hecho),car=pj.reduce((a,m)=>a+m.ca+m.cb,0),ent=pj.reduce((a,m)=>a+2*m.e,0);
  const fase=T.bingo?['Sorteo en vivo',`${T.bingo.sal.length} de ${T.bingo.sal.length+T.bingo.rest.length} balotas`]:!T.grupos.length?['Inscripción',`${conf().length} confirmados`]:!R?['Fase de grupos',`${he} de ${tot} partidas · ${c.gCar} carambolas`]:fin&&fin.w?['Finalizado','Campeón definido']:[ronda||'Cuadro final',ronda==='Final'?`${c.fCar} carambolas`:`${c.kCar} carambolas${c.kEnt?'':' · sin límite'}`];
  const L=T.grupos.length?llaveInfo(T.grupos.length):null,cls=R?T.llave.seeds.length:(T.grupos.length?T.grupos.length*c.clas:0);
- const kp=(ic,col,lab,val,sub='')=>`<div class="kp"><span class="kt" style="--k:${col}">${SV(IC[ic])}</span><div><span>${lab}</span><b>${val}</b>${sub?`<small>${sub}</small>`:''}</div></div>`;
+ const kp=(ic,col,lab,val,sub='')=>`<div class="kp${val==='—'||val===0?' kz':''}"><span class="kt" style="--k:${col}">${SV(IC[ic])}</span><div class="kpx"><span>${lab}</span><b>${val}</b>${sub?`<small>${sub}</small>`:''}</div><i class="kpl"></i></div>`;
+ const stp=(ok,cur)=>ok?'ok':cur?'cur':'off',chp=s=>`<em class="chp ${s}">${s==='ok'?'Completado':s==='cur'?'En curso':'Pendiente'}</em>`;
+ const s1=stp(T.grupos.length,T.jug.length&&!T.grupos.length),s2=stp(T.grupos.length,T.bingo),s3=stp(R,tot&&!R),s4=stp(fin&&fin.w,R&&!(fin&&fin.w));
  const champ=fin&&fin.w?statsTodos().find(x=>x.id===fin.w):null;
  return anuncioHTML('inicio')+`<section class="hero2"><div class="h2bg" aria-hidden="true"></div>
   <div class="h2txt"><span class="h2badge">${ADMIN?'Panel del administrador':'Consulta del torneo'}</span><h1>${esc(T.nombre)}</h1><p class="h2sub">${esc(T.subtitulo||'Relámpago de billar a 3 bandas · Edición navideña')}</p>
@@ -2114,7 +2170,7 @@ function vInicio(){
   <button class="lk lk2" data-go="sorteo" type="button"><span class="lki">${SV(IC.balls)}${T.bingo?'<i class="live"></i>':''}</span><span><b>Sorteo de grupos</b><small>${T.bingo?'En vivo ahora · tipo bingo':T.grupos.length?'Sorteo realizado · ver grupos':'Tipo bingo · aún no empieza'}</small></span><span class="chev">›</span></button>
  </div>
  ${champ?`<div class="champ"><svg class="crown" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round"><path d="M3 8l4.5 4L12 5l4.5 7L21 8l-2 10H5z"/><path d="M5 21h14"/></svg><div><span>Campeón</span><b>${avt(fin.w,'lg',true)}${flag(J(fin.w)?.nac)}${esc(nm(fin.w))}</b><small>Promedio general ${f3(champ.prom)} · Serie mayor ${champ.sm}</small></div></div>`:''}
- <div class="kps">
+ <div class="kps hud">
   ${kp('users','#0f3d2d','Participantes',conf().length,T.jug.length!==conf().length?`${T.jug.length} inscritos`:'')}
   ${kp('grid','#0f3d2d','Grupos',T.grupos.length||'—',T.grupos.length?`de ${c.tam} aprox.`:'')}
   ${kp('cal','#0f3d2d','Partidas',tot+(R?R.flat().filter(m=>m.a&&m.b).length:0)||'—','grupos y cuadro')}
@@ -2124,12 +2180,12 @@ function vInicio(){
   ${kp('chart','#6e1526','Promedio',ent?f3(car/ent):'—','Car. / entradas')}
   ${kp('balls','#0f3d2d','Clasificados',cls||'—',L?`cuadro de ${L.P}`:'')}
  </div>
- <div class="cards3">
+ <div class="cards3 hud">
  <div class="card"><h3>Estado de la jornada</h3><ol class="steps">
-  <li class="${T.jug.length?'':'off'}"><span class="ball bw"></span><div>Inscripción<small>${T.jug.length} inscritos · ${conf().length} confirmados</small></div></li>
-  <li class="${T.grupos.length?'':'off'}"><span class="ball by"></span><div>Sorteo<small>${T.grupos.length?T.grupos.length+' grupos de '+c.tam+' (aprox.)':'Pendiente'}</small></div></li>
-  <li class="${tot?'':'off'}"><span class="ball br"></span><div>Fase de grupos<small>${tot?`${he} de ${tot} partidas · ${distTxt(c.gCar,c.gEnt)}`:'Pendiente'}</small></div></li>
-  <li class="${R?'':'off'}"><span class="ball by"></span><div>Cuadro final<small>${fin&&fin.w?'Campeón: '+esc(nm(fin.w)):R?'En juego · '+ronda:'Pendiente'}</small></div></li></ol></div>
+  <li class="${s1}"><span class="ball bw"></span><div>Inscripción${chp(s1)}<small>${T.jug.length} inscritos · ${conf().length} confirmados</small></div></li>
+  <li class="${s2}"><span class="ball by"></span><div>Sorteo${chp(s2)}<small>${T.grupos.length?T.grupos.length+' grupos de '+c.tam+' (aprox.)':'Pendiente'}</small></div></li>
+  <li class="${s3}"><span class="ball br"></span><div>Fase de grupos${chp(s3)}<small>${tot?`${he} de ${tot} partidas · ${distTxt(c.gCar,c.gEnt)}`:'Pendiente'}</small></div></li>
+  <li class="${s4}"><span class="ball by"></span><div>Cuadro final${chp(s4)}<small>${fin&&fin.w?'Campeón: '+esc(nm(fin.w)):R?'En juego · '+ronda:'Pendiente'}</small></div></li></ol></div>
  <div class="card"><h3>Últimos resultados</h3>${ult.length?`<div style="margin:6px -18px -18px">${ult.map(m=>resRow(m,T.pg.includes(m)?'g':'k')).join('')}</div>`:'<p class="note">Aún no hay partidas jugadas.</p>'}</div>
  <div class="card"><h3>Líderes de la jornada</h3><div class="pod" style="grid-template-columns:1fr;margin:10px 0 0">
   ${fin&&fin.w?`<div class="card"><span class="ball by"></span><div><div class="note">Campeón</div><div class="big">${avt(fin.w,'sm',true)}${esc(nm(fin.w))}</div></div></div>`:''}
