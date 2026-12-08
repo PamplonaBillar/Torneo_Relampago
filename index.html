@@ -1103,6 +1103,7 @@ const hoy=()=>{const d=new Date();d.setMinutes(d.getMinutes()-d.getTimezoneOffse
 const rnd=n=>{const a=new Uint32Array(1);crypto.getRandomValues(a);return a[0]%n};
 const shuffle=a=>{a=a.slice();for(let i=a.length-1;i>0;i--){const j=rnd(i+1);[a[i],a[j]]=[a[j],a[i]]}return a};
 const norm=s=>String(s||'').normalize('NFD').replace(/[̀-ͯ]/g,'').toLowerCase().replace(/\s+/g,' ').trim();
+const fmtR=(a,b)=>{if(!b||!a||b<=a)return fmtF(a);const d1=new Date(a+'T12:00:00'),d2=new Date(b+'T12:00:00'),M=d=>d.toLocaleDateString('es-CO',{month:'long'}),con=(d2-d1)/864e5===1?' y ':' al ';if(d1.getFullYear()!==d2.getFullYear())return`${d1.getDate()} de ${M(d1)} de ${d1.getFullYear()} al ${d2.getDate()} de ${M(d2)} de ${d2.getFullYear()}`;if(d1.getMonth()!==d2.getMonth())return`${d1.getDate()} de ${M(d1)} al ${d2.getDate()} de ${M(d2)} de ${d2.getFullYear()}`;return`${d1.getDate()}${con}${d2.getDate()} de ${M(d2)} de ${d2.getFullYear()}`};
 const fmtF=f=>{if(!f)return'';const d=new Date(f+'T12:00:00');return d.toLocaleDateString('es-CO',{weekday:'long',day:'numeric',month:'long',year:'numeric'})};
 const LET='ABCDEFGHIJKLMNOPQRSTUVWXYZ';
 const PAISES={colombia:'CO',venezuela:'VE',ecuador:'EC',peru:'PE',espana:'ES',mexico:'MX',argentina:'AR',chile:'CL',brasil:'BR',panama:'PA',bolivia:'BO','estados unidos':'US',usa:'US',turquia:'TR',belgica:'BE','paises bajos':'NL',holanda:'NL',corea:'KR','corea del sur':'KR',vietnam:'VN',egipto:'EG',francia:'FR',italia:'IT',alemania:'DE',grecia:'GR',japon:'JP',portugal:'PT',uruguay:'UY',paraguay:'PY','costa rica':'CR','republica dominicana':'DO',cuba:'CU',canada:'CA',suecia:'SE',dinamarca:'DK',jordania:'JO'};
@@ -1637,7 +1638,7 @@ function vPremios(){
 }
 function bindPremios(){
  const f=$('#pfm');
- const c=$('#bpcopy');if(c)c.onclick=()=>{const C=premCalc();copy(`PREMIACIÓN · ${T.nombre.toUpperCase()}\n${T.sede||''} · ${fmtF(T.fecha)}\nBolsa de premios: ${cop(C.bolsa)}\n\n`+C.filas.map(x=>`${x.n}: ${x.cu?cop(x.cu)+(x.c>1?' c/u':''):''}${x.e?(x.cu?' + ':'')+x.e:''}${x.ids.length?' – '+x.ids.map(nm).join(', '):''}`).join('\n')+(C.esp.length?'\n\n'+C.esp.map(x=>`${x.n}: ${x.v?cop(x.v):''}${x.e?(x.v?' + ':'')+x.e:''}${x.ids.length?' – '+nm(x.ids[0].id):''}`).join('\n'):''))};
+ const c=$('#bpcopy');if(c)c.onclick=()=>{const C=premCalc();copy(`PREMIACIÓN · ${T.nombre.toUpperCase()}\n${T.sede||''} · ${fmtR(T.fecha,T.fecha2)}\nBolsa de premios: ${cop(C.bolsa)}\n\n`+C.filas.map(x=>`${x.n}: ${x.cu?cop(x.cu)+(x.c>1?' c/u':''):''}${x.e?(x.cu?' + ':'')+x.e:''}${x.ids.length?' – '+x.ids.map(nm).join(', '):''}`).join('\n')+(C.esp.length?'\n\n'+C.esp.map(x=>`${x.n}: ${x.v?cop(x.v):''}${x.e?(x.v?' + ':'')+x.e:''}${x.ids.length?' – '+nm(x.ids[0].id):''}`).join('\n'):''))};
  if(!f)return;
  const sum=()=>{const s=[...f.querySelectorAll('[data-pp]')].reduce((a,x)=>a+(parseFloat(x.value)||0),0);$('#pSum').innerHTML=`Suma de porcentajes: <b>${+s.toFixed(2)} %</b>${Math.abs(s-100)>.01?' · debería ser 100 %':''}`};
  f.querySelectorAll('[data-pp]').forEach(x=>x.oninput=sum);
@@ -1684,7 +1685,7 @@ function cardAviso(){const a=avisoVivo();return`<div class="card avc" style="mar
 
 /* ---------- inscripción por enlace ---------- */
 const enlaceInsc=()=>location.origin+location.pathname+'#inscripcion';
-function inscInfo(){if(DEMO||LOCAL)return T?{on:!!T.insOn,id:T.id,nombre:T.nombre,fecha:T.fecha,sede:T.sede,hora:T.hora,foto:T.fotoOn!==false,pago:T.pagoCfg?.on?T.pagoCfg:null}:null;return idx?.insc||null}
+function inscInfo(){if(DEMO||LOCAL)return T?{on:!!T.insOn,id:T.id,nombre:T.nombre,fecha:T.fecha,fecha2:T.fecha2||'',sede:T.sede,hora:T.hora,foto:T.fotoOn!==false,pago:T.pagoCfg?.on?T.pagoCfg:null}:null;return idx?.insc||null}
 const INSC={mem:[],cbs:new Set(),
  modo(){return DEMO?'mem':LOCAL?'local':(typeof SB!=='undefined'&&SB)?'sb':'cl'},
  ls(){try{return JSON.parse(localStorage.getItem('relampago:inscs'))||[]}catch(e){return[]}},
@@ -1731,7 +1732,7 @@ async function procesarInsc(ids,aceptar){let rs=PEND.filter(r=>ids.includes(r.id
  if(aceptar){const fotos={};for(const r of rs){const j=aceptarInsc(r);if(!j)continue;if(j._foto){fotos[j.id]=j._foto;delete j._foto}const c=r.data?.pago?.comp;if(okImg(c)){try{await dref('privado/c-'+j.id).set({img:c,t:Date.now(),med:r.data.pago.med})}catch(e){toast('No se pudo guardar un comprobante.')}}}
   save();if(Object.keys(fotos).length){const m={...FOTOS,...fotos};if(JSON.stringify(m).length<=240000){FOTOS=m;try{await dref('fotos/'+T.id).set({m})}catch(e){}}else toast('Se alcanzó el límite de fotos de esta jornada.')}}
  for(const r of rs){try{await INSC.del(r.id)}catch(e){}}toast(aceptar?(rs.length>1?`${rs.length} inscripciones aceptadas.`:'Inscripción aceptada.'):'Solicitud rechazada.')}
-function waInsc(){const txt=`🎱 *${T.nombre}*\n📅 ${fmtF(T.fecha)}${T.hora?' · '+T.hora:''}\n📍 ${T.sede||'Massé Club de Billar'}\n\n¡Ya están abiertas las inscripciones! Regístrate aquí 👉 ${enlaceInsc()}`;window.open('https://wa.me/?text='+encodeURIComponent(txt),'_blank','noopener')}
+function waInsc(){const txt=`🎱 *${T.nombre}*\n📅 ${fmtR(T.fecha,T.fecha2)}${T.hora?' · '+T.hora:''}\n📍 ${T.sede||'Massé Club de Billar'}\n\n¡Ya están abiertas las inscripciones! Regístrate aquí 👉 ${enlaceInsc()}`;window.open('https://wa.me/?text='+encodeURIComponent(txt),'_blank','noopener')}
 function cardInscWeb(){
  const on=!!T.insOn,lk=enlaceInsc();
  return`<div class="card insw${on?' on':''}" style="margin-bottom:18px"><div class="row" style="justify-content:space-between;align-items:flex-start;gap:12px">
@@ -1748,7 +1749,7 @@ function vInscPublica(){
  if(idx===undefined&&!DEMO&&!LOCAL)return`<div class="insc">${logo}<p class="note">Cargando…</p></div>`;
  if(!I||!I.on)return`<div class="insc">${logo}<h1>Inscripciones <span class="xm">cerradas</span></h1><p class="lead">En este momento no hay inscripciones abiertas para el relámpago. Consulta con el organizador.</p>${back}</div>`;
  let ya=null;try{ya=localStorage.getItem('relampago:insc:'+I.id)}catch(e){}
- const head=`${logo}<span class="eyb">Inscripción</span><h1>${esc(I.nombre||'Torneo Relámpago Navideño')}</h1><div class="insmeta"><span>${SV(IC.cal)}${esc(fmtF(I.fecha||hoy()))}${I.hora?' · '+esc(I.hora):''}</span><span>${SV('<path d="M12 21s-7-6.2-7-11.5A7 7 0 0 1 19 9.5C19 14.8 12 21 12 21z"/><circle cx="12" cy="9.5" r="2.5"/>')}${esc(I.sede||'Massé Club de Billar')}</span></div>`;
+ const head=`${logo}<span class="eyb">Inscripción</span><h1>${esc(I.nombre||'Torneo Relámpago Navideño')}</h1><div class="insmeta"><span>${SV(IC.cal)}${esc(fmtR(I.fecha||hoy(),I.fecha2))}${I.hora?' · '+esc(I.hora):''}</span><span>${SV('<path d="M12 21s-7-6.2-7-11.5A7 7 0 0 1 19 9.5C19 14.8 12 21 12 21z"/><circle cx="12" cy="9.5" r="2.5"/>')}${esc(I.sede||'Massé Club de Billar')}</span></div>`;
  if(ya)return`<div class="insc">${head}<div class="insok"><span class="avbell">${SV('<path d="m5 12 5 5 9-10"/>')}</span><h2>¡Inscripción enviada!</h2><p><b>${esc(ya)}</b>, el organizador revisará tu solicitud y te confirmará en la lista de participantes.</p></div>${I.pago?.on?(()=>{let md='';try{md=localStorage.getItem('relampago:insc:med:'+I.id)||''}catch(e){}return md==='comp'?'':`<div class="pagob" style="text-align:left;margin-bottom:14px"><b>${md==='club'?'Recuerda pagar en el club antes del sorteo.':'Sube tu comprobante antes del sorteo'}</b>${I.pago.limite?`<p class="plfecha" style="margin:4px 0 0">Fecha límite: <b>${esc(fLim(I.pago.limite))}</b>. ${esc(I.pago.aviso||AVISO0)}</p>`:`<p class="plfecha" style="margin:4px 0 0">${esc(I.pago.aviso||AVISO0)}</p>`}<p class="note" style="margin:4px 0 10px">${md==='club'?'Si prefieres pagar por transferencia, también puedes subir el comprobante aquí:':'Cuando pagues, entra a este enlace con el mismo celular con el que te inscribiste:'}</p><a class="btn y" href="#pago">Subir comprobante de pago</a><p class="note" style="margin:8px 0 0;word-break:break-all">${esc(enlacePago())}</p></div>`})():''}<div class="row" style="justify-content:center;gap:10px"><button class="btn" id="insOtra">Inscribir a otro jugador</button>${back}</div></div>`;
  return`<div class="insc">${head}<form id="finsc" class="insf" autocomplete="on">
  <label class="f full">Nombre completo *<input type="text" id="iN" required minlength="5" maxlength="80" autocomplete="name" placeholder="Nombres y apellidos"></label>
@@ -1808,7 +1809,7 @@ async function leerComprobante(file){if(!file)throw new Error('vacio');if(/pdf$/
 function fotoCuadrada(file){return new Promise((res,rej)=>{comprimir(file,600,.9).then(u=>{const im=new Image();im.onload=()=>{const s=Math.min(im.width,im.height),c=document.createElement('canvas');c.width=c.height=160;c.getContext('2d').drawImage(im,(im.width-s)/2,(im.height-s)/2,s,s,0,0,160,160);res(c.toDataURL('image/jpeg',.72))};im.onerror=rej;im.src=u}).catch(rej)})}
 const PAGOST={pendiente:'Pendiente',revisar:'Por verificar',pagado:'Pagado'};
 function pagoCfg(){if(!T.pagoCfg)T.pagoCfg={on:false,valor:prem().insc||20000,medios:'Número de cuentas:\n\n• Nequi 3103316451\n  Juan Medina\n\n• Llave Bold\n  @bold3135530545',link:'',qr:'',comp:'opc',efectivo:true};return T.pagoCfg}
-function inscDeseado(){const pc=T.pagoCfg?.on?{...T.pagoCfg}:null;return{on:!!T.insOn,id:T.id,nombre:T.nombre,fecha:T.fecha,sede:T.sede,hora:T.hora||'',foto:T.fotoOn!==false,pago:pc}}
+function inscDeseado(){const pc=T.pagoCfg?.on?{...T.pagoCfg}:null;return{on:!!T.insOn,id:T.id,nombre:T.nombre,fecha:T.fecha,fecha2:T.fecha2||'',sede:T.sede,hora:T.hora||'',foto:T.fotoOn!==false,pago:pc}}
 const estable=o=>JSON.stringify(o,(k,v)=>v&&typeof v==='object'&&!Array.isArray(v)?Object.keys(v).sort().reduce((r,x)=>(v[x]!==undefined&&(r[x]=v[x]),r),{}):v);
 async function syncInsc(){if(DEMO||LOCAL)return;try{await saveIdx({...(idx||{actual:T.id,lista:[]}),insc:inscDeseado(),anuncio:T.anuncio?{...T.anuncio}:(idx?.anuncio??null)})}catch(e){toast('No se pudo publicar la configuración de la inscripción.')}}
 let SYNCT=null,SYNCN=0;function autoSync(){if(!ADMIN||!T||DEMO||LOCAL||!idx||idx.actual!==T.id||SYNCN>5)return;const ok=estable(idx.insc||null)===estable(inscDeseado())&&(!T.anuncio||estable(idx.anuncio||null)===estable(T.anuncio));if(ok){SYNCN=0;return}clearTimeout(SYNCT);SYNCT=setTimeout(()=>{SYNCN++;syncInsc()},1500)}
@@ -1897,7 +1898,7 @@ function cargarJS(src,ok){return new Promise((res,rej)=>{if(ok())return res();co
 async function loadPDF(){await cargarJS('https://cdnjs.cloudflare.com/ajax/libs/jspdf/2.5.1/jspdf.umd.min.js',()=>!!window.jspdf);await cargarJS('https://cdnjs.cloudflare.com/ajax/libs/jspdf-autotable/3.8.2/jspdf.plugin.autotable.min.js',()=>!!window.jspdf?.jsPDF?.API?.autoTable)}
 let LOGO64=null;async function logo64(){if(LOGO64!==null)return LOGO64;try{const b=await(await fetch('logo-m.png')).blob();LOGO64=await new Promise(r=>{const f=new FileReader();f.onload=()=>r(f.result);f.onerror=()=>r('');f.readAsDataURL(b)})}catch(e){LOGO64=''}return LOGO64}
 const ANCHOS={participantes:1,resultados:1,grupos:1};
-function encab(k){return[T.nombre||'Torneo Relámpago',[fmtF(T.fecha||hoy()),T.hora,T.sede||'Massé Club de Billar',T.ciudad].filter(Boolean).join(' · '),REP[k].n+' · generado el '+fFecha(Date.now())]}
+function encab(k){return[T.nombre||'Torneo Relámpago',[fmtR(T.fecha||hoy(),T.fecha2),T.hora,T.sede||'Massé Club de Billar',T.ciudad].filter(Boolean).join(' · '),REP[k].n+' · generado el '+fFecha(Date.now())]}
 function segmentos(a){const out=[];let cur=[];a.forEach(r=>{if(!r||!r.length){if(cur.length)out.push(cur);cur=[]}else cur.push(r)});if(cur.length)out.push(cur);return out}
 const esDinero=(h,l)=>/valor|total|recaudo|bolsa/i.test(String(h||''))||/valor|recaudo|bolsa|total/i.test(String(l||''));
 async function pdfRep(keys){await loadPDF();const{jsPDF}=window.jspdf,lg=await logo64();let doc=null;
@@ -1954,7 +1955,7 @@ function vPagoPublica(){
  if(idx===undefined&&!DEMO&&!LOCAL)return`<div class="insc">${logo}<p class="note">Cargando…</p></div>`;
  const P=I?.pago;if(!I||!P||!P.on)return`<div class="insc">${logo}<h1>Pagos <span class="xm">no disponibles</span></h1><p class="lead">En este momento no se están recibiendo comprobantes de pago. Consulta con el organizador.</p>${back}</div>`;
  let ya=null;try{ya=localStorage.getItem('relampago:pago:'+I.id)}catch(e){}
- const head=`${logo}<span class="eyb">Pago de la inscripción</span><h1>${esc(I.nombre||'Torneo Relámpago Navideño')}</h1><div class="insmeta"><span>${SV(IC.cal)}${esc(fmtF(I.fecha||hoy()))}${I.hora?' · '+esc(I.hora):''}</span><span>${esc(I.sede||'Massé Club de Billar')}</span></div>`;
+ const head=`${logo}<span class="eyb">Pago de la inscripción</span><h1>${esc(I.nombre||'Torneo Relámpago Navideño')}</h1><div class="insmeta"><span>${SV(IC.cal)}${esc(fmtR(I.fecha||hoy(),I.fecha2))}${I.hora?' · '+esc(I.hora):''}</span><span>${esc(I.sede||'Massé Club de Billar')}</span></div>`;
  if(ya)return`<div class="insc">${head}<div class="insok"><span class="avbell">${SV('<path d="m5 12 5 5 9-10"/>')}</span><h2>¡Comprobante enviado!</h2><p><b>${esc(ya)}</b>, el organizador verificará tu pago antes del sorteo.</p></div><div class="row" style="justify-content:center;gap:10px"><button class="btn" id="pagOtro">Enviar otro comprobante</button>${back}</div></div>`;
  return`<div class="insc">${head}<p class="lead" style="margin-top:0">¿Ya te inscribiste y pagaste después? Escribe el mismo celular con el que te inscribiste y adjunta el comprobante.</p>
  <form id="fpago" class="insf"><label class="f">Celular con el que te inscribiste *<input type="tel" id="qT" required inputmode="tel" maxlength="20" placeholder="300 123 4567"></label><label class="f">Nombre completo<input type="text" id="qN" maxlength="80" placeholder="Para identificarte mejor"></label>
@@ -2049,7 +2050,7 @@ function vInicio(){
  const champ=fin&&fin.w?statsTodos().find(x=>x.id===fin.w):null;
  return anuncioHTML('inicio')+`<section class="hero2"><div class="h2bg" aria-hidden="true"></div>
   <div class="h2txt"><span class="h2badge">${ADMIN?'Panel del administrador':'Consulta del torneo'}</span><h1>${esc(T.nombre)}</h1><p class="h2sub">${esc(T.subtitulo||'Relámpago de billar a 3 bandas · Edición navideña')}</p>
-  <p class="h2meta"><span>${SV(IC.cal)}${esc(fmtF(T.fecha))}${T.hora?' · '+esc(T.hora):''}</span><span>${SV('<path d="M12 21s-7-6.2-7-11.5A7 7 0 0 1 19 9.5C19 14.8 12 21 12 21z"/><circle cx="12" cy="9.5" r="2.5"/>')}${esc(T.sede||'Massé Club de Billar')}${T.ciudad?' · '+esc(T.ciudad):''}</span>${T.organizador?`<span>${SV(IC.users)}${esc(T.organizador)}</span>`:''}</p>${acc?`<div class="row" style="margin-top:6px">${acc}</div>`:''}</div>
+  <p class="h2meta"><span>${SV(IC.cal)}${esc(fmtR(T.fecha,T.fecha2))}${T.hora?' · '+esc(T.hora):''}</span><span>${SV('<path d="M12 21s-7-6.2-7-11.5A7 7 0 0 1 19 9.5C19 14.8 12 21 12 21z"/><circle cx="12" cy="9.5" r="2.5"/>')}${esc(T.sede||'Massé Club de Billar')}${T.ciudad?' · '+esc(T.ciudad):''}</span>${T.organizador?`<span>${SV(IC.users)}${esc(T.organizador)}</span>`:''}</p>${acc?`<div class="row" style="margin-top:6px">${acc}</div>`:''}</div>
   <div class="h2fase"><span>Fase actual</span><b>${esc(fase[0])}</b><small>${esc(fase[1])}</small></div></section>
  <div class="links2">
   <button class="lk lk1" data-reglas type="button"><span class="lki">${SV('<path d="M12 3 4 6v6c0 4.5 3.4 8 8 9 4.6-1 8-4.5 8-9V6z"/><path d="M12 8v5M12 16h.01"/>')}</span><span><b>Reglas del relámpago</b><small>Distancias, puntos, desempates y clasificación</small></span><span class="chev">›</span></button>
@@ -2123,7 +2124,7 @@ function vConfig(){
  <div class="card" style="margin-bottom:20px"><h3 style="margin-bottom:12px">Datos generales</h3><div class="dg">
  <label class="f">Nombre del campeonato<input type="text" id="jn" value="${esc(T.nombre)}"></label><label class="f">Subtítulo<input type="text" id="jsub" value="${esc(T.subtitulo||'')}"></label>
  <label class="f">Ciudad<input type="text" id="jc" value="${esc(T.ciudad||'')}"></label><label class="f">Sede<input type="text" id="js" value="${esc(T.sede)}"></label>
- <label class="f">Fecha<input type="date" id="jf" value="${esc(T.fecha)}"></label><label class="f">Hora de inicio<input type="time" id="jh" value="${esc(T.hora||'')}"></label>
+ <label class="f">Fecha (primer día)<input type="date" id="jf" value="${esc(T.fecha)}"></label><label class="f">Último día (si dura varios días)<input type="date" id="jf2" value="${esc(T.fecha2||'')}"></label><label class="f">Hora de inicio<input type="time" id="jh" value="${esc(T.hora||'')}"></label>
  <label class="f">Organizador<input type="text" id="jo" value="${esc(T.organizador||'')}"></label><label class="f">Sedes de juego<textarea id="jsd" rows="3">${esc(T.sedes||'')}</textarea><span class="note" style="font-weight:400">Una por línea</span></label>
  <label class="f">Clausura y premiación<textarea id="jcl" rows="3" placeholder="Ej.: premiación al terminar la final, en la sede">${esc(T.clausura||'')}</textarea></label></div>
  <label class="tg"><input type="checkbox" id="jpub"${idx?.publico===false?'':' checked'}><span class="sw"></span><span><b>Consulta pública para participantes.</b> Activado: cualquiera con el enlace puede consultar (solo lectura) sin iniciar sesión. Desactivado: solo pueden consultar las personas a las que el administrador les cree una cuenta (Supabase → Authentication → Add user).</span></label>
@@ -2176,7 +2177,7 @@ function render(){
  $('#insPage').hidden=true;
  const land=!DEMO&&!ROL;
  $('#landing').hidden=!land;$('#app').hidden=land;
- if(land){$('#lFecha').textContent=T?fmtF(T.fecha).replace(/ de \d{4}$/,''):'Un día a la semana';$('#lFecha2').textContent=T?'Jornada de esta semana':'Jornada semanal';$('#lAnun').innerHTML=anuncioHTML('portada');bindAnuncio();$('#lDemo').hidden=!(LOCAL||idx?.demo||location.hash==='#demo');$('#lInsc').hidden=!inscInfo()?.on;return}
+ if(land){$('#lFecha').textContent=T?fmtR(T.fecha,T.fecha2).replace(/ de \d{4}$/,''):'Un día a la semana';$('#lFecha2').textContent=T?'Jornada de esta semana':'Jornada semanal';$('#lAnun').innerHTML=anuncioHTML('portada');bindAnuncio();$('#lDemo').hidden=!(LOCAL||idx?.demo||location.hash==='#demo');$('#lInsc').hidden=!inscInfo()?.on;return}
  const vis=NAV.filter(n=>!n[3]||ADMIN).map(n=>n[0]);
  let tab=location.hash.slice(1);if(!vis.includes(tab))tab='inicio';
  const link=(n,cls)=>`<a class="${cls}${n[3]?' adm':''}" href="#${n[0]}"${n[0]===tab?' aria-current="page"':''}>${SV(IC[n[2]])}${n[1]}${n[3]&&cls?'<span class="tag">Admin</span>':''}</a>`;
@@ -2240,11 +2241,11 @@ function bind(){
  on('#bavisa','onclick',anunciar);on('#bwa','onclick',waAviso);on('#bavx','onclick',()=>{delete T.aviso;save();toast('Aviso retirado.')});on('#bnotif','onclick',activarNotif);on('#bnotif2','onclick',activarNotif);on('#bauto','onclick',()=>{AUTO?(pararAuto(),render()):autoBingo()});
  on('#bbcancel','onclick',()=>ask('¿Cancelar el sorteo en curso? Las balotas sacadas se pierden.',()=>{pararAuto();delete T.bingo;save()},'Cancelar sorteo'));
  on('#bbconf','onclick',confirmarBingo);on('#bbrep','onclick',()=>ask('¿Repetir el sorteo desde cero?',iniciarBingo,'Repetir'));
- on('#bcopyg','onclick',()=>copy(`TORNEO RELÁMPAGO NAVIDEÑO · 3 BANDAS\n${T.sede} · ${fmtF(T.fecha)}\n${distTxt(T.cfg.gCar,T.cfg.gEnt)}\n\n`+T.grupos.map(g=>`GRUPO ${g.n} · Mesa ${g.mesa}${g.turno>1?' (turno '+g.turno+')':''}\n`+g.ids.map((id,i)=>`${i+1}. ${nm(id)}`).join('\n')).join('\n\n')));
+ on('#bcopyg','onclick',()=>copy(`TORNEO RELÁMPAGO NAVIDEÑO · 3 BANDAS\n${T.sede} · ${fmtR(T.fecha,T.fecha2)}\n${distTxt(T.cfg.gCar,T.cfg.gEnt)}\n\n`+T.grupos.map(g=>`GRUPO ${g.n} · Mesa ${g.mesa}${g.turno>1?' (turno '+g.turno+')':''}\n`+g.ids.map((id,i)=>`${i+1}. ${nm(id)}`).join('\n')).join('\n\n')));
  // grupos y resultados
  document.querySelectorAll('[data-res]').forEach(b=>b.onclick=()=>editarRes('g',b.dataset.res));
  document.querySelectorAll('[data-kres]').forEach(b=>b.onclick=()=>editarRes('k',b.dataset.kres));
- on('#bcopyr','onclick',()=>copy(`POSICIONES · RELÁMPAGO NAVIDEÑO ${fmtF(T.fecha)}\n\n`+T.grupos.map((g,gi)=>`GRUPO ${g.n}\n`+statsGrupo(gi).map((s,i)=>`${i+1}. ${nm(s.id)} – ${s.pts} pts – prom. ${s.ent?f3(s.prom):'0'}`).join('\n')).join('\n\n')));
+ on('#bcopyr','onclick',()=>copy(`POSICIONES · RELÁMPAGO NAVIDEÑO ${fmtR(T.fecha,T.fecha2)}\n\n`+T.grupos.map((g,gi)=>`GRUPO ${g.n}\n`+statsGrupo(gi).map((s,i)=>`${i+1}. ${nm(s.id)} – ${s.pts} pts – prom. ${s.ent?f3(s.prom):'0'}`).join('\n')).join('\n\n')));
  on('#bllave','onclick',()=>{generarLlave();location.hash='llave'});
  on('#rq','oninput',filtraRes);on('#rg','onchange',filtraRes);on('#rp','onchange',filtraRes);
  on('#bllx','onclick',()=>ask('¿Rehacer el cuadro final con las posiciones actuales? Se borran sus resultados.',()=>{generarLlave()},'Rehacer'));
@@ -2255,7 +2256,7 @@ function bind(){
  on('#rz3','onclick',borrarTodo);
  on('#bdemoAdm','onclick',e=>{e.preventDefault();verDemo()});
  on('#bjsave0','onclick',()=>$('#bjsave').click());
- on('#bjsave','onclick',()=>{const n=k=>Math.max(0,parseInt($('#'+k).value,10)||0);const pub=$('#jpub').checked;if($('#hOn')){const tab=[...document.querySelectorAll('[data-hd]')].map(x=>[parseFloat(x.value.replace(',','.'))||0,parseInt(document.querySelector(`[data-hc="${x.dataset.hd}"]`).value,10)||T.cfg.hcDef]).sort((a,b)=>a[0]-b[0]);Object.assign(T.cfg,{hcOn:$('#hOn').checked,hcG:$('#hG').checked,hcK:$('#hK').checked,hcF:$('#hF').checked,hcAct:$('#hAct').checked,hcDef:n('hDef')||15,hcTab:tab})}Object.assign(T,{nombre:$('#jn').value.trim()||'Torneo Relámpago Navideño',subtitulo:$('#jsub').value.trim(),ciudad:$('#jc').value.trim(),hora:$('#jh').value,organizador:$('#jo').value.trim(),sedes:$('#jsd').value.trim(),clausura:$('#jcl').value.trim(),fecha:$('#jf').value||T.fecha,sede:$('#js').value.trim()});Object.assign(T.cfg,{gCar:n('kgC')||15,gEnt:n('kgE'),kCar:n('kkC')||20,kEnt:n('kkE'),fCar:n('kfC')||25,fEnt:n('kfE'),pv:n('kpv'),pe:n('kpe')});save();const dm=$('#jdemo').checked;if(((idx?.publico!==false)!==pub||!!idx?.demo!==dm)&&!DEMO){saveIdx({...(idx||{actual:T.id,lista:[]}),publico:pub,demo:dm}).catch(()=>toast('No se pudo cambiar la consulta pública.'))}toast('Jornada actualizada.')});
+ on('#bjsave','onclick',()=>{const n=k=>Math.max(0,parseInt($('#'+k).value,10)||0);const pub=$('#jpub').checked;if($('#hOn')){const tab=[...document.querySelectorAll('[data-hd]')].map(x=>[parseFloat(x.value.replace(',','.'))||0,parseInt(document.querySelector(`[data-hc="${x.dataset.hd}"]`).value,10)||T.cfg.hcDef]).sort((a,b)=>a[0]-b[0]);Object.assign(T.cfg,{hcOn:$('#hOn').checked,hcG:$('#hG').checked,hcK:$('#hK').checked,hcF:$('#hF').checked,hcAct:$('#hAct').checked,hcDef:n('hDef')||15,hcTab:tab})}Object.assign(T,{nombre:$('#jn').value.trim()||'Torneo Relámpago Navideño',subtitulo:$('#jsub').value.trim(),ciudad:$('#jc').value.trim(),hora:$('#jh').value,organizador:$('#jo').value.trim(),sedes:$('#jsd').value.trim(),clausura:$('#jcl').value.trim(),fecha:$('#jf').value||T.fecha,fecha2:$('#jf2').value||'',sede:$('#js').value.trim()});Object.assign(T.cfg,{gCar:n('kgC')||15,gEnt:n('kgE'),kCar:n('kkC')||20,kEnt:n('kkE'),fCar:n('kfC')||25,fEnt:n('kfE'),pv:n('kpv'),pe:n('kpe')});save();const dm=$('#jdemo').checked;if(((idx?.publico!==false)!==pub||!!idx?.demo!==dm)&&!DEMO){saveIdx({...(idx||{actual:T.id,lista:[]}),publico:pub,demo:dm}).catch(()=>toast('No se pudo cambiar la consulta pública.'))}toast('Jornada actualizada.')});
  document.querySelectorAll('[data-ver]').forEach(b=>b.onclick=()=>{openT(b.dataset.ver);location.hash='inicio'});
 }
 function editJug(id){
