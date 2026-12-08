@@ -1041,6 +1041,61 @@ input[type=datetime-local]{border-radius:10px;border:1px solid #dcd3bf;padding:8
 .potb{flex:1;min-width:0}.potb .ptag{color:#e2c25a}.potw{font-size:15px;margin-top:2px}.potw i{color:#bcd3c6}.potw small{color:#bcd3c6}
 .pota{text-align:right;font-size:20px;font-weight:700;color:#f3dc9a;display:flex;flex-direction:column;font-variant-numeric:tabular-nums}.pota small{font-size:11px;color:#bcd3c6;font-weight:400;text-transform:uppercase;letter-spacing:.08em}
 @media(max-width:760px){.podio2{grid-template-columns:1fr;padding:16px 14px 0;gap:10px}.pcol.p1{order:-1}.ped{display:none}.pcard{border-radius:16px;border-bottom:1px solid #ffffff22;margin:0}.p1 .pcard{border-bottom-color:#e2c25a88}.podio2{padding-bottom:14px}}
+
+/* ===== formulario futurista ===== */
+#insPage .insc{max-width:720px;color:#e6efe9;text-align:center;
+ background:linear-gradient(90deg,transparent 10%,#f3dc9a 50%,transparent 90%) top center/70% 1.5px no-repeat,
+ radial-gradient(420px 220px at 0 0,#2a8a6240,transparent 70%),radial-gradient(380px 260px at 100% 100%,#c9a22722,transparent 70%),
+ linear-gradient(#ffffff06 1px,transparent 1px) 0 0/24px 24px,linear-gradient(90deg,#ffffff06 1px,transparent 1px) 0 0/24px 24px,
+ linear-gradient(170deg,#0f3d2df2,#082419f5) padding-box,
+ linear-gradient(140deg,#f3dc9a,#e2c25a55 30%,#5fe0a033 60%,#f3dc9a) border-box!important;
+ border:1.5px solid transparent;box-shadow:0 40px 80px -30px #000,0 0 60px -20px #e2c25a55;backdrop-filter:blur(8px)}
+#insPage .inslogo{box-shadow:0 0 0 3px #0b2e22,0 0 0 5px #e2c25a,0 0 30px #e2c25a88}
+#insPage .insc .eyb{color:#e2c25a;letter-spacing:.34em}
+#insPage .insc h1{color:#fff;text-shadow:0 2px 20px #0008;background:linear-gradient(90deg,#fff,#f3e7c4);-webkit-background-clip:text;background-clip:text;color:transparent}
+#insPage .insc h1 .xm{-webkit-text-fill-color:#ff8b8b}
+#insPage .insmeta{color:#cfe0d6}#insPage .insmeta span{background:#ffffff0d;border:1px solid #ffffff1f;border-radius:999px;padding:4px 12px}
+#insPage .insmeta .ic{color:#e2c25a}
+#insPage .lead,#insPage .note{color:#b9d0c4}
+#insPage .insf{counter-reset:paso;gap:14px 16px;margin-top:8px}
+.isec{grid-column:1/-1;display:flex;align-items:center;gap:12px;margin:10px 0 -2px;text-align:left}
+.isec::before{counter-increment:paso;content:counter(paso);flex:none;width:34px;height:38px;display:grid;place-items:center;font-weight:700;color:#0f3d2d;
+ background:linear-gradient(160deg,#fff1c4,#d6ad45 60%,#a07a1c);clip-path:polygon(50% 0,100% 25%,100% 75%,50% 100%,0 75%,0 25%);filter:drop-shadow(0 0 8px #e2c25a88)}
+.isec b{font-size:13px;letter-spacing:.22em;text-transform:uppercase;color:#f3dc9a}
+.isec::after{content:"";flex:1;height:1px;background:linear-gradient(90deg,#e2c25a88,transparent)}
+#insPage .insf label.f{color:#cfe0d6;font-size:12.5px;letter-spacing:.08em;text-transform:uppercase;font-weight:700;gap:7px}
+#insPage .insf input[type=text],#insPage .insf input[type=tel]{background:#ffffff0f!important;border:1px solid #ffffff2e!important;color:#fff!important;border-radius:12px;min-height:50px;font-size:17px;letter-spacing:0;text-transform:none;font-weight:400;transition:border-color .2s,box-shadow .2s,background .2s}
+#insPage .insf input::placeholder{color:#8fb3a2}
+#insPage .insf input:focus{background:#ffffff17!important;border-color:#e2c25a!important;box-shadow:0 0 0 3px #e2c25a33,0 0 18px #e2c25a44!important;outline:none}
+#insPage .fotob{background:#ffffff08;border:1px dashed #e2c25a77;text-align:left}
+#insPage .fotob b{color:#fff}#insPage .fotoprev{background:#ffffff12;color:#9fc2b1;box-shadow:0 0 0 3px #0b2e22,0 0 0 5px #e2c25a88}
+#insPage .btn:not(.y):not(.wa){background:#ffffff12!important;border:1px solid #ffffff33!important;color:#fff!important}
+#insPage .btn:not(.y):not(.wa):hover{border-color:#e2c25a!important;box-shadow:0 0 14px #e2c25a44}
+#insPage .btn .ic{color:#f3dc9a}
+#insPage .pagob{background:#ffffff08;border:1px solid #ffffff22;text-align:left;color:#e6efe9}
+#insPage .pagoh span{color:#b9d0c4}#insPage .pagoh b{color:#f3dc9a;font-size:30px;text-shadow:0 0 18px #e2c25a55}
+#insPage .pmed{background:#00000033;border:1px solid #ffffff22;color:#fff;font-family:ui-monospace,Menlo,monospace;font-size:14.5px;line-height:1.6}
+#insPage .plimit{background:#3a2a0699;border-color:#e2b93b;color:#fbe9bd}#insPage .plimit b,#insPage .plimit .plic .ic{color:#ffd76a}#insPage .plfecha{color:#fbe9bd}
+#insPage .plimit.venc{background:#4a0d1299;border-color:#e05a5a;color:#ffd1d1}
+#insPage .pmeds legend{color:#f3dc9a}
+#insPage .pmeds .opt{background:#ffffff0a;border-color:#ffffff26;color:#e6efe9}#insPage .pmeds .opt b{color:#fff}#insPage .pmeds .opt small{color:#9fc2b1}
+#insPage .pmeds .opt:has(input:checked){border-color:#e2c25a;background:#e2c25a1f;box-shadow:0 0 0 2px #e2c25a33,0 0 16px #e2c25a33}
+#insPage input[type=radio],#insPage input[type=checkbox]{accent-color:#e2c25a}
+#insPage .compup b{color:#fff}#insPage .compprev{background:#ffffff0d;border-color:#e2c25a55}#insPage .compprev b{color:#7ee2aa}
+#insPage .insf .chk{color:#cfe0d6}
+#insPage .qrpub{box-shadow:0 0 0 4px #fff,0 0 24px #e2c25a55}
+#insPage #iErr:not(:empty){background:#4a0d12cc;border-color:#e05a5a;color:#ffd1d1!important}
+#insPage .btn.big{min-height:58px;font-size:19px;letter-spacing:.04em;box-shadow:0 0 0 1px #fff6,0 10px 30px -8px #e2c25aaa}
+#insPage .insc .linkbtn{color:#9fe3bf}
+#insPage .insok h2{color:#7ee2aa}#insPage .insok p{color:#e6efe9}
+.insgarant{grid-column:1/-1;display:flex;flex-wrap:wrap;justify-content:center;gap:8px 18px;font-size:12.5px;color:#9fc2b1;margin-top:-4px}
+.insgarant span{display:inline-flex;align-items:center;gap:6px}.insgarant .ic{width:14px;height:14px;color:#e2c25a}
+
+#insPage .pagoh{display:flex;flex-wrap:wrap;gap:4px 12px;align-items:baseline;justify-content:space-between}
+#insPage .pagoh b{white-space:nowrap}
+#insPage .plimit{flex-wrap:nowrap}
+#insPage .plimit .plic{flex:none;display:flex}
+@media(max-width:480px){#insPage .pagoh b{font-size:26px}#insPage .plimit{padding:12px}}
 </style>
 <script>new MutationObserver(()=>{for(const c of document.querySelectorAll('.stack td:not([data-l])')){let i=0,p=c;while(p=p.previousElementSibling)i+=p.colSpan;c.dataset.l=c.closest('table').rows[0].cells[i]?.textContent||''}}).observe(document,{childList:true,subtree:true})</script>
 </head>
@@ -1579,13 +1634,13 @@ function celebrar(){
 
 
 /* ---------- premiación ---------- */
-const PREM0=()=>({insc:20000,pagan:0,pct:80,extra:0,modo:'fijo',pub:true,mil:true,
+const PREM0=()=>({insc:100000,pagan:0,pct:80,extra:0,modo:'fijo',pub:true,mil:true,
  p:[{k:'1',n:'Campeón',c:1,pct:50,v:1500000,e:'Trofeo'},{k:'2',n:'Subcampeón',c:1,pct:16.5,v:500000,e:'Medalla de plata'},{k:'3',n:'Terceros (dos semifinalistas)',c:2,pct:16.5,v:250000,e:'Medalla de bronce'},{k:'5',n:'Del 5.º al 8.º puesto',c:4,pct:13.5,v:100000,e:''}],
  s:[{k:'mp',n:'Mejor promedio general',v:0,e:''},{k:'sm',n:'Mejor serie',v:100000,e:''}]});
-function prem(){if(!T.prem)T.prem=PREM0();return T.prem}
+function prem(){if(!T.prem)T.prem=PREM0();const P=T.prem;if(!P.m100){P.m100=1;if(P.insc===20000)P.insc=100000;if(T.pagoCfg&&T.pagoCfg.valor===20000)T.pagoCfg.valor=100000}return P}
 const cop=v=>'$ '+Math.round(v||0).toLocaleString('es-CO');
 function premCalc(){
- const P=prem(),pagd=T.jug.filter(j=>j.pago==='pagado').length,pag=P.pagan||pagd||conf().length,rec=pag*(P.insc||0),bolsa=rec*(P.pct||0)/100+(P.extra||0);
+ const P=prem(),pagd=T.jug.filter(j=>j.pago==='pagado').length,pag=P.pagan||pagd||conf().length,rec=pag*(P.insc||0);let bolsa=rec*(P.pct||0)/100+(P.extra||0);
  const rd=v=>P.mil?Math.floor(v/1000)*1000:Math.round(v);
  const R=T.llave?.rondas,n=R?.length||0,fin=R?R[n-1][0]:null;
  const per=(r)=>R&&n>r?R[n-1-r].filter(m=>m.w&&m.a&&m.b).map(m=>m.w===m.a?m.b:m.a):[];
@@ -1595,6 +1650,7 @@ function premCalc(){
  const filas=P.p.map(x=>{const tot=P.modo==='fijo'?(x.v||0)*x.c:bolsa*(x.pct||0)/100,cu=rd(tot/x.c);return{...x,cu,tot:cu*x.c,ids:gan[x.k]||[]}});
  const esp=P.s.filter(x=>x.v>0||x.e).map(x=>({...x,ids:sg[x.k]||[]}));
  const rep=filas.reduce((a,f)=>a+f.tot,0)+esp.reduce((a,x)=>a+(x.v||0),0);
+ if(P.modo==='fijo')bolsa=rep;
  return{P,pag,rec,bolsa,filas,esp,rep,org:rec+(P.extra||0)-rep,fin:!!fin?.w,sumPct:P.p.reduce((a,x)=>a+(+x.pct||0),0)};
 }
 function vPremios(){
@@ -1610,7 +1666,7 @@ function vPremios(){
  const otrosH=otros.length?`<div class="potros">${otros.map(o=>`<div class="pot"><span class="poti">${o.esp?'★':esc(o.k)}</span><div class="potb"><span class="ptag">${esc(o.n)}</span><div class="potw">${o.esp?(o.ids.length?o.ids.map(x=>`${esc(nm(x.id))} <small>${esc(x.d)}${C.fin?'':' · provisional'}</small>`).join(', '):'<i>Por definir</i>'):(o.ids.length?o.ids.map(id=>esc(nm(id))).join(', '):`<i>Por definir · ${o.c} jugadores</i>`)}</div></div><div class="pota">${o.esp?(o.v?cop(o.v):'—'):(o.cu?cop(o.cu):'—')}${!o.esp&&o.c>1&&o.cu?'<small>c/u</small>':''}</div></div>`).join('')}</div>`:'';
 
  let h=`<div class="row" style="justify-content:space-between;align-items:flex-start"><div><h2>Premiación</h2><p class="lead" style="margin:0">${C.fin?'Premiación definida con el resultado de la final.':'Los ganadores se completan solos a medida que avanza el cuadro final.'}</p></div><button class="btn" id="bpcopy">Copiar premiación</button></div>
- <div class="pkp">${ADMIN?`<div><span>Inscritos que pagan</span><b>${C.pag}</b><small>${P.pagan?'Valor fijado':T.jug.some(j=>j.pago==='pagado')?'Marcados como pagados':'Confirmados'}</small></div><div><span>Valor inscripción</span><b>${cop(P.insc)}</b></div><div><span>Recaudo</span><b>${cop(C.rec)}</b></div>`:''}<div class="hl"><span>Bolsa de premios</span><b>${cop(C.bolsa)}</b><small>${P.modo==='fijo'?'Valores fijos':P.pct+' % del recaudo'}${P.extra?' + '+cop(P.extra)+' de aporte':''}</small></div>${ADMIN?`<div><span>Queda para la organización</span><b class="${C.org<0?'neg':''}">${cop(C.org)}</b></div>`:''}</div>
+ <div class="pkp">${ADMIN?`<div><span>Inscritos que pagan</span><b>${C.pag}</b><small>${P.pagan?'Valor fijado':T.jug.some(j=>j.pago==='pagado')?'Marcados como pagados':'Confirmados'}</small></div><div><span>Valor inscripción</span><b>${cop(P.insc)}</b></div><div><span>Recaudo</span><b>${cop(C.rec)}</b></div>`:''}<div class="hl"><span>Bolsa de premios</span><b>${cop(C.bolsa)}</b><small>${P.modo==='fijo'?'Total a repartir en premios':P.pct+' % del recaudo'}${P.extra?' + '+cop(P.extra)+' de aporte':''}</small></div>${ADMIN?`<div><span>Queda para la organización</span><b class="${C.org<0?'neg':''}">${cop(C.org)}</b></div>`:''}</div>
  <div class="podio2">${pod(f2,'p2',MED('#ffffff','#c9d1d8','#7d8a94','2'),92,2)}${pod(f1,'p1',MED('#fff1b8','#e2b93b','#8a6413','1'),130,1)}${pod(f3_,'p3',MED('#ffd9b8','#d38a52','#7a3d14','3'),64,3)}</div>${otrosH}
  <div class="g2" style="margin-top:20px"><div class="gh"><span class="gl"><span>$</span></span><div class="gt"><b>Distribución de premios</b><small>${C.filas.length} puestos${C.esp.length?' · '+C.esp.length+' premios especiales':''}</small></div></div>
  <div class="scroll"><table class="gtb ptab"><thead><tr><th>Puesto</th><th>Ganador</th>${P.modo==='fijo'?'':'<th class="n">%</th>'}<th class="n">Premio</th><th>En especie</th></tr></thead><tbody>
@@ -1752,15 +1808,16 @@ function vInscPublica(){
  const head=`${logo}<span class="eyb">Inscripción</span><h1>${esc(I.nombre||'Torneo Relámpago Navideño')}</h1><div class="insmeta"><span>${SV(IC.cal)}${esc(fmtR(I.fecha||hoy(),I.fecha2))}${I.hora?' · '+esc(I.hora):''}</span><span>${SV('<path d="M12 21s-7-6.2-7-11.5A7 7 0 0 1 19 9.5C19 14.8 12 21 12 21z"/><circle cx="12" cy="9.5" r="2.5"/>')}${esc(I.sede||'Massé Club de Billar')}</span></div>`;
  if(ya)return`<div class="insc">${head}<div class="insok"><span class="avbell">${SV('<path d="m5 12 5 5 9-10"/>')}</span><h2>¡Inscripción enviada!</h2><p><b>${esc(ya)}</b>, el organizador revisará tu solicitud y te confirmará en la lista de participantes.</p></div>${I.pago?.on?(()=>{let md='';try{md=localStorage.getItem('relampago:insc:med:'+I.id)||''}catch(e){}return md==='comp'?'':`<div class="pagob" style="text-align:left;margin-bottom:14px"><b>${md==='club'?'Recuerda pagar en el club antes del sorteo.':'Sube tu comprobante antes del sorteo'}</b>${I.pago.limite?`<p class="plfecha" style="margin:4px 0 0">Fecha límite: <b>${esc(fLim(I.pago.limite))}</b>. ${esc(I.pago.aviso||AVISO0)}</p>`:`<p class="plfecha" style="margin:4px 0 0">${esc(I.pago.aviso||AVISO0)}</p>`}<p class="note" style="margin:4px 0 10px">${md==='club'?'Si prefieres pagar por transferencia, también puedes subir el comprobante aquí:':'Cuando pagues, entra a este enlace con el mismo celular con el que te inscribiste:'}</p><a class="btn y" href="#pago">Subir comprobante de pago</a><p class="note" style="margin:8px 0 0;word-break:break-all">${esc(enlacePago())}</p></div>`})():''}<div class="row" style="justify-content:center;gap:10px"><button class="btn" id="insOtra">Inscribir a otro jugador</button>${back}</div></div>`;
  return`<div class="insc">${head}<form id="finsc" class="insf" autocomplete="on">
+ <div class="isec"><b>Tus datos</b></div>
  <label class="f full">Nombre completo *<input type="text" id="iN" required minlength="5" maxlength="80" autocomplete="name" placeholder="Nombres y apellidos"></label>
  <label class="f">Celular / WhatsApp *<input type="tel" id="iT" required inputmode="tel" maxlength="20" autocomplete="tel" placeholder="300 123 4567"></label>
  <label class="f">Ciudad<input type="text" id="iC" maxlength="40" value="Pamplona"></label>
  <label class="f">Nacionalidad<input type="text" id="iP" maxlength="30" value="Colombia"></label>
  <label class="f">Club<input type="text" id="iK" maxlength="50" placeholder="Opcional"></label>
  <input type="text" id="iH" tabindex="-1" autocomplete="off" class="hp" aria-hidden="true">
- ${bloqueFoto(I)}${bloquePago(I)}<p class="note full" style="margin:0">🔒 Al enviar se te pedirá aceptar la autorización de tratamiento de datos personales (Ley 1581 de 2012).</p>
+ ${bloqueFoto(I)}${bloquePago(I)}<div class="isec"><b>Confirmar</b></div><p class="note full" style="margin:0;text-align:left">🔒 Al enviar se te pedirá aceptar la autorización de tratamiento de datos personales (Ley 1581 de 2012).</p>
  <p class="note full" id="iErr" style="color:var(--red);margin:0"></p>
- <button class="btn y full big" id="iSend">Enviar inscripción</button></form><div style="text-align:center">${back}</div></div>`;
+ <button class="btn y full big" id="iSend">Enviar inscripción</button><div class="insgarant"><span>${SV('<rect x="5" y="11" width="14" height="10" rx="2"/><path d="M8 11V8a4 4 0 0 1 8 0v3"/>')}Datos protegidos</span><span>${SV('<path d="m5 12 5 5 9-10"/>')}Confirmación del organizador</span><span>${SV('<path d="M6 8a6 6 0 0 1 12 0c0 7 3 9 3 9H3s3-2 3-9"/>')}Aviso inmediato</span></div></form><div style="text-align:center">${back}</div></div>`;
 }
 function bindInscPublica(){
  const o=$('#insOtra');if(o)o.onclick=()=>{try{localStorage.removeItem('relampago:insc:'+inscInfo().id)}catch(e){}render()};
@@ -1808,7 +1865,7 @@ async function pdfAImagen(file){if(file.size>8e6)throw new Error('grande');const
 async function leerComprobante(file){if(!file)throw new Error('vacio');if(/pdf$/i.test(file.type)||/\.pdf$/i.test(file.name))return pdfAImagen(file);return comprimir(file,1100,.6)}
 function fotoCuadrada(file){return new Promise((res,rej)=>{comprimir(file,600,.9).then(u=>{const im=new Image();im.onload=()=>{const s=Math.min(im.width,im.height),c=document.createElement('canvas');c.width=c.height=160;c.getContext('2d').drawImage(im,(im.width-s)/2,(im.height-s)/2,s,s,0,0,160,160);res(c.toDataURL('image/jpeg',.72))};im.onerror=rej;im.src=u}).catch(rej)})}
 const PAGOST={pendiente:'Pendiente',revisar:'Por verificar',pagado:'Pagado'};
-function pagoCfg(){if(!T.pagoCfg)T.pagoCfg={on:false,valor:prem().insc||20000,medios:'Número de cuentas:\n\n• Nequi 3103316451\n  Juan Medina\n\n• Llave Bold\n  @bold3135530545',link:'',qr:'',comp:'opc',efectivo:true};return T.pagoCfg}
+function pagoCfg(){prem();if(!T.pagoCfg)T.pagoCfg={on:false,valor:prem().insc||100000,medios:'Número de cuentas:\n\n• Nequi 3103316451\n  Juan Medina\n\n• Llave Bold\n  @bold3135530545',link:'',qr:'',comp:'opc',efectivo:true};return T.pagoCfg}
 function inscDeseado(){const pc=T.pagoCfg?.on?{...T.pagoCfg}:null;return{on:!!T.insOn,id:T.id,nombre:T.nombre,fecha:T.fecha,fecha2:T.fecha2||'',sede:T.sede,hora:T.hora||'',foto:T.fotoOn!==false,pago:pc}}
 const estable=o=>JSON.stringify(o,(k,v)=>v&&typeof v==='object'&&!Array.isArray(v)?Object.keys(v).sort().reduce((r,x)=>(v[x]!==undefined&&(r[x]=v[x]),r),{}):v);
 async function syncInsc(){if(DEMO||LOCAL)return;try{await saveIdx({...(idx||{actual:T.id,lista:[]}),insc:inscDeseado(),anuncio:T.anuncio?{...T.anuncio}:(idx?.anuncio??null)})}catch(e){toast('No se pudo publicar la configuración de la inscripción.')}}
@@ -1838,10 +1895,10 @@ function bindPago(){const c=$('#cpago');if(!c)return;
  $('#ppSave').onclick=()=>{tomar();save();syncInsc();toast('Configuración de foto y pago guardada.')};
  $('#ppLkCp').onclick=()=>copy(enlacePago());$('#ppLkWa').onclick=waPago;
 }
-function bloqueFoto(I){if(I.foto===false)return'';return`<div class="full fotob"><div class="fotoprev" id="iFprev">${SV(IC.user)}</div><div><b>Foto del jugador (opcional)</b><p class="note" style="margin:2px 0 8px">Se mostrará en la lista de participantes, los grupos y la premiación.</p><div class="row"><label class="btn">Tomar o subir foto<input type="file" id="iF" accept="image/*" capture="user" hidden></label><button type="button" class="btn" id="iFx" hidden>Quitar</button></div>
+function bloqueFoto(I){if(I.foto===false)return'';return`<div class="isec"><b>Tu foto</b></div><div class="full fotob"><div class="fotoprev" id="iFprev">${SV(IC.user)}</div><div><b>Foto del jugador (opcional)</b><p class="note" style="margin:2px 0 8px">Se mostrará en la lista de participantes, los grupos y la premiación.</p><div class="row"><label class="btn">Tomar o subir foto<input type="file" id="iF" accept="image/*" capture="user" hidden></label><button type="button" class="btn" id="iFx" hidden>Quitar</button></div>
  <label class="chk" id="iFokL" hidden><input type="checkbox" id="iFok">Autorizo que mi foto se publique en la app del torneo.</label></div></div>`}
 function bloquePago(I){const P=I.pago;if(!P||!P.on)return'';
- return`<div class="full pagob"><div class="pagoh"><span>Valor de la inscripción</span><b>${cop(P.valor)}</b></div>
+ return`<div class="isec"><b>Pago de la inscripción</b></div><div class="full pagob"><div class="pagoh"><span>Valor de la inscripción</span><b>${cop(P.valor)}</b></div>
  ${P.medios?`<p class="pmed">${esc(P.medios)}</p>`:''}${okImg(P.qr)?`<img src="${P.qr}" class="qrpub" alt="Código QR de pago">`:''}
  ${avisoLimHTML(P,true)}
  <fieldset class="pmeds"><legend>¿Cómo vas a pagar? *</legend>
@@ -1958,7 +2015,7 @@ function vPagoPublica(){
  const head=`${logo}<span class="eyb">Pago de la inscripción</span><h1>${esc(I.nombre||'Torneo Relámpago Navideño')}</h1><div class="insmeta"><span>${SV(IC.cal)}${esc(fmtR(I.fecha||hoy(),I.fecha2))}${I.hora?' · '+esc(I.hora):''}</span><span>${esc(I.sede||'Massé Club de Billar')}</span></div>`;
  if(ya)return`<div class="insc">${head}<div class="insok"><span class="avbell">${SV('<path d="m5 12 5 5 9-10"/>')}</span><h2>¡Comprobante enviado!</h2><p><b>${esc(ya)}</b>, el organizador verificará tu pago antes del sorteo.</p></div><div class="row" style="justify-content:center;gap:10px"><button class="btn" id="pagOtro">Enviar otro comprobante</button>${back}</div></div>`;
  return`<div class="insc">${head}<p class="lead" style="margin-top:0">¿Ya te inscribiste y pagaste después? Escribe el mismo celular con el que te inscribiste y adjunta el comprobante.</p>
- <form id="fpago" class="insf"><label class="f">Celular con el que te inscribiste *<input type="tel" id="qT" required inputmode="tel" maxlength="20" placeholder="300 123 4567"></label><label class="f">Nombre completo<input type="text" id="qN" maxlength="80" placeholder="Para identificarte mejor"></label>
+ <form id="fpago" class="insf"><div class="isec"><b>Tus datos</b></div><label class="f">Celular con el que te inscribiste *<input type="tel" id="qT" required inputmode="tel" maxlength="20" placeholder="300 123 4567"></label><label class="f">Nombre completo<input type="text" id="qN" maxlength="80" placeholder="Para identificarte mejor"></label>
  <input type="text" id="qH" tabindex="-1" autocomplete="off" class="hp" aria-hidden="true">
  <div class="full pagob"><div class="pagoh"><span>Valor de la inscripción</span><b>${cop(P.valor)}</b></div>${avisoLimHTML(P,false)}${P.medios?`<p class="pmed">${esc(P.medios)}</p>`:''}${okImg(P.qr)?`<img src="${P.qr}" class="qrpub" alt="Código QR de pago">`:''}
  <div class="compup"><b>Comprobante de pago *</b><p class="note" style="margin:2px 0 8px">Foto, captura de pantalla o documento (PDF) del pago.</p>
