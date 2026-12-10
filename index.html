@@ -1261,6 +1261,25 @@ input[type=datetime-local]{border-radius:10px;border:1px solid #dcd3bf;padding:8
 .pl.lose{opacity:1!important;background:#fde7e7!important;color:#9b4a4a!important}.pl.lose .sx{color:#b3404a}
 
 .cr.l .cn,.pl.lose .nx,.pl.lose,.cr.l{text-decoration:none!important}.pl.lose .nx{color:#9b4a4a!important}
+
+/* reglamento */
+.rgm .rgk{margin:0 0 0 52px;color:#a8843f;font-size:11.5px;letter-spacing:.18em;text-transform:uppercase;font-weight:800}
+.rgm h3{margin:2px 0 14px}
+.rgf{list-style:none;margin:0;padding:0;display:grid;gap:10px}
+.rgf>li{display:flex;gap:12px;padding:12px 14px;border-radius:14px;background:#fbf7ec;border:1px solid #e9dcb6}
+.rgf>li.rgfin{background:linear-gradient(135deg,#14432f,#0b2a1e);border-color:#d4a93a;color:#fff}.rgf>li.rgfin b{color:#f3d27a}.rgf>li.rgfin li{color:#e4efe8}
+.rgn{flex:none;width:30px;height:34px;display:grid;place-items:center;font-weight:800;color:#0f3d2d;clip-path:polygon(50% 0,100% 25%,100% 75%,50% 100%,0 75%,0 25%);background:linear-gradient(160deg,#f6dc8c,#b48a2c)}
+.rgf b{color:#0f3d2d;font-size:16px}
+.rgf ul{margin:4px 0 0;padding-left:18px;display:grid;gap:3px;font-size:14.5px;color:#3f4d45}
+.rgc{font-style:normal;display:inline-block;font-size:10.5px;letter-spacing:.08em;text-transform:uppercase;font-weight:800;padding:1px 8px;border-radius:999px;background:#e3f6ea;color:#1d7a4a;border:1px solid #7fd1a2;vertical-align:1px}
+.rgc.no{background:#fde7e7;color:#a33a3a;border-color:#eba3a3}
+.rgh{margin:18px 0 6px;color:#0f3d2d;font-size:15px;letter-spacing:.06em;text-transform:uppercase}
+.rgd{margin:0;padding-left:20px;display:grid;gap:4px;font-size:14.5px;color:#3f4d45}
+.rgd li::marker{content:"✓  ";color:#1d7a4a;font-weight:800}
+.rgnota{margin-top:16px;padding:14px 16px;border-radius:14px;background:linear-gradient(135deg,#fff3f0,#fffaf0);border:1px solid #f0c9bf}
+.rgnota b{color:#8f1d2c}.rgnota p{margin:6px 0 0;font-size:14.5px;color:#4a3d38;line-height:1.5}
+.rgnota .rgsl{font-weight:700;color:#0f3d2d}.rgnota small{display:block;margin-top:6px;color:#8a7a6a;font-style:italic}
+.insreg{margin:10px auto 0;display:inline-flex;align-items:center;gap:8px}
 </style>
 <script>new MutationObserver(()=>{for(const c of document.querySelectorAll('.stack td:not([data-l])')){let i=0,p=c;while(p=p.previousElementSibling)i+=p.colSpan;c.dataset.l=c.closest('table').rows[0].cells[i]?.textContent||''}}).observe(document,{childList:true,subtree:true})</script>
 </head>
@@ -1273,7 +1292,7 @@ input[type=datetime-local]{border-radius:10px;border:1px solid #dcd3bf;padding:8
    <img src="logo-m.png" alt="Massé Club de Billar" class="lp-logo">
    <p class="kicker"><svg class="ic star2" viewBox="0 0 24 24" fill="currentColor"><path d="m12 2 2.9 6.3 6.9.7-5.2 4.6 1.5 6.8L12 17l-6.1 3.4 1.5-6.8L2.2 9l6.9-.7z"/></svg>Billar a tres bandas · Edición fin de año</p>
    <h1>Torneo Fin de Año <span class="xm">2026</span></h1>
-   <p class="lead">El Torneo de Fin de Año de Massé Club de Billar: inscripción, sorteo de grupos tipo bingo, resultados en vivo y cuadro final.</p>
+   <p class="lead">¡Una gran fiesta deportiva para despedir el año! El Club Massé invita a todos los deportistas a compartir, competir sanamente y celebrar la amistad alrededor del billar.</p>
    <div class="cells">
     <div class="cell c1"><svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="5" width="18" height="16" rx="2"/><path d="M3 10h18M8 3v4M16 3v4"/></svg><span>Jornada</span><b id="lFecha">Un día a la semana</b><small id="lFecha2">Jornada semanal</small></div>
     <div class="cell c2"><svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="7" cy="16" r="4"/><circle cx="17" cy="16" r="4"/><circle cx="12" cy="7" r="4"/></svg><span>Modalidad</span><b>Tres bandas</b><small>Grupos y cuadro final</small></div>
@@ -1331,8 +1350,8 @@ const GENT={colombian:'colombia',venezolan:'venezuela',ecuatorian:'ecuador',peru
 const flag=n=>{let k=norm(n);const m=k.match(/^([a-z]+?)(o|a|e)?$/);if(!PAISES[k]&&m&&GENT[m[1]])k=GENT[m[1]];const c=PAISES[k];return c?String.fromCodePoint(...[...c].map(x=>127397+x.charCodeAt(0)))+' ':''};
 
 /* ---------- estado ---------- */
-let DEMO=null,db=null,user=null,ADMIN=false,LOCAL=false,idx=null,T=null,viewId=null,unsubT=null,dirty=false,saving=false,saveTimer=null,draft=null,impRows=null;
-const CFG={tam:4,clas:2,ng:0,relleno:'bye',siembra:'promedio',sep:true,cab:'ninguna',mesas:6,gCar:15,gEnt:25,kCar:20,kEnt:0,fCar:25,fEnt:0,pv:2,pe:1,hcOn:false,hcG:true,hcK:true,hcF:true,hcDef:15,hcAct:true,hcTab:[[0,12],[0.4,15],[0.6,18],[0.8,22],[1,25]]};
+let DEMO=null,db=null,user=null,ADMIN=false,LOCAL=false,idx=null,T=null,viewId=null,unsubT=null,dirty=false,saving=false,saveTimer=null,draft=null,impRows=null;document.addEventListener('click',e=>{if(e.target.closest&&e.target.closest('#iReg'))reglas()});
+const CFG={tam:3,clas:2,ng:0,relleno:'bye',siembra:'promedio',sep:true,cab:'ninguna',mesas:6,gCar:20,gEnt:25,aCar:20,aEnt:25,kCar:20,kEnt:25,fCar:30,fEnt:0,v26:1,pv:2,pe:1,hcOn:false,hcG:true,hcK:true,hcF:true,hcDef:15,hcAct:true,hcTab:[[0,12],[0.4,15],[0.6,18],[0.8,22],[1,25]]};
 const blank=(jug=[])=>({id:uid(),nombre:'Torneo Fin de Año 2026',subtitulo:'Billar a 3 bandas · Edición fin de año',ciudad:'Pamplona',hora:'',organizador:'Massé Club de Billar',sedes:'Massé Club de Billar',clausura:'',fecha:hoy(),sede:'Massé Club de Billar',cfg:{...CFG},jug,grupos:[],pg:[],llave:null,creado:Date.now()});
 const J=id=>T.jug.find(j=>j.id===id);
 const nm=id=>id?(J(id)?.nombre||'—'):'—';
@@ -1366,7 +1385,7 @@ function openT(id){
  let tm=setTimeout(()=>setSt('Sin conexión con los datos'),10000);
  unsubT=db.doc('torneos/'+id).onSnapshot(s=>{if(!s.metadata.fromCache)clearTimeout(tm);if(dirty||saving)return;if(DEMO){DEMO.T=s.exists?JSON.parse(JSON.stringify(s.data())):null;return}T=s.exists?JSON.parse(JSON.stringify(s.data())):null;fixT();render()},e=>{clearTimeout(tm);setSt('Sin conexión')});
 }
-function fixT(){if(!T)return;if(/Navide[ñn]o/i.test(T.nombre||''))T.nombre='Torneo Fin de Año 2026';if(/navide[ñn]a/i.test(T.subtitulo||''))T.subtitulo='Billar a 3 bandas · Edición fin de año';T.cfg={...CFG,...(T.cfg||{})};T.jug=T.jug||[];T.grupos=T.grupos||[];T.pg=T.pg||[]}
+function fixT(){if(!T)return;if(/Navide[ñn]o/i.test(T.nombre||''))T.nombre='Torneo Fin de Año 2026';if(/navide[ñn]a/i.test(T.subtitulo||''))T.subtitulo='Billar a 3 bandas · Edición fin de año';if(T.cfg&&!T.cfg.v26){Object.assign(T.cfg,{v26:1,clas:2,gCar:20,gEnt:25,aCar:20,aEnt:25,kCar:20,kEnt:25,fCar:30,fEnt:0});if(!(T.grupos||[]).length){T.cfg.tam=3;T.cfg.ng=0}}T.cfg={...CFG,...(T.cfg||{})};T.jug=T.jug||[];T.grupos=T.grupos||[];T.pg=T.pg||[]}
 async function nuevaJornada(reusar){
  const st=reusar&&T&&T.cfg.hcAct?Object.fromEntries(statsTodos().filter(x=>x.ent>0).map(x=>[x.id,x.prom])):{};
  const jug=reusar&&T?T.jug.map(j=>{const n={...j,ok:true};if(st[j.id]!=null){n.prom=Math.round((j.prom>0?(j.prom+st[j.id])/2:st[j.id])*1000)/1000}return n}):[];
@@ -1416,11 +1435,12 @@ const hcTag=id=>T.cfg.hcOn&&id?`<small class="hcb" title="Hándicap">${hcDe(id)}
 /* ---------- sorteo ---------- */
 function reparto(n,g){const b=Math.floor(n/g),x=n%g;return{b,x,sizes:Array.from({length:g},(_,i)=>b+(i<x?1:0))}}
 function descG(n,g){const{b,x}=reparto(n,g);return x?`${x} de ${b+1} y ${g-x} de ${b}`:`${g} de ${b}`}
+function gDef(n,s){const c=Math.ceil(n/s),f=Math.floor(n/s);return f>=1&&reparto(n,c).b<s?f:c}
 function opcionesG(n,s){const o=new Set([Math.ceil(n/s),Math.floor(n/s)].filter(g=>g>=1&&n/g>=2));return[...o].sort((a,b)=>a-b)}
 function llaveInfo(g){const c=T.cfg,K=Math.min(c.clas*g,conf().length);let P=1;while(P<K)P*=2;return{K,P,byes:P-K}}
 function sortear(){
  const c=T.cfg,ps=conf(),n=ps.length;
- const g=c.ng&&opcionesG(n,c.tam).includes(c.ng)?c.ng:Math.ceil(n/c.tam);
+ const g=c.ng&&opcionesG(n,c.tam).includes(c.ng)?c.ng:gDef(n,c.tam);
  const sizes=reparto(n,g).sizes,grupos=sizes.map((sz,i)=>({n:LET[i]||String(i+1),ids:[],cap:sz,mesa:(i%c.mesas)+1,turno:Math.floor(i/c.mesas)+1}));
  let seeds=[];
  if(c.cab==='promedio')seeds=ps.filter(j=>j.prom>0).sort((a,b)=>b.prom-a.prom).slice(0,g);
@@ -1501,7 +1521,7 @@ function propagar(){
   if(!m.hecho&&(na&&bBye||nb&&aBye)){m.w=na||nb;m.bye=true}
  });
 }
-const nomRonda=(r,tot)=>{const k=tot-r;return k===1?'Final':k===2?'Semifinal':k===3?'Cuartos de final':k===4?'Octavos de final':'Ronda de '+2**k};
+const nomRonda=(r,tot)=>{const k=tot-r;if(r===0&&k>1&&T?.llave?.rondas?.length===tot&&T.llave.rondas[0].some(m=>m.bye||((m.a===null)!==(m.b===null))))return 'Ronda de ajustes';return k===1?'Final':k===2?'Semifinal':k===3?'Cuartos de final':k===4?'Octavos de final':'Ronda de '+2**k};
 
 /* ---------- resultados ---------- */
 function editarRes(tipo,id){
@@ -1613,7 +1633,7 @@ function cardGrupo(g,gi,live){
 }
 function vSorteo(){
  const c=T.cfg,n=conf().length,op=opcionesG(n,c.tam);
- if(!c.ng||!op.includes(c.ng))c.ng=op.includes(Math.ceil(n/c.tam))?Math.ceil(n/c.tam):op[0];
+ if(!c.ng||!op.includes(c.ng))c.ng=op.includes(gDef(n,c.tam))?gDef(n,c.tam):op[0];
  let h=`<h2>Sorteo de grupos</h2><p class="lead">Sorteo tipo bingo: cada participante tiene una balota con su número y se sacan una a una del bombo. Cada balota va al siguiente grupo con cupo.</p>`;
  if(T.bingo)return h+vBingo();
  if(!ADMIN)return h+(T.grupos.length?`<div class="row" style="justify-content:space-between;margin-bottom:12px"><h3>Grupos sorteados</h3></div><div class="groups">${T.grupos.map((g,gi)=>cardGrupo(g,gi,false).replace(' class="reveal"','')).join('')}</div>`:`<div class="card empty"><div class="balls"><span class="ball bw"></span><span class="ball by"></span><span class="ball br"></span></div>El sorteo todavía no ha empezado. Cuando el administrador lo inicie, lo verás aquí en vivo.${notifEstado()==='default'?'<div class="row" style="justify-content:center;margin-top:14px"><button class="btn y" id="bnotif">Activar notificaciones</button></div>':notifEstado()==='granted'?'<p class="avok" style="justify-content:center">Notificaciones activadas en este dispositivo</p>':''}</div>`);
@@ -1641,7 +1661,7 @@ let AUTO=null,SPIN=false,VISTO=-1;
 function iniciarBingo(){
  pararAuto();
  const c=T.cfg,ps=conf(),n=ps.length,op=opcionesG(n,c.tam);
- const g=c.ng&&op.includes(c.ng)?c.ng:Math.ceil(n/c.tam);
+ const g=c.ng&&op.includes(c.ng)?c.ng:gDef(n,c.tam);
  const grupos=reparto(n,g).sizes.map((sz,i)=>({n:LET[i]||String(i+1),ids:[],cap:sz,mesa:(i%c.mesas)+1,turno:Math.floor(i/c.mesas)+1}));
  const num={};ps.slice().sort((a,b)=>a.nombre.localeCompare(b.nombre,'es')).forEach((j,i)=>num[j.id]=i+1);
  let seeds=[];
@@ -2003,7 +2023,7 @@ function vInscPublica(){
  if(idx===undefined&&!DEMO&&!LOCAL)return`<div class="insc">${logo}<p class="note">Cargando…</p></div>`;
  if(!I||!I.on)return`<div class="insc">${logo}<h1>Inscripciones <span class="xm">cerradas</span></h1><p class="lead">En este momento no hay inscripciones abiertas para el Torneo de Fin de Año. Consulta con el organizador.</p>${back}</div>`;
  let ya=null;try{ya=localStorage.getItem('relampago:insc:'+I.id)}catch(e){}
- const head=`${logo}<span class="eyb">Inscripción</span><h1>${esc(I.nombre||'Torneo Fin de Año 2026')}</h1><div class="insmeta"><span>${SV(IC.cal)}${esc(fmtR(I.fecha||hoy(),I.fecha2))}${I.hora?' · '+esc(I.hora):''}</span><span>${SV('<path d="M12 21s-7-6.2-7-11.5A7 7 0 0 1 19 9.5C19 14.8 12 21 12 21z"/><circle cx="12" cy="9.5" r="2.5"/>')}${esc(I.sede||'Massé Club de Billar')}</span></div>`;
+ const head=`${logo}<span class="eyb">Inscripción</span><h1>${esc(I.nombre||'Torneo Fin de Año 2026')}</h1><div class="insmeta"><span>${SV(IC.cal)}${esc(fmtR(I.fecha||hoy(),I.fecha2))}${I.hora?' · '+esc(I.hora):''}</span><span>${SV('<path d="M12 21s-7-6.2-7-11.5A7 7 0 0 1 19 9.5C19 14.8 12 21 12 21z"/><circle cx="12" cy="9.5" r="2.5"/>')}${esc(I.sede||'Massé Club de Billar')}</span></div><button type="button" class="btn insreg" id="iReg">${SV(IC.shield)}Sistema de competencia y reglamento</button>`;
  if(ya)return`<div class="insc">${head}<div class="insok"><span class="avbell">${SV('<path d="m5 12 5 5 9-10"/>')}</span><h2>¡Inscripción enviada!</h2><p><b>${esc(ya)}</b>, el organizador revisará tu solicitud y te confirmará en la lista de participantes.</p></div>${I.pago?.on?(()=>{let md='';try{md=localStorage.getItem('relampago:insc:med:'+I.id)||''}catch(e){}return md==='comp'?'':`<div class="pagob" style="text-align:left;margin-bottom:14px"><b>${md==='club'?'Recuerda pagar en el club antes del sorteo.':'Sube tu comprobante antes del sorteo'}</b>${I.pago.limite?`<p class="plfecha" style="margin:4px 0 0">Fecha límite: <b>${esc(fLim(I.pago.limite))}</b>. ${esc(I.pago.aviso||AVISO0)}</p>`:`<p class="plfecha" style="margin:4px 0 0">${esc(I.pago.aviso||AVISO0)}</p>`}<p class="note" style="margin:4px 0 10px">${md==='club'?'Si prefieres pagar por transferencia, también puedes subir el comprobante aquí:':'Cuando pagues, entra a este enlace con el mismo celular con el que te inscribiste:'}</p><a class="btn y" href="#pago">Subir comprobante de pago</a><p class="note" style="margin:8px 0 0;word-break:break-all">${esc(enlacePago())}</p></div>`})():''}<div class="row" style="justify-content:center;gap:10px"><button class="btn" id="insOtra">Inscribir a otro jugador</button>${back}</div></div>`;
  return`<div class="insc">${head}<form id="finsc" class="insf" autocomplete="on">
  <div class="isec"><b>Tus datos</b></div>
@@ -2285,7 +2305,7 @@ function uboxHTML(){
 }
 
 /* ---------- vistas nuevas ---------- */
-const distTxt=(car,ent)=>`${car} carambolas${ent?' o '+ent+' entradas':' sin límite'}`;
+const distTxt=(car,ent)=>`${car} carambolas${ent?' · máximo '+ent+' entradas':' sin límite de entradas'}`;
 function resRow(m,tipo,extra=''){
  const can=ADMIN&&m.a&&m.b,gw=gana(m),w=tipo==='k'?m.w:(gw==='a'?m.a:gw==='b'?m.b:null);const ta=m.hecho&&m.hc?`<small class="hcb">${m.ta}</small>`:(m.a&&!m.hecho?hcTag(m.a):''),tb=m.hecho&&m.hc?`<small class="hcb">${m.tb}</small>`:(m.b&&!m.hecho?hcTag(m.b):'');
  const lado=(id,car,t,cl)=>{const ok=m.hecho&&w===id,ko=m.hecho&&w&&w!==id;const nmx=id===null?'Pase directo':id===undefined?'Por definir':nm(id);
@@ -2389,7 +2409,7 @@ function vConfig(){
  <label class="tg"><input type="checkbox" id="hOn"${c.hcOn?' checked':''}><span class="sw"></span><span><b>El torneo usa hándicap.</b> ${c.hcOn?'Activado: cada jugador juega a su propia distancia según su promedio (ajústalo abajo).':'Desactivado: no se pide ni se muestra el hándicap; todos juegan a la distancia de la fase.'}</span></label>
  <div class="row" style="margin-top:14px"><button class="btn p" id="bjsave0">${SV('<path d="M5 3h11l3 3v15H5z"/><path d="M8 3v6h8V3M8 21v-7h8v7"/>')}Guardar</button></div></div>
  <div class="card"><h3 style="margin:0 0 8px">Distancias</h3><div class="fields">
- <label class="f">Grupos · carambolas<input type="number" min="1" id="kgC" value="${c.gCar}"></label><label class="f">Grupos · límite de entradas (0 = sin límite)<input type="number" min="0" id="kgE" value="${c.gEnt}"></label>
+ <label class="f">Grupos · carambolas<input type="number" min="1" id="kgC" value="${c.gCar}"></label><label class="f">Grupos · límite de entradas (0 = sin límite)<input type="number" min="0" id="kgE" value="${c.gEnt}"></label><label class="f">Ronda de ajustes · carambolas<input type="number" min="1" id="kaC" value="${c.aCar}"></label><label class="f">Ronda de ajustes · límite de entradas<input type="number" min="0" id="kaE" value="${c.aEnt}"></label>
  <label class="f">Cuadro · carambolas<input type="number" min="1" id="kkC" value="${c.kCar}"></label><label class="f">Cuadro · límite de entradas<input type="number" min="0" id="kkE" value="${c.kEnt}"></label>
  <label class="f">Final · carambolas<input type="number" min="1" id="kfC" value="${c.fCar}"></label><label class="f">Final · límite de entradas<input type="number" min="0" id="kfE" value="${c.fEnt}"></label>
  <label class="f">Puntos por victoria<input type="number" min="0" id="kpv" value="${c.pv}"></label><label class="f">Puntos por empate<input type="number" min="0" id="kpe" value="${c.pe}"></label></div>
@@ -2405,10 +2425,19 @@ function vConfig(){
  <div class="dz"><div><b>Borrar todos los datos</b><small>Elimina todas las jornadas guardadas y deja la app en blanco, como recién instalada.</small></div><button class="btn rojo" id="rz3">Borrar todo</button></div></div>`;
 }
 
-function reglas(){const c=T.cfg;modal(`<h3>Reglas del Torneo de Fin de Año</h3><ul class="reg">${T.organizador?`<li><span>Organizador</span><b>${esc(T.organizador)}</b></li>`:''}${T.sedes?`<li><span>Sedes de juego</span><b>${esc(T.sedes).replace(/\n/g,' · ')}</b></li>`:''}${T.clausura?`<li><span>Clausura y premiación</span><b>${esc(T.clausura)}</b></li>`:''}
- <li><span>Fase de grupos</span><b>${distTxt(c.gCar,c.gEnt)}</b></li><li><span>Cuadro final</span><b>${distTxt(c.kCar,c.kEnt)}</b></li><li><span>Final</span><b>${distTxt(c.fCar,c.fEnt)}</b></li>
- <li><span>Puntos</span><b>Victoria ${c.pv} · Empate ${c.pe}</b></li><li><span>Clasifican por grupo</span><b>${c.clas}</b></li><li><span>Desempate en grupos</span><b>Puntos, promedio, serie mayor</b></li>
- <li><span>Grupos</span><b>Todos contra todos, sorteo tipo bingo</b></li>${c.hcOn?`<li><span>Hándicap</span><b>Cada jugador a su distancia según su promedio${[c.hcG&&'grupos',c.hcK&&'cuadro',c.hcF&&'final'].filter(Boolean).length<3?' ('+[c.hcG&&'grupos',c.hcK&&'cuadro',c.hcF&&'final'].filter(Boolean).join(', ')+')':''}</b></li>`:''}</ul><div class="row" style="justify-content:flex-end;margin-top:14px"><button class="btn p" data-a="x">Entendido</button></div>`)}
+function reglas(){const c={...CFG,...(T?.cfg||{})},ct=e=>e?'<em class="rgc">Con contrasalida</em>':'<em class="rgc no">Sin contrasalida</em>';
+ modal(`<div class="rgm"><p class="rgk">Club Massé · Billar a tres bandas</p><h3>Sistema de competencia y reglamento</h3>
+ <ol class="rgf">
+ <li><span class="rgn">1</span><div><b>Fase de grupos</b><ul><li>Grupos de ${c.tam} deportistas, todos contra todos dentro de su grupo.</li><li>Partidas a ${distTxt(c.gCar,c.gEnt)}. ${ct(c.gEnt)}</li><li>Clasifican los ${c.clas===2?'dos':c.clas} (${c.clas}) primeros de cada grupo.</li><li>Puntos: victoria ${c.pv} · empate ${c.pe}. Desempate: puntos, promedio y serie mayor.</li></ul></div></li>
+ <li><span class="rgn">2</span><div><b>Ronda de ajustes</b><ul><li>Solo si es necesaria, para completar el cuadro eliminatorio. La juegan los clasificados de menor promedio; los mejores pasan directo.</li><li>Partidas a ${distTxt(c.aCar,c.aEnt)}. ${ct(c.aEnt)}</li></ul></div></li>
+ <li><span class="rgn">3</span><div><b>Fase eliminatoria · mata-mata</b><ul><li>Eliminación directa según la programación de la organización. El cuadro se ordena por promedio: el mejor contra el último.</li><li>Partidas a ${distTxt(c.kCar,c.kEnt)}. ${ct(c.kEnt)}</li></ul></div></li>
+ <li class="rgfin"><span class="rgn">🏆</span><div><b>Gran final</b><ul><li>A ${c.fCar} carambolas, ${c.fEnt?'con límite de '+c.fEnt+' entradas':'sin límite de entradas'}. ${ct(c.fEnt)}</li></ul></div></li>
+ </ol>
+ <h4 class="rgh">Disposiciones reglamentarias</h4>
+ <ul class="rgd"><li>Hay contrasalida en la fase de grupos y en la ronda de ajustes.</li><li>En las fases eliminatorias hay contrasalida cuando la partida tiene límite de entradas.</li><li>En las partidas sin límite de entradas no hay contrasalida.</li><li>Se exige buen comportamiento, respeto y espíritu deportivo a todos los participantes.</li><li>No se permite ningún tipo de agresión verbal o física, ni comportamientos que afecten el buen desarrollo del evento. La organización velará por el cumplimiento de estas disposiciones.</li></ul>
+ ${T?.organizador||T?.sedes||T?.clausura?`<ul class="reg">${T.organizador?`<li><span>Organizador</span><b>${esc(T.organizador)}</b></li>`:''}${T.sedes?`<li><span>Sedes de juego</span><b>${esc(T.sedes).replace(/\n/g,' · ')}</b></li>`:''}${T.clausura?`<li><span>Clausura y premiación</span><b>${esc(T.clausura)}</b></li>`:''}</ul>`:''}
+ <div class="rgnota"><b>❤️ Una nota especial</b><p>Este no es solamente un torneo de billar: es nuestro torneo de integración de fin de año, una oportunidad para despedir el año, compartir y celebrar la amistad. Es un compartir que el Club Massé ha preparado con mucho cariño para toda esta gran familia que hemos construido alrededor de este bonito deporte. Queremos que sea una jornada llena de alegría, respeto, compañerismo y buenos momentos.</p><p class="rgsl">¡Que la Navidad nos una y que el billar nos siga hermanando! 🎄🎱</p><small>Club Massé · Pasión por el billar, unión por la amistad.</small></div>
+ <div class="row" style="justify-content:flex-end;margin-top:14px"><button class="btn p" data-a="x">Entendido</button></div></div>`);setTimeout(()=>document.querySelectorAll('#ov *').forEach(e=>{if(e.scrollTop)e.scrollTop=0}),80)}
 function borrarTodo(){
  if(DEMO){toast('En el demo no hay datos guardados que borrar.');return}
  modal(`<h3>Borrar todos los datos</h3><p>Se eliminarán <b>todas las jornadas</b> (${(idx?.lista||[]).length}), con sus participantes, sorteos y resultados. No se puede deshacer.</p><label class="f">Para confirmar escribe <b>BORRAR</b><input type="text" id="cbor" autocomplete="off"></label><p class="note" id="cberr" style="color:var(--red)"></p><div class="row" style="justify-content:flex-end;margin-top:12px"><button class="btn" data-a="x">Cancelar</button><button class="btn rojo" id="cbok">Borrar todo</button></div>`);
@@ -2513,7 +2542,7 @@ function bind(){
  on('#rz3','onclick',borrarTodo);
  on('#bdemoAdm','onclick',e=>{e.preventDefault();verDemo()});
  on('#bjsave0','onclick',()=>$('#bjsave').click());
- on('#bjsave','onclick',()=>{const n=k=>Math.max(0,parseInt($('#'+k).value,10)||0);const pub=$('#jpub').checked;if($('#hOn')){const tab=[...document.querySelectorAll('[data-hd]')].map(x=>[parseFloat(x.value.replace(',','.'))||0,parseInt(document.querySelector(`[data-hc="${x.dataset.hd}"]`).value,10)||T.cfg.hcDef]).sort((a,b)=>a[0]-b[0]);Object.assign(T.cfg,{hcOn:$('#hOn').checked,hcG:$('#hG').checked,hcK:$('#hK').checked,hcF:$('#hF').checked,hcAct:$('#hAct').checked,hcDef:n('hDef')||15,hcTab:tab})}Object.assign(T,{nombre:$('#jn').value.trim()||'Torneo Fin de Año 2026',subtitulo:$('#jsub').value.trim(),ciudad:$('#jc').value.trim(),hora:$('#jh').value,organizador:$('#jo').value.trim(),sedes:$('#jsd').value.trim(),clausura:$('#jcl').value.trim(),fecha:$('#jf').value||T.fecha,fecha2:$('#jf2').value||'',sede:$('#js').value.trim()});Object.assign(T.cfg,{gCar:n('kgC')||15,gEnt:n('kgE'),kCar:n('kkC')||20,kEnt:n('kkE'),fCar:n('kfC')||25,fEnt:n('kfE'),pv:n('kpv'),pe:n('kpe')});save();const dm=$('#jdemo').checked;if(((idx?.publico!==false)!==pub||!!idx?.demo!==dm)&&!DEMO){saveIdx({...(idx||{actual:T.id,lista:[]}),publico:pub,demo:dm}).catch(()=>toast('No se pudo cambiar la consulta pública.'))}toast('Jornada actualizada.')});
+ on('#bjsave','onclick',()=>{const n=k=>Math.max(0,parseInt($('#'+k).value,10)||0);const pub=$('#jpub').checked;if($('#hOn')){const tab=[...document.querySelectorAll('[data-hd]')].map(x=>[parseFloat(x.value.replace(',','.'))||0,parseInt(document.querySelector(`[data-hc="${x.dataset.hd}"]`).value,10)||T.cfg.hcDef]).sort((a,b)=>a[0]-b[0]);Object.assign(T.cfg,{hcOn:$('#hOn').checked,hcG:$('#hG').checked,hcK:$('#hK').checked,hcF:$('#hF').checked,hcAct:$('#hAct').checked,hcDef:n('hDef')||15,hcTab:tab})}Object.assign(T,{nombre:$('#jn').value.trim()||'Torneo Fin de Año 2026',subtitulo:$('#jsub').value.trim(),ciudad:$('#jc').value.trim(),hora:$('#jh').value,organizador:$('#jo').value.trim(),sedes:$('#jsd').value.trim(),clausura:$('#jcl').value.trim(),fecha:$('#jf').value||T.fecha,fecha2:$('#jf2').value||'',sede:$('#js').value.trim()});Object.assign(T.cfg,{gCar:n('kgC')||20,gEnt:n('kgE'),aCar:n('kaC')||20,aEnt:n('kaE'),kCar:n('kkC')||20,kEnt:n('kkE'),fCar:n('kfC')||30,fEnt:n('kfE'),pv:n('kpv'),pe:n('kpe')});save();const dm=$('#jdemo').checked;if(((idx?.publico!==false)!==pub||!!idx?.demo!==dm)&&!DEMO){saveIdx({...(idx||{actual:T.id,lista:[]}),publico:pub,demo:dm}).catch(()=>toast('No se pudo cambiar la consulta pública.'))}toast('Jornada actualizada.')});
  document.querySelectorAll('[data-ver]').forEach(b=>b.onclick=()=>{openT(b.dataset.ver);location.hash='inicio'});
 }
 function editJug(id){
