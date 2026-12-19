@@ -1310,6 +1310,25 @@ input[type=datetime-local]{border-radius:10px;border:1px solid #dcd3bf;padding:8
 .hud .res .sc.nj{background:#ffffff10!important;color:#cfe3d6!important}
 
 .gtie{margin:8px 12px 0;padding:8px 12px;border-radius:10px;background:#fff4d6;border:1px solid #e2b93b;color:#5a4206;font-size:13.5px}.gtie b{color:#8a6100}
+
+/* clasificados */
+.qch{font-style:normal;margin-left:8px;flex:none;font-size:10.5px;letter-spacing:.08em;text-transform:uppercase;font-weight:800;padding:2px 8px;border-radius:999px;border:1px solid #e2b93b;background:#fff4d6;color:#8a6100;white-space:nowrap}
+.qch.ok{border-color:#5fbf86;background:#e3f6ea;color:#1d7a4a}
+.qch.out{border-color:#e6b3b3;background:#fdeeee;color:#a33a3a}
+.gtb tr.q td{background:linear-gradient(90deg,#e6f6ec,#f6fbf7)!important}
+.gtb tr.q td:first-child{box-shadow:inset 4px 0 0 #2f9a5e!important}
+.gtb tr.q .pos{background:linear-gradient(160deg,#5fd49a,#1d7a4a)!important;color:#fff!important}
+.gtb tr.x td{opacity:.62}
+.gtb .gn{flex-wrap:wrap}
+.pasan{margin-top:18px}
+.pleg{display:flex;gap:12px;flex-wrap:wrap;font-size:12.5px;color:#5c7266}.pleg span{display:flex;align-items:center;gap:6px}.pleg i{width:12px;height:12px;border-radius:50%;background:#f3d27a;border:1px solid #e2b93b}.pleg i.ok{background:#5fd49a;border-color:#1d7a4a}
+.pls{display:grid;grid-template-columns:repeat(auto-fill,minmax(230px,1fr));gap:8px;margin-top:12px}
+.pli{display:flex;align-items:center;gap:10px;padding:8px 12px 8px 8px;border-radius:12px;background:#fffaf0;border:1px dashed #e2c25a}
+.pli.ok{background:linear-gradient(90deg,#e6f6ec,#fff);border:1px solid #7fd1a2}
+.pls-n{flex:none;width:26px;height:30px;display:grid;place-items:center;font-weight:800;font-size:13px;color:#0f3d2d;clip-path:polygon(50% 0,100% 25%,100% 75%,50% 100%,0 75%,0 25%);background:linear-gradient(160deg,#f6dc8c,#b48a2c)}
+.pli .avt{width:32px;height:32px;font-size:12px;flex:none}
+.pli-t{flex:1;min-width:0}.pli-t b{display:block;font-size:14px;color:#1d2b24;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}.pli-t small{font-size:11.5px;color:#6b7a70}
+.pli em{font-style:normal;font-weight:800;color:#c9a227}.pli.ok em{color:#1d7a4a}
 </style>
 <script>new MutationObserver(()=>{for(const c of document.querySelectorAll('.stack td:not([data-l])')){let i=0,p=c;while(p=p.previousElementSibling)i+=p.colSpan;c.dataset.l=c.closest('table').rows[0].cells[i]?.textContent||''}}).observe(document,{childList:true,subtree:true})</script>
 </head>
@@ -1698,7 +1717,7 @@ function cardGrupo(g,gi,live){
  const st=statsGrupo(gi),ms=T.pg.filter(m=>m.g===gi),he=ms.filter(listo).length,pc=ms.length?Math.round(he*100/ms.length):0;
  return`<div class="g2"><div class="gh"><span class="gl"><span>${esc(g.n)}</span></span><div class="gt"><b>Grupo ${esc(g.n)}</b><small>${he}/${ms.length} partidas jugadas</small></div><span class="gm">Mesa ${g.mesa}${g.turno>1?' · T'+g.turno:''}</span><span class="gp"><i style="width:${pc}%"></i></span></div>
  <table class="gtb"><thead><tr><th class="c">#</th><th>Jugador</th><th class="n">PJ</th><th class="n">Pts</th><th class="n">Prom.</th><th class="n">SM</th></tr></thead><tbody>
- ${st.map((s,i)=>{const j=J(s.id)||{};return`<tr class="${i<c.clas?'q':''}"><td class="c"><span class="pos">${i+1}</span></td><td><div class="gn">${avt(s.id,'sm',true)}${bandera(j.nac)}<span><b>${esc(nm(s.id))}</b>${hcTag(s.id)}${j.ciudad?`<small>${esc(j.ciudad)}</small>`:''}</span></div></td><td class="n">${s.pj}</td><td class="n"><span class="pts">${s.pts}</span></td><td class="n">${s.ent?f3(s.prom):'—'}</td><td class="n">${s.sm||'—'}</td></tr>`}).join('')}</tbody></table>
+ ${st.map((s,i)=>{const j=J(s.id)||{},dn=ms.length&&he===ms.length,q=i<c.clas;return`<tr class="${q?'q':dn?'x':''}"><td class="c"><span class="pos">${i+1}</span></td><td><div class="gn">${avt(s.id,'sm',true)}${bandera(j.nac)}<span><b>${esc(nm(s.id))}</b>${hcTag(s.id)}${j.ciudad?`<small>${esc(j.ciudad)}</small>`:''}</span>${q?(dn?'<em class="qch ok">Clasificado</em>':'<em class="qch">En zona</em>'):dn?'<em class="qch out">Eliminado</em>':''}</div></td><td class="n">${s.pj}</td><td class="n"><span class="pts">${s.pts}</span></td><td class="n">${s.ent?f3(s.prom):'—'}</td><td class="n">${s.sm||'—'}</td></tr>`}).join('')}</tbody></table>
  ${(()=>{const tie=st.length>=3&&he===ms.length&&ms.length&&st.every(s=>s.pts===st[0].pts);return tie?`<div class="gtie"><b>Triple empate a ${st[0].pts} puntos</b> · clasifican los ${c.clas} de mejor promedio${st[c.clas-1]&&st[c.clas]&&Math.abs(st[c.clas-1].prom-st[c.clas].prom)<1e-9?' (igualados en promedio: decide la serie mayor)':''}.</div>`:''})()}
  <div class="gfoot"><span><i></i>Clasifican ${c.clas} a la fase final</span><span>${pc}%</span></div></div>`;
 }
@@ -2429,11 +2448,18 @@ function vInicio(){
   <div class="card"><span class="ball bw"></span><div><div class="note">Serie mayor</div><div class="big">${ms&&ms.sm?avt(ms.id,'sm',true)+esc(nm(ms.id))+' · '+ms.sm:'—'}</div></div></div></div></div>
  </div>`;
 }
+function pasanCard(){const c=T.cfg;const L=[];let gd=0;
+ T.grupos.forEach((g,gi)=>{const ms=T.pg.filter(m=>m.g===gi),dn=ms.length&&ms.every(listo);if(dn)gd++;statsGrupo(gi).slice(0,c.clas).forEach((s,i)=>L.push({...s,g:g.n,pos:i+1,dn}))});
+ const ord=siembraProm()?L.slice().sort((a,b)=>b.prom-a.prom||b.pts-a.pts||b.sm-a.sm||a.pos-b.pos):L.slice().sort((a,b)=>a.pos-b.pos||b.pts-a.pts||b.prom-a.prom);
+ const ok=L.filter(x=>x.dn).length;
+ return`<div class="card pasan"><div class="row" style="justify-content:space-between;align-items:flex-end;gap:10px"><div><h3>Pasan a la siguiente fase</h3><p class="note" style="margin:4px 0 0">${ok} confirmados de ${L.length} · ${gd} de ${T.grupos.length} grupos definidos. ${siembraProm()?'Ordenados por promedio, como quedará la siembra del cuadro.':'Ordenados por posición en el grupo.'}</p></div><div class="pleg"><span><i class="ok"></i>Clasificado</span><span><i></i>En zona (grupo en juego)</span></div></div>
+ <div class="pls">${ord.map((x,k)=>{const j=J(x.id)||{};return`<div class="pli${x.dn?' ok':''}"><span class="pls-n">${k+1}</span>${avt(x.id,'sm')}<div class="pli-t"><b>${esc(nm(x.id))}</b><small>Grupo ${esc(x.g)} · ${x.pos}.º · ${x.pts} pts · Prom. ${x.ent?f3(x.prom):'—'}</small></div><em>${x.dn?'✓':'…'}</em></div>`}).join('')}</div></div>`}
 function vGrupos(){
  const c=T.cfg;
  if(!T.grupos.length)return`<h2>Grupos</h2><div class="card empty">Los grupos aparecen aquí después del sorteo.${ADMIN?' <a href="#sorteo">Ir al sorteo</a>':''}</div>`;
  const tot=T.pg.length,he=T.pg.filter(listo).length;
  return`<div class="row" style="justify-content:space-between"><div><h2>Grupos</h2><p class="lead" style="margin:0">${he} de ${tot} partidas jugadas · ${distTxt(c.gCar,c.gEnt)} · clasifican ${c.clas} por grupo (resaltados) · desempate: puntos, promedio, serie mayor</p></div><div class="row"><button class="btn" id="bcopyr">Copiar posiciones</button><button class="btn" data-go="resultados">Ver partidas</button></div></div>
+ ${pasanCard()}
  <div class="groups" style="margin-top:18px">${T.grupos.map((g,gi)=>cardGrupo(g,gi,true)).join('')}</div>
  ${ADMIN&&!T.llave?`<div class="card row" style="margin-top:18px;justify-content:space-between"><span>${he<tot?`Faltan ${tot-he} partidas. El cuadro final se genera cuando terminen.`:'Fase de grupos completa.'}</span><button class="btn y" id="bllave"${he<tot?' disabled':''}>Cerrar fase de grupos y generar cuadro</button></div>`:''}`;
 }
