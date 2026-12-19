@@ -1280,6 +1280,36 @@ input[type=datetime-local]{border-radius:10px;border:1px solid #dcd3bf;padding:8
 .rgnota b{color:#8f1d2c}.rgnota p{margin:6px 0 0;font-size:14.5px;color:#4a3d38;line-height:1.5}
 .rgnota .rgsl{font-weight:700;color:#0f3d2d}.rgnota small{display:block;margin-top:6px;color:#8a7a6a;font-style:italic}
 .insreg{margin:10px auto 0;display:inline-flex;align-items:center;gap:8px}
+
+.f16{display:inline-block;font-size:10.5px;letter-spacing:.08em;text-transform:uppercase;font-weight:800;padding:1px 8px;border-radius:999px;background:linear-gradient(135deg,#f6dc8c,#d4a93a);color:#3d2c06;vertical-align:2px}
+.opt label.o16{border-color:#d4a93a!important;box-shadow:0 0 0 1px #e2c25a55}
+
+/* armar grupos a mano */
+.man .mng{display:flex;align-items:center;gap:8px}.man .mng span{font-size:12px;letter-spacing:.1em;text-transform:uppercase;color:#6b7a70;font-weight:700}.man .mng b{min-width:26px;text-align:center;font-size:20px;color:#0f3d2d}.man .mng .btn{min-width:40px;min-height:38px;padding:4px 10px;font-size:20px}
+.mpool{margin-top:14px;padding:12px;border-radius:14px;background:#f6f1e3;border:1px dashed #d4bf86}
+.mph{display:flex;align-items:center;gap:10px;margin-bottom:8px}.mph b{color:#0f3d2d}.mph span{font-size:12px;font-weight:800;background:#0f3d2d;color:#f3d27a;border-radius:999px;padding:1px 9px}.mph .btn{margin-left:auto;min-height:36px;padding:4px 12px}
+.mchs{display:flex;flex-wrap:wrap;gap:8px}
+.mch{position:relative;display:flex;align-items:center;gap:8px;padding:6px 12px 6px 6px;border-radius:999px;background:#fff;border:1px solid #e0d6bb;cursor:pointer;text-align:left;font:inherit;color:inherit;max-width:100%}
+.mch .avt{width:30px;height:30px;font-size:12px;flex:none}
+.mch span{min-width:0}.mch b{display:block;font-size:14px;color:#1d2b24;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}.mch small{display:block;font-size:11.5px;color:#7b8379}
+.mch:hover{border-color:#d4a93a}
+.mch.on{border-color:#d4a93a;background:#fff6d9;box-shadow:0 0 0 3px #e2c25a55;transform:translateY(-1px)}
+.mx2{font-style:normal;margin-left:4px;width:22px;height:22px;display:grid;place-items:center;border-radius:50%;background:#fde7e7;color:#a33a3a;font-weight:800;flex:none}
+.mgs{display:grid;grid-template-columns:repeat(auto-fill,minmax(250px,1fr));gap:12px;margin-top:14px}
+.mg{position:relative;border-radius:16px;border:1px solid #e3d3a4;background:#fff;overflow:hidden;cursor:default;min-height:120px}
+.mg header{display:flex;justify-content:space-between;align-items:center;padding:10px 14px;background:linear-gradient(135deg,#1d5c42,#0b2a1e);border-bottom:2px solid #d4a93a}
+.mg header b{color:#fff}.mg header span{font-size:11.5px;color:#f3d27a;letter-spacing:.06em}
+.mg .mchs{padding:10px;flex-direction:column;align-items:stretch}.mg .mch{border-radius:12px}
+.mg.warn{border-color:#e05a5a}
+.mg.tgt,.mpool.tgt{cursor:pointer;box-shadow:0 0 0 2px #d4a93a,0 0 18px -4px #e2c25a;}
+.mg.tgt:hover{background:#fffaf0}
+.mput{display:block;width:max-content;margin:0 10px 10px auto;font-style:normal;font-size:11px;font-weight:800;letter-spacing:.08em;text-transform:uppercase;color:#8a6100;background:#fff4d6;border:1px solid #e2b93b;border-radius:999px;padding:2px 10px}
+@media(max-width:600px){.mgs{grid-template-columns:1fr}.mph{flex-wrap:wrap}.mph .btn{margin-left:0;width:100%}}
+
+.res .sc.nj{background:#eef3ef!important;color:#5c7266!important;border:1px dashed #9fb8aa!important;font-size:12px;letter-spacing:.04em;white-space:nowrap;padding:8px 14px!important;border-radius:10px!important}
+.hud .res .sc.nj{background:#ffffff10!important;color:#cfe3d6!important}
+
+.gtie{margin:8px 12px 0;padding:8px 12px;border-radius:10px;background:#fff4d6;border:1px solid #e2b93b;color:#5a4206;font-size:13.5px}.gtie b{color:#8a6100}
 </style>
 <script>new MutationObserver(()=>{for(const c of document.querySelectorAll('.stack td:not([data-l])')){let i=0,p=c;while(p=p.previousElementSibling)i+=p.colSpan;c.dataset.l=c.closest('table').rows[0].cells[i]?.textContent||''}}).observe(document,{childList:true,subtree:true})</script>
 </head>
@@ -1429,6 +1459,10 @@ function hcDe(id){const j=J(id);if(!j)return T.cfg.hcDef;return j.hcMan&&j.hc>0?
 function faseDe(m){if(T.pg.includes(m))return'g';const R=T.llave?.rondas;return R&&R[R.length-1][0]===m?'f':'k'}
 function usaHc(f){const c=T.cfg;return!!c.hcOn&&(f==='g'?c.hcG:f==='k'?c.hcK:c.hcF)}
 function metas(m){const f=faseDe(m),c=T.cfg;if(usaHc(f))return{hc:true,a:hcDe(m.a),b:hcDe(m.b)};const d=f==='g'?c.gCar:f==='k'?c.kCar:c.fCar;return{hc:false,a:d,b:d}}
+function sobra(m){if(!m||m.hecho||m.g==null||!T.grupos)return false;const g=T.grupos[m.g];if(!g||g.ids.length!==3||T.cfg.clas!==2)return false;
+ const x=g.ids.find(id=>id!==m.a&&id!==m.b);if(!x)return false;const ms=T.pg.filter(p=>p.g===m.g&&p!==m&&(p.a===x||p.b===x));
+ return ms.length===2&&ms.every(p=>{const w=gana(p);return p.hecho&&w&&(w==='a'?p.b:p.a)===x})}
+const listo=m=>m.hecho||sobra(m);
 function gana(m){if(!m.hecho)return null;if(m.hc&&m.ta&&m.tb){const pa=Math.min(m.ca/m.ta,1),pb=Math.min(m.cb/m.tb,1);return pa>pb+1e-9?'a':pb>pa+1e-9?'b':null}return m.ca>m.cb?'a':m.cb>m.ca?'b':null}
 const hcTag=id=>T.cfg.hcOn&&id?`<small class="hcb" title="Hándicap">${hcDe(id)}</small>`:'';
 
@@ -1436,7 +1470,9 @@ const hcTag=id=>T.cfg.hcOn&&id?`<small class="hcb" title="Hándicap">${hcDe(id)}
 function reparto(n,g){const b=Math.floor(n/g),x=n%g;return{b,x,sizes:Array.from({length:g},(_,i)=>b+(i<x?1:0))}}
 function descG(n,g){const{b,x}=reparto(n,g);return x?`${x} de ${b+1} y ${g-x} de ${b}`:`${g} de ${b}`}
 function gDef(n,s){const c=Math.ceil(n/s),f=Math.floor(n/s);return f>=1&&reparto(n,c).b<s?f:c}
-function opcionesG(n,s){const o=new Set([Math.ceil(n/s),Math.floor(n/s)].filter(g=>g>=1&&n/g>=2));return[...o].sort((a,b)=>a-b)}
+function opcionesG(n,s){const mn=Math.max(3,(T?.cfg?.clas||2)+1),o=new Set([Math.ceil(n/s),Math.floor(n/s)].filter(g=>g>=1&&n/g>=2));for(let g=Math.max(1,Math.ceil(n/6));g<=Math.floor(n/mn);g++)o.add(g);return[...o].sort((a,b)=>a-b)}
+function finTxt(L){const c=T.cfg,h=L.P/2;if(!L.byes)return`${L.K} clasificados → cuadro de ${L.P}`;if(c.relleno==='terceros')return`${L.K} clasificados + ${L.byes} mejores ${c.clas+1}.º → cuadro de ${L.P}`;const re=L.K-h;if(re<h/2)return`${L.K} clasificados → ronda de ajustes (${re} partida${re>1?'s':''}) → ${h} finalistas`;return`${L.K} clasificados → cuadro de ${L.P} con ${L.byes} pase${L.byes>1?'s':''} directo${L.byes>1?'s':''}${L.P===16?' (con «mejores '+(c.clas+1)+'.º» se completan los 16)':''}`}
+function llega16(L){const c=T.cfg;return L.P===16&&(!L.byes||c.relleno==='terceros')||(L.P===32&&c.relleno!=='terceros'&&L.K>16&&L.K<24)}
 function llaveInfo(g){const c=T.cfg,K=Math.min(c.clas*g,conf().length);let P=1;while(P<K)P*=2;return{K,P,byes:P-K}}
 function sortear(){
  const c=T.cfg,ps=conf(),n=ps.length;
@@ -1458,6 +1494,39 @@ function sortear(){
  grupos.forEach(x=>{x.ids=x.ids.slice(0,1).concat(shuffle(x.ids.slice(1)));delete x.cap});
  return grupos;
 }
+/* ---------- armar grupos a mano ---------- */
+let MAN=null;
+function manIni(desde){const c=T.cfg,n=conf().length,op=opcionesG(n,c.tam);const g=desde?T.grupos.length:(c.ng&&op.includes(c.ng)?c.ng:gDef(n,c.tam));
+ const ids=new Set(conf().map(j=>j.id));
+ MAN={sel:null,gs:desde?T.grupos.map(x=>x.ids.filter(id=>ids.has(id))):Array.from({length:g},()=>[])};
+ const usados=new Set(MAN.gs.flat());MAN.pool=conf().filter(j=>!usados.has(j.id)).sort((a,b)=>(b.prom||0)-(a.prom||0)||a.nombre.localeCompare(b.nombre)).map(j=>j.id);
+ location.hash='sorteo';render();window.scrollTo({top:0,behavior:'smooth'})}
+function manMover(id,gi){if(!MAN)return;MAN.pool=MAN.pool.filter(x=>x!==id);MAN.gs.forEach(g=>{const k=g.indexOf(id);if(k>=0)g.splice(k,1)});if(gi<0)MAN.pool.push(id);else MAN.gs[gi].push(id);MAN.sel=null;render()}
+function manAzar(){const c=T.cfg;for(const id of shuffle(MAN.pool.slice())){const j=J(id);const pen=g=>c.sep&&j?.ciudad?g.filter(x=>norm(J(x)?.ciudad)===norm(j.ciudad)).length:0;
+  const best=Math.min(...MAN.gs.map(g=>pen(g)*100+g.length));const cand=MAN.gs.filter(g=>pen(g)*100+g.length===best);cand[rnd(cand.length)].push(id)}
+ MAN.pool=[];MAN.sel=null;render()}
+function manNg(d){const k=MAN.gs.length+d;if(k<1||k>26)return;if(d<0){const ult=MAN.gs.pop();MAN.pool.push(...ult)}else MAN.gs.push([]);MAN.sel=null;render()}
+function manConfirmar(){const c=T.cfg;if(MAN.pool.length){toast(`Faltan ${MAN.pool.length} jugadores por ubicar.`);return}
+ const ch=MAN.gs.findIndex(g=>g.length<2);if(ch>=0){toast(`El grupo ${LET[ch]||ch+1} necesita al menos 2 jugadores.`);return}
+ const go=()=>{draft=MAN.gs.map((ids,i)=>({n:LET[i]||String(i+1),ids:ids.slice(),mesa:(i%c.mesas)+1,turno:Math.floor(i/c.mesas)+1}));c.ng=MAN.gs.length;MAN=null;confirmarSorteo()};
+ T.pg.some(m=>m.hecho)?ask('Confirmar estos grupos borra los resultados anotados en la fase de grupos. ¿Continuar?',go,'Confirmar grupos'):go()}
+function vManual(){const c=T.cfg,tot=MAN.pool.length+MAN.gs.flat().length,sel=MAN.sel,cnt=MAN.gs.map(g=>g.length),mx=Math.max(...cnt),mn=Math.min(...cnt);
+ const L=llaveInfo(MAN.gs.length);
+ const chip=(id,gi)=>{const j=J(id);return`<button type="button" class="mch${sel===id?' on':''}" data-msel="${id}">${avt(id,'sm')}<span><b>${esc(nm(id))}</b><small>${[j?.ciudad,j?.prom>0?'Prom. '+f3(j.prom):''].filter(Boolean).map(esc).join(' · ')}</small></span>${gi>=0?`<i class="mx2" data-mout="${id}" title="Quitar del grupo">×</i>`:''}</button>`};
+ return`<div class="card man"><div class="row" style="justify-content:space-between;align-items:flex-start;gap:10px"><div><h3>Armar grupos a mano</h3><p class="note" style="margin:4px 0 0">Toca un jugador y luego toca el grupo donde lo quieres. Para sacarlo de un grupo toca la ×. ${tot} jugadores · ${MAN.gs.length} grupos · ${finTxt(L)}${llega16(L)?' <b class="f16">16 finalistas</b>':''}</p></div>
+  <div class="mng"><span>Grupos</span><button type="button" class="btn" data-mng="-1"${MAN.gs.length<=1?' disabled':''}>−</button><b>${MAN.gs.length}</b><button type="button" class="btn" data-mng="1">+</button></div></div>
+  <div class="mpool${sel&&!MAN.pool.includes(sel)?' tgt':''}" data-mdest="-1"><div class="mph"><b>Sin grupo</b><span>${MAN.pool.length}</span>${MAN.pool.length?'<button type="button" class="btn" data-mazar="1">Repartir el resto al azar</button>':''}</div><div class="mchs">${MAN.pool.length?MAN.pool.map(id=>chip(id,-1)).join(''):'<p class="note" style="margin:0">Todos los jugadores están ubicados.</p>'}</div></div>
+  <div class="mgs">${MAN.gs.map((g,gi)=>`<div class="mg${sel&&!g.includes(sel)?' tgt':''}${g.length<2?' warn':''}" data-mdest="${gi}"><header><b>Grupo ${LET[gi]||gi+1}</b><span>Mesa ${(gi%c.mesas)+1} · ${g.length} jug.</span></header><div class="mchs">${g.map(id=>chip(id,gi)).join('')||'<p class="note" style="margin:0">Vacío</p>'}</div>${sel&&!g.includes(sel)?'<em class="mput">Poner aquí</em>':''}</div>`).join('')}</div>
+  ${mx-mn>1?`<p class="note" style="color:#8a6100;margin-top:10px">Ojo: hay grupos de ${mn} y de ${mx} jugadores. Los grupos más grandes juegan más partidas.</p>`:''}
+  <div class="row" style="justify-content:flex-end;margin-top:16px;gap:10px"><button type="button" class="btn" data-mcan="1">Cancelar</button><button type="button" class="btn y" data-mok="1"${MAN.pool.length?' disabled':''}>Confirmar grupos y generar partidas</button></div></div>`}
+document.addEventListener('click',e=>{if(!MAN||!e.target.closest)return;const t=e.target;let x;
+ if(x=t.closest('[data-mout]')){e.stopPropagation();manMover(x.dataset.mout,-1);return}
+ if(x=t.closest('[data-msel]')){if(MAN.sel&&MAN.sel!==x.dataset.msel){const d=x.closest('[data-mdest]');if(d&&!(d.dataset.mdest==='-1'?MAN.pool:MAN.gs[+d.dataset.mdest]).includes(MAN.sel)){manMover(MAN.sel,+d.dataset.mdest);return}}MAN.sel=MAN.sel===x.dataset.msel?null:x.dataset.msel;render();return}
+ if(x=t.closest('[data-mng]')){manNg(+x.dataset.mng);return}
+ if(t.closest('[data-mazar]')){manAzar();return}
+ if(t.closest('[data-mcan]')){MAN=null;render();return}
+ if(t.closest('[data-mok]')){manConfirmar();return}
+ if(x=t.closest('[data-mdest]')){if(MAN.sel)manMover(MAN.sel,+x.dataset.mdest)}});
 function rr(ids){const p=ids.slice();if(p.length%2)p.push(null);const n=p.length,out=[];
  for(let r=0;r<n-1;r++){for(let i=0;i<n/2;i++){const a=p[i],b=p[n-1-i];if(a&&b)out.push({a,b,r:r+1})}p.splice(1,0,p.pop())}return out}
 function confirmarSorteo(){
@@ -1521,12 +1590,13 @@ function propagar(){
   if(!m.hecho&&(na&&bBye||nb&&aBye)){m.w=na||nb;m.bye=true}
  });
 }
-const nomRonda=(r,tot)=>{const k=tot-r;if(r===0&&k>1&&T?.llave?.rondas?.length===tot&&T.llave.rondas[0].some(m=>m.bye||((m.a===null)!==(m.b===null))))return 'Ronda de ajustes';return k===1?'Final':k===2?'Semifinal':k===3?'Cuartos de final':k===4?'Octavos de final':'Ronda de '+2**k};
+const nomRonda=(r,tot)=>{const k=tot-r;if(r===0&&k>1&&T?.llave?.rondas?.length===tot){const r0=T.llave.rondas[0],re=r0.filter(m=>m.a&&m.b).length;if(re<r0.length/2)return 'Ronda de ajustes'}return k===1?'Final':k===2?'Semifinal':k===3?'Cuartos de final':k===4?'Octavos de final':'Ronda de '+2**k};
 
 /* ---------- resultados ---------- */
 function editarRes(tipo,id){
  if(!ADMIN)return;
  const m=tipo==='g'?T.pg.find(x=>x.id===id):T.llave.rondas.flat().find(x=>x.id===id);if(!m||!m.a||!m.b)return;
+ if(tipo==='g'&&sobra(m)){toast('Este grupo ya está definido: el jugador que perdió sus dos partidas queda eliminado y esta partida no se juega.');return}
  if(tipo==='g'&&T.llave){toast('La fase de grupos está cerrada. Para corregir, usa «Rehacer cuadro».');return}
  if(tipo!=='g'&&!puedeK(m)){const r=rondaDe(m);toast(cerrada(r)?'Esta ronda está cerrada. Reábrela en «Control de rondas» para corregir.':'Esta ronda se habilita cuando cierres la anterior.');return}
  const c=T.cfg,mt=metas(m),fz=faseDe(m),lim=fz==='g'?c.gEnt:fz==='k'?c.kEnt:c.fEnt;
@@ -1625,10 +1695,11 @@ function vInscritos(){
 function cardGrupo(g,gi,live){
  const c=T.cfg;
  if(!live)return`<div class="g"><header><b>Grupo ${esc(g.n)}</b><span>Mesa ${g.mesa}${g.turno>1?' · turno '+g.turno:''}</span></header><ol class="reveal">${g.ids.map((id,i)=>`<li style="animation-delay:${(gi*g.ids.length+i)*60}ms">${esc(nm(id))}<small>${esc([J(id)?.ciudad,J(id)?.club].filter(Boolean).join(' · '))}</small></li>`).join('')}</ol></div>`;
- const st=statsGrupo(gi),ms=T.pg.filter(m=>m.g===gi),he=ms.filter(m=>m.hecho).length,pc=ms.length?Math.round(he*100/ms.length):0;
+ const st=statsGrupo(gi),ms=T.pg.filter(m=>m.g===gi),he=ms.filter(listo).length,pc=ms.length?Math.round(he*100/ms.length):0;
  return`<div class="g2"><div class="gh"><span class="gl"><span>${esc(g.n)}</span></span><div class="gt"><b>Grupo ${esc(g.n)}</b><small>${he}/${ms.length} partidas jugadas</small></div><span class="gm">Mesa ${g.mesa}${g.turno>1?' · T'+g.turno:''}</span><span class="gp"><i style="width:${pc}%"></i></span></div>
  <table class="gtb"><thead><tr><th class="c">#</th><th>Jugador</th><th class="n">PJ</th><th class="n">Pts</th><th class="n">Prom.</th><th class="n">SM</th></tr></thead><tbody>
  ${st.map((s,i)=>{const j=J(s.id)||{};return`<tr class="${i<c.clas?'q':''}"><td class="c"><span class="pos">${i+1}</span></td><td><div class="gn">${avt(s.id,'sm',true)}${bandera(j.nac)}<span><b>${esc(nm(s.id))}</b>${hcTag(s.id)}${j.ciudad?`<small>${esc(j.ciudad)}</small>`:''}</span></div></td><td class="n">${s.pj}</td><td class="n"><span class="pts">${s.pts}</span></td><td class="n">${s.ent?f3(s.prom):'—'}</td><td class="n">${s.sm||'—'}</td></tr>`}).join('')}</tbody></table>
+ ${(()=>{const tie=st.length>=3&&he===ms.length&&ms.length&&st.every(s=>s.pts===st[0].pts);return tie?`<div class="gtie"><b>Triple empate a ${st[0].pts} puntos</b> · clasifican los ${c.clas} de mejor promedio${st[c.clas-1]&&st[c.clas]&&Math.abs(st[c.clas-1].prom-st[c.clas].prom)<1e-9?' (igualados en promedio: decide la serie mayor)':''}.</div>`:''})()}
  <div class="gfoot"><span><i></i>Clasifican ${c.clas} a la fase final</span><span>${pc}%</span></div></div>`;
 }
 function vSorteo(){
@@ -1636,6 +1707,7 @@ function vSorteo(){
  if(!c.ng||!op.includes(c.ng))c.ng=op.includes(gDef(n,c.tam))?gDef(n,c.tam):op[0];
  let h=`<h2>Sorteo de grupos</h2><p class="lead">Sorteo tipo bingo: cada participante tiene una balota con su número y se sacan una a una del bombo. Cada balota va al siguiente grupo con cupo.</p>`;
  if(T.bingo)return h+vBingo();
+ if(MAN&&ADMIN)return h+vManual();
  if(!ADMIN)return h+(T.grupos.length?`<div class="row" style="justify-content:space-between;margin-bottom:12px"><h3>Grupos sorteados</h3></div><div class="groups">${T.grupos.map((g,gi)=>cardGrupo(g,gi,false).replace(' class="reveal"','')).join('')}</div>`:`<div class="card empty"><div class="balls"><span class="ball bw"></span><span class="ball by"></span><span class="ball br"></span></div>El sorteo todavía no ha empezado. Cuando el administrador lo inicie, lo verás aquí en vivo.${notifEstado()==='default'?'<div class="row" style="justify-content:center;margin-top:14px"><button class="btn y" id="bnotif">Activar notificaciones</button></div>':notifEstado()==='granted'?'<p class="avok" style="justify-content:center">Notificaciones activadas en este dispositivo</p>':''}</div>`);
  h+=cardAviso();
  if(n<4)return h+`<div class="card empty">Se necesitan al menos 4 jugadores confirmados para sortear. <a href="#participantes">Ir a participantes</a></div>`;
@@ -1646,13 +1718,13 @@ function vSorteo(){
   <label class="f">Mesas disponibles<input type="number" min="1" max="20" id="cmes" value="${c.mesas}"></label>
   <label class="f">Cabezas de grupo<select id="ccab"><option value="ninguna"${c.cab==='ninguna'?' selected':''}>Sin cabezas (todo al bombo)</option><option value="promedio"${c.cab==='promedio'?' selected':''}>Mejores promedios (1 por grupo)</option><option value="marcados"${c.cab==='marcados'?' selected':''}>Marcados con ★ en participantes</option></select></label>
   </div>
-  <h3 style="margin:18px 0 8px">Cantidad de grupos · ${n} jugadores</h3><div class="opt">${op.map(g=>{const L=llaveInfo(g);return`<label><input type="radio" name="cng" value="${g}"${g===c.ng?' checked':''}><b>${g} grupos</b><br><span class="note">${descG(n,g)} · ${L.K} clasificados → cuadro de ${L.P}${L.byes?` (${L.byes} ${c.relleno==='terceros'?'cupos para mejores '+(c.clas+1)+'.º':'pases directos'})`:''}</span></label>`}).join('')}</div>
+  <h3 style="margin:18px 0 4px">Cantidad de grupos · ${n} jugadores</h3><p class="note" style="margin:0 0 8px">Elige cuántos grupos armar. Las opciones con <b class="f16">16 finalistas</b> llegan a octavos con 16 jugadores; si hay más de 16 clasificados, los de menor promedio juegan antes una ronda de ajustes.</p><div class="opt">${op.map(g=>{const L=llaveInfo(g);return`<label${llega16(L)?' class="o16"':''}><input type="radio" name="cng" value="${g}"${g===c.ng?' checked':''}><b>${g} grupos</b>${llega16(L)?' <b class="f16">16 finalistas</b>':''}<br><span class="note">${descG(n,g)} · ${finTxt(L)}</span></label>`}).join('')}</div>
   <div class="fields" style="margin-top:14px"><label class="f">Si el cuadro queda incompleto<select id="crell"><option value="bye"${c.relleno==='bye'?' selected':''}>Pase directo a los mejores clasificados</option><option value="terceros"${c.relleno==='terceros'?' selected':''}>Completar con los mejores ${c.clas+1}.º por promedio</option></select></label>
   <label class="f">Orden del cuadro final<select id="csiem"><option value="promedio"${(c.siembra||'promedio')==='promedio'?' selected':''}>Por mejor promedio: 1.º contra el último</option><option value="grupo"${c.siembra==='grupo'?' selected':''}>Por posición en el grupo (evita repetir rival)</option></select></label>
   <label class="f" style="align-self:end;display:flex;gap:8px;align-items:center;color:var(--ink)"><input type="checkbox" id="csep"${c.sep?' checked':''} style="width:22px;height:22px">Separar jugadores de la misma ciudad</label></div>
   <label class="tg" style="margin-top:12px"><input type="checkbox" id="csolop"${c.soloPag?' checked':''}><span class="sw"></span><span><b>Solo entran al sorteo los jugadores con pago verificado.</b> Quien esté en «Por verificar», «Pendiente» o sin registrar queda por fuera hasta que lo marques como «Pagado».${c.soloPag&&sinPago().length?` <b style="color:#a3162a">Ahora quedan por fuera ${sinPago().length}.</b>`:''}</span></label>
-  <div class="row" style="margin-top:18px"><button class="drawbtn" id="bsort" style="margin:0"><span class="ball by"></span>${T.grupos.length?'Nuevo sorteo tipo bingo':'Empezar sorteo tipo bingo'}</button>${hay?'<span class="note">Ya hay resultados anotados: un sorteo nuevo los borra al confirmarlo.</span>':''}</div></div>`;
- if(T.grupos.length)h+=`<div class="row" style="justify-content:space-between;margin-bottom:12px"><h3>Grupos sorteados</h3><button class="btn" id="bcopyg">Copiar para WhatsApp</button></div><div class="groups">${T.grupos.map((g,gi)=>cardGrupo(g,gi,false).replace(' class="reveal"','')).join('')}</div>`;
+  <div class="row" style="margin-top:18px"><button class="drawbtn" id="bsort" style="margin:0"><span class="ball by"></span>${T.grupos.length?'Nuevo sorteo tipo bingo':'Empezar sorteo tipo bingo'}</button><button type="button" class="btn" id="bman">✋ Armar grupos a mano</button>${hay?'<span class="note">Ya hay resultados anotados: un sorteo nuevo los borra al confirmarlo.</span>':''}</div></div>`;
+ if(T.grupos.length)h+=`<div class="row" style="justify-content:space-between;margin-bottom:12px"><h3>Grupos sorteados</h3><div class="row" style="gap:8px"><button class="btn" id="bedg">Editar grupos a mano</button><button class="btn" id="bcopyg">Copiar para WhatsApp</button></div></div><div class="groups">${T.grupos.map((g,gi)=>cardGrupo(g,gi,false).replace(' class="reveal"','')).join('')}</div>`;
  return h;
 }
 
@@ -2307,13 +2379,13 @@ function uboxHTML(){
 /* ---------- vistas nuevas ---------- */
 const distTxt=(car,ent)=>`${car} carambolas${ent?' · máximo '+ent+' entradas':' sin límite de entradas'}`;
 function resRow(m,tipo,extra=''){
- const can=ADMIN&&m.a&&m.b,gw=gana(m),w=tipo==='k'?m.w:(gw==='a'?m.a:gw==='b'?m.b:null);const ta=m.hecho&&m.hc?`<small class="hcb">${m.ta}</small>`:(m.a&&!m.hecho?hcTag(m.a):''),tb=m.hecho&&m.hc?`<small class="hcb">${m.tb}</small>`:(m.b&&!m.hecho?hcTag(m.b):'');
+ const nj=tipo!=='k'&&sobra(m),can=ADMIN&&m.a&&m.b&&!nj,gw=gana(m),w=tipo==='k'?m.w:(gw==='a'?m.a:gw==='b'?m.b:null);const ta=m.hecho&&m.hc?`<small class="hcb">${m.ta}</small>`:(m.a&&!m.hecho?hcTag(m.a):''),tb=m.hecho&&m.hc?`<small class="hcb">${m.tb}</small>`:(m.b&&!m.hecho?hcTag(m.b):'');
  const lado=(id,car,t,cl)=>{const ok=m.hecho&&w===id,ko=m.hecho&&w&&w!==id;const nmx=id===null?'Pase directo':id===undefined?'Por definir':nm(id);
   return`<span class="rs ${cl}${ok?' w':''}${ko?' l':''}">${id?avt(id,'sm',true)+bandera(J(id)?.nac):''}<span class="rn"><b>${esc(nmx)}${t}</b>${m.hecho&&m.e?`<small>Prom. ${f3(car/m.e)}</small>`:''}</span>${ok?'<i class="ok" title="Ganador">✓</i>':''}</span>`};
- return`<button class="res${can?' ed':''}" data-${tipo==='k'?'kres':'res'}="${m.id}" data-q="${esc(norm(nm(m.a)+' '+nm(m.b)))}" ${can?'':'tabindex="-1"'}>${lado(m.a,m.ca,ta,'a')}<span class="mid"><span class="sc${m.hecho?'':' pend'}">${m.hecho?`<i class="${w===m.a?'w':''}">${m.ca}</i><em>–</em><i class="${w===m.b?'w':''}">${m.cb}</i>`:(can?'Anotar':'vs')}</span>${m.hecho?`<span class="e"><span>${m.e} entradas</span><span>SM ${m.sa}/${m.sb}</span>${extra?`<span>${extra.replace(/^ · /,'')}</span>`:''}</span>`:''}</span>${lado(m.b,m.cb,tb,'b')}</button>`;
+ return`<button class="res${can?' ed':''}" data-${tipo==='k'?'kres':'res'}="${m.id}" data-q="${esc(norm(nm(m.a)+' '+nm(m.b)))}" ${can?'':'tabindex="-1"'}>${lado(m.a,m.ca,ta,'a')}<span class="mid"><span class="sc${m.hecho?'':nj?' nj':' pend'}">${m.hecho?`<i class="${w===m.a?'w':''}">${m.ca}</i><em>–</em><i class="${w===m.b?'w':''}">${m.cb}</i>`:nj?'No se juega':(can?'Anotar':'vs')}</span>${nj?'<span class="e"><span>Grupo definido: ambos clasifican</span></span>':''}${m.hecho?`<span class="e"><span>${m.e} entradas</span><span>SM ${m.sa}/${m.sb}</span>${extra?`<span>${extra.replace(/^ · /,'')}</span>`:''}</span>`:''}</span>${lado(m.b,m.cb,tb,'b')}</button>`;
 }
 function vInicio(){
- const c=T.cfg,tot=T.pg.length,he=T.pg.filter(m=>m.hecho).length,R=T.llave?.rondas,fin=R?R[R.length-1][0]:null;
+ const c=T.cfg,tot=T.pg.length,he=T.pg.filter(listo).length,R=T.llave?.rondas,fin=R?R[R.length-1][0]:null;
  const tod=statsTodos().filter(x=>x.ent>0),mp=tod.slice().sort((a,b)=>b.prom-a.prom)[0],ms=tod.slice().sort((a,b)=>b.sm-a.sm)[0];
  const ult=T.pg.concat(R?R.flat().filter(m=>m.a&&m.b):[]).filter(m=>m.hecho).sort((a,b)=>(b.t||0)-(a.t||0)).slice(0,5);
  let ronda='';if(R){const i=R.findIndex(ro=>ro.some(m=>m.a&&m.b&&!m.hecho));ronda=i<0?'':nomRonda(i,R.length)}
@@ -2360,7 +2432,7 @@ function vInicio(){
 function vGrupos(){
  const c=T.cfg;
  if(!T.grupos.length)return`<h2>Grupos</h2><div class="card empty">Los grupos aparecen aquí después del sorteo.${ADMIN?' <a href="#sorteo">Ir al sorteo</a>':''}</div>`;
- const tot=T.pg.length,he=T.pg.filter(m=>m.hecho).length;
+ const tot=T.pg.length,he=T.pg.filter(listo).length;
  return`<div class="row" style="justify-content:space-between"><div><h2>Grupos</h2><p class="lead" style="margin:0">${he} de ${tot} partidas jugadas · ${distTxt(c.gCar,c.gEnt)} · clasifican ${c.clas} por grupo (resaltados) · desempate: puntos, promedio, serie mayor</p></div><div class="row"><button class="btn" id="bcopyr">Copiar posiciones</button><button class="btn" data-go="resultados">Ver partidas</button></div></div>
  <div class="groups" style="margin-top:18px">${T.grupos.map((g,gi)=>cardGrupo(g,gi,true)).join('')}</div>
  ${ADMIN&&!T.llave?`<div class="card row" style="margin-top:18px;justify-content:space-between"><span>${he<tot?`Faltan ${tot-he} partidas. El cuadro final se genera cuando terminen.`:'Fase de grupos completa.'}</span><button class="btn y" id="bllave"${he<tot?' disabled':''}>Cerrar fase de grupos y generar cuadro</button></div>`:''}`;
@@ -2372,7 +2444,7 @@ function vResultados(){
  let h=`<h2>Resultados</h2><p class="lead">${ADMIN?'Toca una partida para anotar o corregir el resultado.':'Resultados de la jornada en vivo.'}</p>
  <div class="card row" style="margin-bottom:16px"><input type="text" id="rq" placeholder="Buscar jugador" style="max-width:300px"><select id="rg" style="max-width:220px"><option value="">Todas las fases</option>${T.grupos.map((g,gi)=>`<option value="g${gi}">Grupo ${esc(g.n)}</option>`).join('')}${R?'<option value="k">Cuadro final</option>':''}</select><label class="row" style="gap:6px"><input type="checkbox" id="rp" style="width:22px;height:22px">Solo pendientes</label></div>`;
  h+=T.grupos.map((g,gi)=>{const ms=T.pg.filter(m=>m.g===gi);let lr=0;
-  const he=ms.filter(m=>m.hecho).length,pc=ms.length?Math.round(he*100/ms.length):0;
+  const he=ms.filter(listo).length,pc=ms.length?Math.round(he*100/ms.length):0;
   return`<div class="rlist" data-blk="g${gi}"><div class="gh"><span class="gl"><span>${esc(g.n)}</span></span><div class="gt"><b>Grupo ${esc(g.n)}</b><small>${he}/${ms.length} partidas jugadas</small></div><span class="gm">Mesa ${g.mesa}${g.turno>1?' · turno '+g.turno:''}</span><span class="gp"><i style="width:${pc}%"></i></span></div>${ms.map(m=>{const lab=m.r!==lr?`<div class="rl"><span>Ronda ${lr=m.r}</span></div>`:'';return lab+resRow(m,'g').replace('<button','<button data-p="'+(m.hecho?0:1)+'"')}).join('')}</div>`}).join('');
  if(R)h+=`<div class="rlist" data-blk="k"><div class="gh"><span class="gl gk">${SV('<path d="M8 4h8v5a4 4 0 0 1-8 0z"/><path d="M8 6H4v1a3 3 0 0 0 4 3M16 6h4v1a3 3 0 0 1-4 3M12 13v4M8 21h8M9 17h6"/>')}</span><div class="gt"><b>Cuadro final</b><small>${distTxt(c.kCar,c.kEnt)} · final a ${c.fCar}</small></div></div>${R.map((ro,r)=>{const ms=ro.filter(m=>m.a!==null&&m.b!==null);return ms.length?`<div class="rl"><span>${nomRonda(r,R.length)}</span></div>`+ms.map(m=>resRow(m,'k').replace('<button','<button data-p="'+(m.hecho?0:1)+'"')).join(''):''}).join('')}</div>`;
  return h;
@@ -2428,7 +2500,7 @@ function vConfig(){
 function reglas(){const c={...CFG,...(T?.cfg||{})},ct=e=>e?'<em class="rgc">Con contrasalida</em>':'<em class="rgc no">Sin contrasalida</em>';
  modal(`<div class="rgm"><p class="rgk">Club Massé · Billar a tres bandas</p><h3>Sistema de competencia y reglamento</h3>
  <ol class="rgf">
- <li><span class="rgn">1</span><div><b>Fase de grupos</b><ul><li>Grupos de ${c.tam} deportistas, todos contra todos dentro de su grupo.</li><li>Partidas a ${distTxt(c.gCar,c.gEnt)}. ${ct(c.gEnt)}</li><li>Clasifican los ${c.clas===2?'dos':c.clas} (${c.clas}) primeros de cada grupo.</li><li>Puntos: victoria ${c.pv} · empate ${c.pe}. Desempate: puntos, promedio y serie mayor.</li></ul></div></li>
+ <li><span class="rgn">1</span><div><b>Fase de grupos</b><ul><li>Grupos de ${c.tam} deportistas, todos contra todos dentro de su grupo.</li><li>Partidas a ${distTxt(c.gCar,c.gEnt)}. ${ct(c.gEnt)}</li><li>Clasifican los ${c.clas===2?'dos':c.clas} (${c.clas}) primeros de cada grupo.</li><li>Puntos: victoria ${c.pv} · empate ${c.pe}. Desempate: puntos, promedio y serie mayor.</li>${c.tam===3&&c.clas===2?'<li>Si un jugador pierde sus dos partidas, el grupo se cierra: los otros dos clasifican sin jugar la tercera partida y el orden entre ellos se define por promedio.</li>':''}<li>Si hay empate en puntos —incluido un triple empate en que cada jugador gana una partida— clasifican los de mejor promedio general en el grupo; si persiste, decide la serie mayor.</li></ul></div></li>
  <li><span class="rgn">2</span><div><b>Ronda de ajustes</b><ul><li>Solo si es necesaria, para completar el cuadro eliminatorio. La juegan los clasificados de menor promedio; los mejores pasan directo.</li><li>Partidas a ${distTxt(c.aCar,c.aEnt)}. ${ct(c.aEnt)}</li></ul></div></li>
  <li><span class="rgn">3</span><div><b>Fase eliminatoria · mata-mata</b><ul><li>Eliminación directa según la programación de la organización. El cuadro se ordena por promedio: el mejor contra el último.</li><li>Partidas a ${distTxt(c.kCar,c.kEnt)}. ${ct(c.kEnt)}</li></ul></div></li>
  <li class="rgfin"><span class="rgn">🏆</span><div><b>Gran final</b><ul><li>A ${c.fCar} carambolas, ${c.fEnt?'con límite de '+c.fEnt+' entradas':'sin límite de entradas'}. ${ct(c.fEnt)}</li></ul></div></li>
@@ -2519,7 +2591,7 @@ function bind(){
  on('#csep','onchange',e=>{T.cfg.sep=e.target.checked;save()});on('#csolop','onchange',e=>{T.cfg.soloPag=e.target.checked;save();toast(e.target.checked?'Solo entrarán al sorteo los jugadores con pago verificado.':'Entran al sorteo todos los confirmados.')});
  document.querySelectorAll('input[name=cng]').forEach(r=>r.onchange=()=>{T.cfg.ng=+r.value;save()});
  const go=()=>conPagos(()=>{if(conf().length<4){toast('Se necesitan al menos 4 jugadores confirmados.');location.hash='participantes';return}animarSorteo(sortear())});
- on('#bsort','onclick',()=>conPagos(()=>{if(conf().length<4){toast('Se necesitan al menos 4 jugadores confirmados.');location.hash='participantes';return}T.pg.some(m=>m.hecho)?ask('Un sorteo nuevo borra los resultados anotados al confirmarlo. ¿Continuar?',iniciarBingo,'Empezar sorteo'):iniciarBingo()}));
+ on('#bman','onclick',()=>conPagos(()=>{if(conf().length<4){toast('Se necesitan al menos 4 jugadores confirmados.');location.hash='participantes';return}manIni(false)}));on('#bedg','onclick',()=>manIni(true));on('#bsort','onclick',()=>conPagos(()=>{if(conf().length<4){toast('Se necesitan al menos 4 jugadores confirmados.');location.hash='participantes';return}T.pg.some(m=>m.hecho)?ask('Un sorteo nuevo borra los resultados anotados al confirmarlo. ¿Continuar?',iniciarBingo,'Empezar sorteo'):iniciarBingo()}));
  on('#bsacar','onclick',()=>sacarBalota());
  bindPago();document.querySelectorAll('[data-pago]').forEach(x=>x.onchange=()=>{const j=J(x.dataset.pago);if(j){j.pago=x.value||undefined;save()}});document.querySelectorAll('[data-comp]').forEach(b=>b.onclick=()=>verCompJug(b.dataset.comp));document.querySelectorAll('[data-icomp]').forEach(b=>b.onclick=()=>{const r=PEND.find(x=>x.id===b.dataset.icomp);verComprobante(r?.data?.pago?.comp,'Comprobante · '+(r?.data?.nombre||''))});
  on('#binsOn','onclick',toggleInsc);on('#bntf','onclick',async()=>{try{await Notification.requestPermission()}catch(e){}render();if(notifEstado()==='granted')toast('Notificaciones activadas en este dispositivo.')});on('#bntfp','onclick',()=>avisoInsc([{id:'x',data:{nombre:'Jugador de prueba',tel:'300 000 0000'}}]));on('#binsWa','onclick',waInsc);on('#binsCp','onclick',()=>copy(enlaceInsc()));on('#binsAll','onclick',()=>procesarInsc(PEND.filter(r=>r.data?.tipo!=='pago').map(r=>r.id),true));
