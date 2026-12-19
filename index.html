@@ -1329,6 +1329,18 @@ input[type=datetime-local]{border-radius:10px;border:1px solid #dcd3bf;padding:8
 .pli .avt{width:32px;height:32px;font-size:12px;flex:none}
 .pli-t{flex:1;min-width:0}.pli-t b{display:block;font-size:14px;color:#1d2b24;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}.pli-t small{font-size:11.5px;color:#6b7a70}
 .pli em{font-style:normal;font-weight:800;color:#c9a227}.pli.ok em{color:#1d7a4a}
+
+/* ronda de ajustes en camino */
+.ajp{margin:4px 0 16px;padding:12px 14px;border-radius:14px;background:#ffffff0d;border:1px solid #d4a93a88;box-shadow:0 0 22px -8px #e2c25a88 inset}
+.ajh{display:flex;flex-wrap:wrap;align-items:baseline;gap:6px 12px;margin-bottom:10px}.ajh b{color:#f3d27a;letter-spacing:.14em;text-transform:uppercase;font-size:13px}.ajh span{color:#cfe3d6;font-size:13px}
+.ajg{display:grid;grid-template-columns:repeat(auto-fill,minmax(240px,1fr));gap:10px}
+.ajc{display:flex;flex-direction:column;gap:6px}
+.ajn{font-size:11px;font-weight:800;letter-spacing:.1em;text-transform:uppercase;color:#f3d27a}
+.ajc .mx{position:relative;width:100%}
+.ajc small{font-size:12.5px;color:#cfe3d6}.ajc small b{color:#fff}
+.pl.tbd.ajw .nx{color:#f3d27a!important;font-style:normal;font-weight:700;font-size:12px}
+
+.pl .sdn{font-style:normal;flex:none;min-width:20px;text-align:center;font-size:10.5px;font-weight:800;color:#0f3d2d;background:linear-gradient(160deg,#f6dc8c,#c9a227);border-radius:5px;padding:1px 3px}
 </style>
 <script>new MutationObserver(()=>{for(const c of document.querySelectorAll('.stack td:not([data-l])')){let i=0,p=c;while(p=p.previousElementSibling)i+=p.colSpan;c.dataset.l=c.closest('table').rows[0].cells[i]?.textContent||''}}).observe(document,{childList:true,subtree:true})</script>
 </head>
@@ -1515,11 +1527,11 @@ function sortear(){
 }
 /* ---------- armar grupos a mano ---------- */
 let MAN=null;
-function manIni(desde){const c=T.cfg,n=conf().length,op=opcionesG(n,c.tam);const g=desde?T.grupos.length:(c.ng&&op.includes(c.ng)?c.ng:gDef(n,c.tam));
+function manIni(desde,extra){const c=T.cfg,n=conf().length,op=opcionesG(n,c.tam);const g=desde?T.grupos.length:(c.ng&&op.includes(c.ng)?c.ng:gDef(n,c.tam));
  const ids=new Set(conf().map(j=>j.id));
  MAN={sel:null,gs:desde?T.grupos.map(x=>x.ids.filter(id=>ids.has(id))):Array.from({length:g},()=>[])};
  const usados=new Set(MAN.gs.flat());MAN.pool=conf().filter(j=>!usados.has(j.id)).sort((a,b)=>(b.prom||0)-(a.prom||0)||a.nombre.localeCompare(b.nombre)).map(j=>j.id);
- location.hash='sorteo';render();window.scrollTo({top:0,behavior:'smooth'})}
+ MAN.edit=!!desde;if(extra)MAN.gs.push([]);location.hash='sorteo';render();window.scrollTo({top:0,behavior:'smooth'})}
 function manMover(id,gi){if(!MAN)return;MAN.pool=MAN.pool.filter(x=>x!==id);MAN.gs.forEach(g=>{const k=g.indexOf(id);if(k>=0)g.splice(k,1)});if(gi<0)MAN.pool.push(id);else MAN.gs[gi].push(id);MAN.sel=null;render()}
 function manAzar(){const c=T.cfg;for(const id of shuffle(MAN.pool.slice())){const j=J(id);const pen=g=>c.sep&&j?.ciudad?g.filter(x=>norm(J(x)?.ciudad)===norm(j.ciudad)).length:0;
   const best=Math.min(...MAN.gs.map(g=>pen(g)*100+g.length));const cand=MAN.gs.filter(g=>pen(g)*100+g.length===best);cand[rnd(cand.length)].push(id)}
@@ -1527,17 +1539,21 @@ function manAzar(){const c=T.cfg;for(const id of shuffle(MAN.pool.slice())){cons
 function manNg(d){const k=MAN.gs.length+d;if(k<1||k>26)return;if(d<0){const ult=MAN.gs.pop();MAN.pool.push(...ult)}else MAN.gs.push([]);MAN.sel=null;render()}
 function manConfirmar(){const c=T.cfg;if(MAN.pool.length){toast(`Faltan ${MAN.pool.length} jugadores por ubicar.`);return}
  const ch=MAN.gs.findIndex(g=>g.length<2);if(ch>=0){toast(`El grupo ${LET[ch]||ch+1} necesita al menos 2 jugadores.`);return}
- const go=()=>{draft=MAN.gs.map((ids,i)=>({n:LET[i]||String(i+1),ids:ids.slice(),mesa:(i%c.mesas)+1,turno:Math.floor(i/c.mesas)+1}));c.ng=MAN.gs.length;MAN=null;confirmarSorteo()};
- T.pg.some(m=>m.hecho)?ask('Confirmar estos grupos borra los resultados anotados en la fase de grupos. ¿Continuar?',go,'Confirmar grupos'):go()}
+ const old=T.pg||[],usado=new Set(),npg=[];
+ MAN.gs.forEach((ids,gi)=>rr(ids).forEach(p=>{const o=old.find(m=>!usado.has(m)&&((m.a===p.a&&m.b===p.b)||(m.a===p.b&&m.b===p.a)));if(o){usado.add(o);npg.push({...o,g:gi})}else npg.push({id:uid(),g:gi,a:p.a,b:p.b,r:p.r,ca:0,cb:0,e:0,sa:0,sb:0,hecho:false})}));
+ const pierde=old.filter(m=>m.hecho&&!usado.has(m)).length,guard=npg.filter(m=>m.hecho).length;
+ const go=()=>{const prev=T.grupos||[];T.grupos=MAN.gs.map((ids,i)=>({n:LET[i]||String(i+1),ids:ids.slice(),mesa:prev[i]?.mesa||(i%c.mesas)+1,turno:prev[i]?.turno||Math.floor(i/c.mesas)+1}));T.pg=npg;T.llave=null;c.ng=MAN.gs.length;MAN=null;draft=null;save();location.hash='grupos';toast(`Grupos guardados.${guard?` Se conservaron ${guard} resultado${guard>1?'s':''}.`:''}`)};
+ pierde?ask(`Con estos cambios se borran ${pierde} resultado${pierde>1?'s':''} de jugadores que cambiaron de grupo. Los demás (${guard}) se conservan. ¿Continuar?`,go,'Guardar grupos'):go()}
 function vManual(){const c=T.cfg,tot=MAN.pool.length+MAN.gs.flat().length,sel=MAN.sel,cnt=MAN.gs.map(g=>g.length),mx=Math.max(...cnt),mn=Math.min(...cnt);
  const L=llaveInfo(MAN.gs.length);
  const chip=(id,gi)=>{const j=J(id);return`<button type="button" class="mch${sel===id?' on':''}" data-msel="${id}">${avt(id,'sm')}<span><b>${esc(nm(id))}</b><small>${[j?.ciudad,j?.prom>0?'Prom. '+f3(j.prom):''].filter(Boolean).map(esc).join(' · ')}</small></span>${gi>=0?`<i class="mx2" data-mout="${id}" title="Quitar del grupo">×</i>`:''}</button>`};
- return`<div class="card man"><div class="row" style="justify-content:space-between;align-items:flex-start;gap:10px"><div><h3>Armar grupos a mano</h3><p class="note" style="margin:4px 0 0">Toca un jugador y luego toca el grupo donde lo quieres. Para sacarlo de un grupo toca la ×. ${tot} jugadores · ${MAN.gs.length} grupos · ${finTxt(L)}${llega16(L)?' <b class="f16">16 finalistas</b>':''}</p></div>
+ return`<div class="card man"><div class="row" style="justify-content:space-between;align-items:flex-start;gap:10px"><div><h3>${MAN.edit?'Editar grupos':'Armar grupos a mano'}</h3><p class="note" style="margin:4px 0 0">Toca un jugador y luego toca el grupo donde lo quieres. Para sacarlo de un grupo toca la ×.${MAN.edit?' <b>Los resultados ya anotados se conservan</b> mientras los dos jugadores sigan en el mismo grupo.':''} ${tot} jugadores · ${MAN.gs.length} grupos · ${finTxt(L)}${llega16(L)?' <b class="f16">16 finalistas</b>':''}</p></div>
   <div class="mng"><span>Grupos</span><button type="button" class="btn" data-mng="-1"${MAN.gs.length<=1?' disabled':''}>−</button><b>${MAN.gs.length}</b><button type="button" class="btn" data-mng="1">+</button></div></div>
   <div class="mpool${sel&&!MAN.pool.includes(sel)?' tgt':''}" data-mdest="-1"><div class="mph"><b>Sin grupo</b><span>${MAN.pool.length}</span>${MAN.pool.length?'<button type="button" class="btn" data-mazar="1">Repartir el resto al azar</button>':''}</div><div class="mchs">${MAN.pool.length?MAN.pool.map(id=>chip(id,-1)).join(''):'<p class="note" style="margin:0">Todos los jugadores están ubicados.</p>'}</div></div>
   <div class="mgs">${MAN.gs.map((g,gi)=>`<div class="mg${sel&&!g.includes(sel)?' tgt':''}${g.length<2?' warn':''}" data-mdest="${gi}"><header><b>Grupo ${LET[gi]||gi+1}</b><span>Mesa ${(gi%c.mesas)+1} · ${g.length} jug.</span></header><div class="mchs">${g.map(id=>chip(id,gi)).join('')||'<p class="note" style="margin:0">Vacío</p>'}</div>${sel&&!g.includes(sel)?'<em class="mput">Poner aquí</em>':''}</div>`).join('')}</div>
   ${mx-mn>1?`<p class="note" style="color:#8a6100;margin-top:10px">Ojo: hay grupos de ${mn} y de ${mx} jugadores. Los grupos más grandes juegan más partidas.</p>`:''}
-  <div class="row" style="justify-content:flex-end;margin-top:16px;gap:10px"><button type="button" class="btn" data-mcan="1">Cancelar</button><button type="button" class="btn y" data-mok="1"${MAN.pool.length?' disabled':''}>Confirmar grupos y generar partidas</button></div></div>`}
+  <div class="row" style="justify-content:flex-end;margin-top:16px;gap:10px"><button type="button" class="btn" data-mcan="1">Cancelar</button><button type="button" class="btn y" data-mok="1"${MAN.pool.length?' disabled':''}>${MAN.edit?'Guardar grupos':'Confirmar grupos y generar partidas'}</button></div></div>`}
+document.addEventListener('click',e=>{if(e.target.closest&&e.target.closest('[data-addg]')&&ADMIN){manIni(true,true);return}});
 document.addEventListener('click',e=>{if(!MAN||!e.target.closest)return;const t=e.target;let x;
  if(x=t.closest('[data-mout]')){e.stopPropagation();manMover(x.dataset.mout,-1);return}
  if(x=t.closest('[data-msel]')){if(MAN.sel&&MAN.sel!==x.dataset.msel){const d=x.closest('[data-mdest]');if(d&&!(d.dataset.mdest==='-1'?MAN.pool:MAN.gs[+d.dataset.mdest]).includes(MAN.sel)){manMover(MAN.sel,+d.dataset.mdest);return}}MAN.sel=MAN.sel===x.dataset.msel?null:x.dataset.msel;render();return}
@@ -1561,7 +1577,8 @@ function animarSorteo(gr){
 }
 
 /* ---------- llave ---------- */
-function ordenSiembra(P){let o=[1];while(o.length<P){const m=o.length*2+1;o=o.flatMap(x=>[x,m-x])}return o}
+const ORD16=[1,16,8,9,5,12,4,13,3,14,6,11,7,10,2,15];
+function ordenSiembra(P){let o=[1];if(P>=16)o=ORD16.slice();while(o.length<P){const m=o.length*2+1;o=o.flatMap(x=>[x,m-x])}return o}
 function clasificados(){
  const c=T.cfg,por=[];
  T.grupos.forEach((g,gi)=>statsGrupo(gi).forEach((s,pos)=>por.push({...s,pos,gi})));
@@ -1743,7 +1760,7 @@ function vSorteo(){
   <label class="f" style="align-self:end;display:flex;gap:8px;align-items:center;color:var(--ink)"><input type="checkbox" id="csep"${c.sep?' checked':''} style="width:22px;height:22px">Separar jugadores de la misma ciudad</label></div>
   <label class="tg" style="margin-top:12px"><input type="checkbox" id="csolop"${c.soloPag?' checked':''}><span class="sw"></span><span><b>Solo entran al sorteo los jugadores con pago verificado.</b> Quien esté en «Por verificar», «Pendiente» o sin registrar queda por fuera hasta que lo marques como «Pagado».${c.soloPag&&sinPago().length?` <b style="color:#a3162a">Ahora quedan por fuera ${sinPago().length}.</b>`:''}</span></label>
   <div class="row" style="margin-top:18px"><button class="drawbtn" id="bsort" style="margin:0"><span class="ball by"></span>${T.grupos.length?'Nuevo sorteo tipo bingo':'Empezar sorteo tipo bingo'}</button><button type="button" class="btn" id="bman">✋ Armar grupos a mano</button>${hay?'<span class="note">Ya hay resultados anotados: un sorteo nuevo los borra al confirmarlo.</span>':''}</div></div>`;
- if(T.grupos.length)h+=`<div class="row" style="justify-content:space-between;margin-bottom:12px"><h3>Grupos sorteados</h3><div class="row" style="gap:8px"><button class="btn" id="bedg">Editar grupos a mano</button><button class="btn" id="bcopyg">Copiar para WhatsApp</button></div></div><div class="groups">${T.grupos.map((g,gi)=>cardGrupo(g,gi,false).replace(' class="reveal"','')).join('')}</div>`;
+ if(T.grupos.length)h+=`<div class="row" style="justify-content:space-between;margin-bottom:12px"><h3>Grupos sorteados</h3><div class="row" style="gap:8px"><button class="btn y" id="baddg">＋ Agregar grupo</button><button class="btn" id="bedg">Editar grupos a mano</button><button class="btn" id="bcopyg">Copiar para WhatsApp</button></div></div><div class="groups">${T.grupos.map((g,gi)=>cardGrupo(g,gi,false).replace(' class="reveal"','')).join('')}</div>`;
  return h;
 }
 
@@ -1817,22 +1834,26 @@ function vLlave(){
  const tod=statsTodos().filter(x=>x.ent>0),mp=tod.slice().sort((a,b)=>b.prom-a.prom)[0],ms=tod.slice().sort((a,b)=>b.sm-a.sm)[0];
  const sub=fin.w?(fin.w===fin.a?fin.b:fin.a):null,anio=(T.fecha||'').slice(0,4)||'2026';
  const corto=id=>{const p=nm(id).split(' ').filter(Boolean);return p.length>1?p[0][0]+'. '+p[1]:p[0]||'—'};
- const pl=(m,id,sc,lado,full)=>{
+ const aj=n>2&&nomRonda(0,n)==='Ronda de ajustes',s0=aj?1:0,LB={};let ajL=[];
+ if(aj){let k=0;R[0].forEach((m,j)=>{if(m.a&&m.b){k++;const t=R[1][j>>1],riv=R[0][j^1];LB[t.id+(j%2?'b':'a')]=`Ajuste ${k}`;ajL.push({m,k,riv:riv&&(riv.w||(riv.a&&!riv.b?riv.a:null))})}})}
+ const SD=T.llave.seeds||[],sn=id=>{const k=SD.indexOf(id);return k>=0?k+1:0};
+ const pl=(m,id,sc,lado,full,lab,ns)=>{
   if(id===null)return`<div class="pl bye"><span class="fl"></span><span class="nx">Pase directo</span><span class="sx"></span></div>`;
-  if(id===undefined)return`<div class="pl tbd"><span class="fl"></span><span class="nx">Por definir</span><span class="sx"></span></div>`;
+  if(id===undefined)return`<div class="pl tbd${lab?' ajw':''}"><span class="fl"></span><span class="nx">${lab||'Por definir'}</span><span class="sx"></span></div>`;
   const w=m.w===id,l=m.w&&m.w!==id;
-  return`<div class="pl${w?' win':''}${l?' lose':''}" data-p="${esc(id)}" title="${esc(nm(id))}">${okImg(FOTOS[id])?avt(id,'xs'):bandera(J(id)?.nac)}<span class="nx">${esc(full?nm(id):corto(id))}</span>${m.hc&&m.hecho?`<small class="hcx">${id===m.a?m.ta:m.tb}</small>`:(!m.hecho&&usaHc(faseDe(m))?`<small class="hcx">${hcDe(id)}</small>`:'')}<span class="sx">${m.hecho?sc:''}</span></div>`};
- const mx=(m,r,lado,full)=>`<div class="mx ${lado}${ADMIN&&m.a&&m.b&&puedeK(m)?' ed':''}${cerrada(rondaDe(m))?' cerr':''}" data-mid="${m.id}"${ADMIN&&m.a&&m.b&&puedeK(m)?` data-kres="${m.id}" role="button" tabindex="0"`:''}>${pl(m,m.a,m.ca,lado,full)}${pl(m,m.b,m.cb,lado,full)}</div>`;
+  return`<div class="pl${w?' win':''}${l?' lose':''}" data-p="${esc(id)}" title="${esc(nm(id))}">${ns&&sn(id)?`<i class="sdn">${sn(id)}</i>`:(okImg(FOTOS[id])?avt(id,'xs'):bandera(J(id)?.nac))}<span class="nx">${esc(full?nm(id):corto(id))}</span>${m.hc&&m.hecho?`<small class="hcx">${id===m.a?m.ta:m.tb}</small>`:(!m.hecho&&usaHc(faseDe(m))?`<small class="hcx">${hcDe(id)}</small>`:'')}<span class="sx">${m.hecho?sc:''}</span></div>`};
+ const mx=(m,r,lado,full)=>`<div class="mx ${lado}${ADMIN&&m.a&&m.b&&puedeK(m)?' ed':''}${cerrada(rondaDe(m))?' cerr':''}" data-mid="${m.id}"${ADMIN&&m.a&&m.b&&puedeK(m)?` data-kres="${m.id}" role="button" tabindex="0"`:''}>${pl(m,m.a,m.ca,lado,full,LB[m.id+'a'],r===s0||r===0)}${pl(m,m.b,m.cb,lado,full,LB[m.id+'b'],r===s0||r===0)}</div>`;
  let cols='';
- for(let r=0;r<n-1;r++){const h=R[r].length/2;cols+=`<div class="bkc" data-col="L${r}"><span class="bkh">${nomRonda(r,n).replace(/ de final$/,"")}</span><div class="bkm">${R[r].slice(0,h).map(m=>mx(m,r,'L')).join('')}</div></div>`}
+ for(let r=s0;r<n-1;r++){const h=R[r].length/2;cols+=`<div class="bkc" data-col="L${r}"><span class="bkh">${nomRonda(r,n).replace(/ de final$/,"")}</span><div class="bkm">${R[r].slice(0,h).map(m=>mx(m,r,'L')).join('')}</div></div>`}
  cols+=`<div class="bkc bkf"><span class="bkh" style="visibility:hidden">Final</span><div class="bkm"><div class="fwrap"><svg class="copa" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><path d="M8 4h8v5a4 4 0 0 1-8 0z"/><path d="M8 6H4v1a3 3 0 0 0 4 3M16 6h4v1a3 3 0 0 1-4 3M12 13v4M8 21h8M9 17h6"/></svg><span class="gf">Gran final</span>${mx(fin,n-1,'F',true)}<div class="cbox${fin.w?' on':''}"><span>${SV('<path d="M3 8l4.5 4L12 5l4.5 7L21 8l-2 10H5z"/>')}Campeón</span><b>${fin.w?avt(fin.w,'lg',true)+bandera(J(fin.w)?.nac)+esc(nm(fin.w)):'Por definir'}</b></div></div></div></div>`;
- for(let r=n-2;r>=0;r--){const h=R[r].length/2;cols+=`<div class="bkc" data-col="R${r}"><span class="bkh">${nomRonda(r,n).replace(/ de final$/,"")}</span><div class="bkm">${R[r].slice(h).map(m=>mx(m,r,'R')).join('')}</div></div>`}
+ for(let r=n-2;r>=s0;r--){const h=R[r].length/2;cols+=`<div class="bkc" data-col="R${r}"><span class="bkh">${nomRonda(r,n).replace(/ de final$/,"")}</span><div class="bkm">${R[r].slice(h).map(m=>mx(m,r,'R')).join('')}</div></div>`}
  return`<div class="row" style="justify-content:space-between;align-items:flex-start"><div><h2>Cuadro final</h2><p class="lead" style="margin:0">${distTxt(c.kCar,c.kEnt)} · final a ${distTxt(c.fCar,c.fEnt)}</p></div>${ADMIN?'<button class="btn d" id="bllx">Rehacer cuadro</button>':''}</div>
  <div class="cban${fin.w?'':' off'}"><svg class="crown" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round"><path d="M3 8l4.5 4L12 5l4.5 7L21 8l-2 10H5z"/><path d="M5 21h14"/></svg><div><span>${fin.w?'Campeón '+esc(anio):'Campeón'}</span><b>${fin.w?avt(fin.w,'lg',true)+bandera(J(fin.w)?.nac)+esc(nm(fin.w)):'Por definir'}</b>${fin.w&&sub?`<small>Subcampeón: ${esc(nm(sub))}</small>`:''}</div>${fin.w?`<button class="btn y" id="bcelebra" type="button">${SV('<path d="M4 20l5-14 9 9z"/><path d="M14 4l1 2M19 3l-1 3M20 9l-2 0M12 2v2"/>')}Celebrar campeón</button>`:''}</div>
  ${ctrlRondas()}
  <div class="seg bkseg" role="tablist"><button type="button" data-bkv="camino" class="${BKV==='camino'?'on':''}">Camino a la final</button><button type="button" data-bkv="rondas" class="${BKV==='rondas'?'on':''}">Cuadro por rondas</button></div>
  ${BKV==='rondas'?tableroRondas():`<div class="bk"><div class="bkt"><h3>Camino a la final · ${esc(T.nombre)}</h3><p>Toca un jugador para ver su recorrido${ADMIN?'; toca una partida para anotar el resultado':''}</p></div>
- <div class="bks"><div class="bkw" id="bkw" style="--h:${n-1}"><svg class="bksvg" id="bksvg" aria-hidden="true"></svg>${cols}</div></div></div>`}
+ ${aj?`<div class="ajp"><div class="ajh"><b>Ronda de ajustes</b><span>${ajL.length} partida${ajL.length>1?'s':''} · los ganadores completan los ${R[1].length*2} de ${nomRonda(1,n).toLowerCase()}</span></div><div class="ajg">${ajL.map(x=>`<div class="ajc"><span class="ajn">Ajuste ${x.k}</span>${mx(x.m,0,'A',true)}<small>${x.m.w?`<b>${esc(nm(x.m.w))}</b> pasa a ${nomRonda(1,n).toLowerCase()}`:'El ganador'} ${x.riv?`· enfrenta a <b>${esc(nm(x.riv))}</b>`:''}</small></div>`).join('')}</div></div>`:''}
+ <div class="bks"><div class="bkw" id="bkw" style="--h:${n-1-s0}"><svg class="bksvg" id="bksvg" aria-hidden="true"></svg>${cols}</div></div></div>`}
  <div class="pod" style="margin-top:18px">
  <div class="card"><span class="ball br"></span><div><div class="note">Mejor promedio general</div><div class="big">${mp?avt(mp.id,'sm',true)+esc(nm(mp.id))+' · '+f3(mp.prom):'—'}</div></div></div>
  <div class="card"><span class="ball bw"></span><div><div class="note">Serie mayor</div><div class="big">${ms&&ms.sm?avt(ms.id,'sm',true)+esc(nm(ms.id))+' · '+ms.sm:'—'}</div></div></div></div>`;
@@ -2458,7 +2479,7 @@ function vGrupos(){
  const c=T.cfg;
  if(!T.grupos.length)return`<h2>Grupos</h2><div class="card empty">Los grupos aparecen aquí después del sorteo.${ADMIN?' <a href="#sorteo">Ir al sorteo</a>':''}</div>`;
  const tot=T.pg.length,he=T.pg.filter(listo).length;
- return`<div class="row" style="justify-content:space-between"><div><h2>Grupos</h2><p class="lead" style="margin:0">${he} de ${tot} partidas jugadas · ${distTxt(c.gCar,c.gEnt)} · clasifican ${c.clas} por grupo (resaltados) · desempate: puntos, promedio, serie mayor</p></div><div class="row"><button class="btn" id="bcopyr">Copiar posiciones</button><button class="btn" data-go="resultados">Ver partidas</button></div></div>
+ return`<div class="row" style="justify-content:space-between"><div><h2>Grupos</h2><p class="lead" style="margin:0">${he} de ${tot} partidas jugadas · ${distTxt(c.gCar,c.gEnt)} · clasifican ${c.clas} por grupo (resaltados) · desempate: puntos, promedio, serie mayor</p></div><div class="row">${ADMIN?'<button class="btn y" type="button" data-addg="1">＋ Agregar grupo</button>':''}<button class="btn" id="bcopyr">Copiar posiciones</button><button class="btn" data-go="resultados">Ver partidas</button></div></div>
  ${pasanCard()}
  <div class="groups" style="margin-top:18px">${T.grupos.map((g,gi)=>cardGrupo(g,gi,true)).join('')}</div>
  ${ADMIN&&!T.llave?`<div class="card row" style="margin-top:18px;justify-content:space-between"><span>${he<tot?`Faltan ${tot-he} partidas. El cuadro final se genera cuando terminen.`:'Fase de grupos completa.'}</span><button class="btn y" id="bllave"${he<tot?' disabled':''}>Cerrar fase de grupos y generar cuadro</button></div>`:''}`;
@@ -2617,7 +2638,7 @@ function bind(){
  on('#csep','onchange',e=>{T.cfg.sep=e.target.checked;save()});on('#csolop','onchange',e=>{T.cfg.soloPag=e.target.checked;save();toast(e.target.checked?'Solo entrarán al sorteo los jugadores con pago verificado.':'Entran al sorteo todos los confirmados.')});
  document.querySelectorAll('input[name=cng]').forEach(r=>r.onchange=()=>{T.cfg.ng=+r.value;save()});
  const go=()=>conPagos(()=>{if(conf().length<4){toast('Se necesitan al menos 4 jugadores confirmados.');location.hash='participantes';return}animarSorteo(sortear())});
- on('#bman','onclick',()=>conPagos(()=>{if(conf().length<4){toast('Se necesitan al menos 4 jugadores confirmados.');location.hash='participantes';return}manIni(false)}));on('#bedg','onclick',()=>manIni(true));on('#bsort','onclick',()=>conPagos(()=>{if(conf().length<4){toast('Se necesitan al menos 4 jugadores confirmados.');location.hash='participantes';return}T.pg.some(m=>m.hecho)?ask('Un sorteo nuevo borra los resultados anotados al confirmarlo. ¿Continuar?',iniciarBingo,'Empezar sorteo'):iniciarBingo()}));
+ on('#bman','onclick',()=>conPagos(()=>{if(conf().length<4){toast('Se necesitan al menos 4 jugadores confirmados.');location.hash='participantes';return}manIni(false)}));on('#bedg','onclick',()=>manIni(true));on('#baddg','onclick',()=>manIni(true,true));on('#bsort','onclick',()=>conPagos(()=>{if(conf().length<4){toast('Se necesitan al menos 4 jugadores confirmados.');location.hash='participantes';return}T.pg.some(m=>m.hecho)?ask('Un sorteo nuevo borra los resultados anotados al confirmarlo. ¿Continuar?',iniciarBingo,'Empezar sorteo'):iniciarBingo()}));
  on('#bsacar','onclick',()=>sacarBalota());
  bindPago();document.querySelectorAll('[data-pago]').forEach(x=>x.onchange=()=>{const j=J(x.dataset.pago);if(j){j.pago=x.value||undefined;save()}});document.querySelectorAll('[data-comp]').forEach(b=>b.onclick=()=>verCompJug(b.dataset.comp));document.querySelectorAll('[data-icomp]').forEach(b=>b.onclick=()=>{const r=PEND.find(x=>x.id===b.dataset.icomp);verComprobante(r?.data?.pago?.comp,'Comprobante · '+(r?.data?.nombre||''))});
  on('#binsOn','onclick',toggleInsc);on('#bntf','onclick',async()=>{try{await Notification.requestPermission()}catch(e){}render();if(notifEstado()==='granted')toast('Notificaciones activadas en este dispositivo.')});on('#bntfp','onclick',()=>avisoInsc([{id:'x',data:{nombre:'Jugador de prueba',tel:'300 000 0000'}}]));on('#binsWa','onclick',waInsc);on('#binsCp','onclick',()=>copy(enlaceInsc()));on('#binsAll','onclick',()=>procesarInsc(PEND.filter(r=>r.data?.tipo!=='pago').map(r=>r.id),true));
