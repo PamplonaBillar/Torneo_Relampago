@@ -1592,6 +1592,7 @@ function clasificados(){
 function generarLlave(){
  const q=clasificados();if(q.length<2){toast('Se necesitan al menos 2 clasificados.');return}
  let P=1;while(P<q.length)P*=2;
+ if(siembraProm()&&P>16&&q.length>P/2&&q.length<P){const K=q.length,t=K-P/2,lim=P-K;let bi=-1;q.forEach((x,i)=>{if(i<lim&&(bi<0||x.prom>q[bi].prom))bi=i});if(bi>=0&&t-1<lim&&bi!==t-1){const tmp=q[bi];q[bi]=q[t-1];q[t-1]=tmp}}
  const orden=ordenSiembra(P),slots=orden.map(s=>s<=q.length?q[s-1]:null);
  if(!siembraProm())for(let i=0;i<P;i+=2){const A=slots[i],B=slots[i+1];if(A&&B&&A.gi===B.gi){
   for(let k=i+2;k<P+i;k+=2){const kk=k%P;const C=slots[kk],D=slots[kk+1];if(D&&C&&D.gi!==A.gi&&C.gi!==B.gi){slots[i+1]=D;slots[kk+1]=B;break}}}}
@@ -2472,6 +2473,7 @@ function vInicio(){
 function pasanCard(){const c=T.cfg;const L=[];let gd=0;
  T.grupos.forEach((g,gi)=>{const ms=T.pg.filter(m=>m.g===gi),dn=ms.length&&ms.every(listo);if(dn)gd++;statsGrupo(gi).slice(0,c.clas).forEach((s,i)=>L.push({...s,g:g.n,pos:i+1,dn}))});
  const ord=siembraProm()?L.slice().sort((a,b)=>b.pts-a.pts||b.pg-a.pg||b.prom-a.prom||b.sm-a.sm||a.pos-b.pos):L.slice().sort((a,b)=>a.pos-b.pos||b.pts-a.pts||b.prom-a.prom);
+ {let P=1;while(P<ord.length)P*=2;const q=ord;if(siembraProm()&&P>16&&q.length>P/2&&q.length<P){const K=q.length,t=K-P/2,lim=P-K;let bi=-1;q.forEach((x,i)=>{if(i<lim&&(bi<0||x.prom>q[bi].prom))bi=i});if(bi>=0&&t-1<lim&&bi!==t-1){const tmp=q[bi];q[bi]=q[t-1];q[t-1]=tmp}}}
  const ok=L.filter(x=>x.dn).length;
  return`<div class="card pasan"><div class="row" style="justify-content:space-between;align-items:flex-end;gap:10px"><div><h3>Pasan a la siguiente fase</h3><p class="note" style="margin:4px 0 0">${ok} confirmados de ${L.length} · ${gd} de ${T.grupos.length} grupos definidos. ${siembraProm()?'Ordenados por puntos, victorias y promedio, como quedará la siembra del cuadro.':'Ordenados por posición en el grupo.'}</p></div><div class="pleg"><span><i class="ok"></i>Clasificado</span><span><i></i>En zona (grupo en juego)</span></div></div>
  <div class="pls">${ord.map((x,k)=>{const j=J(x.id)||{};return`<div class="pli${x.dn?' ok':''}"><span class="pls-n">${k+1}</span>${avt(x.id,'sm')}<div class="pli-t"><b>${esc(nm(x.id))}</b><small>Grupo ${esc(x.g)} · ${x.pos}.º · ${x.pts} pts · Prom. ${x.ent?f3(x.prom):'—'}</small></div><em>${x.dn?'✓':'…'}</em></div>`}).join('')}</div></div>`}
@@ -2548,7 +2550,7 @@ function reglas(){const c={...CFG,...(T?.cfg||{})},ct=e=>e?'<em class="rgc">Con 
  modal(`<div class="rgm"><p class="rgk">Club Massé · Billar a tres bandas</p><h3>Sistema de competencia y reglamento</h3>
  <ol class="rgf">
  <li><span class="rgn">1</span><div><b>Fase de grupos</b><ul><li>Grupos de ${c.tam} deportistas, todos contra todos dentro de su grupo.</li><li>Partidas a ${distTxt(c.gCar,c.gEnt)}. ${ct(c.gEnt)}</li><li>Clasifican los ${c.clas===2?'dos':c.clas} (${c.clas}) primeros de cada grupo.</li><li>Puntos: victoria ${c.pv} · empate ${c.pe} · derrota 0. Prevalecen los puntos: a igualdad de puntos, más victorias; luego mejor promedio y, por último, serie mayor.</li>${c.tam===3&&c.clas===2?'<li>Si un jugador pierde sus dos partidas, el grupo se cierra: los otros dos clasifican sin jugar la tercera partida y el orden entre ellos se define por promedio.</li>':''}<li>Si hay empate en puntos y victorias —incluido un triple empate en que cada jugador gana una partida— clasifican los de mejor promedio general en el grupo; si persiste, decide la serie mayor.</li></ul></div></li>
- <li><span class="rgn">2</span><div><b>Ronda de ajustes</b><ul><li>Solo si es necesaria, para completar el cuadro eliminatorio. La juegan los últimos clasificados de la siembra (menos puntos; a igualdad, menor promedio); los mejores pasan directo.</li><li>Partidas a ${distTxt(c.aCar,c.aEnt)}. ${ct(c.aEnt)}</li></ul></div></li>
+ <li><span class="rgn">2</span><div><b>Ronda de ajustes</b><ul><li>Solo si es necesaria, para completar el cuadro eliminatorio. La juegan los últimos clasificados de la siembra (menos puntos; a igualdad, menor promedio); los mejores pasan directo. El último clasificado juega contra el mejor de los que van al ajuste, y el ganador de esa partida enfrenta en octavos al clasificado de mejor promedio.</li><li>Partidas a ${distTxt(c.aCar,c.aEnt)}. ${ct(c.aEnt)}</li></ul></div></li>
  <li><span class="rgn">3</span><div><b>Fase eliminatoria · mata-mata</b><ul><li>Eliminación directa según la programación de la organización. El cuadro se ordena por puntos de la fase de grupos (a igualdad, victorias y luego promedio): el mejor contra el último.</li><li>Partidas a ${distTxt(c.kCar,c.kEnt)}. ${ct(c.kEnt)}</li></ul></div></li>
  <li class="rgfin"><span class="rgn">🏆</span><div><b>Gran final</b><ul><li>A ${c.fCar} carambolas, ${c.fEnt?'con límite de '+c.fEnt+' entradas':'sin límite de entradas'}. ${ct(c.fEnt)}</li></ul></div></li>
  </ol>
