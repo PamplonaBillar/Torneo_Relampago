@@ -1446,7 +1446,7 @@ function openT(id){
  let tm=setTimeout(()=>setSt('Sin conexión con los datos'),10000);
  unsubT=db.doc('torneos/'+id).onSnapshot(s=>{if(!s.metadata.fromCache)clearTimeout(tm);if(dirty||saving)return;if(DEMO){DEMO.T=s.exists?JSON.parse(JSON.stringify(s.data())):null;return}T=s.exists?JSON.parse(JSON.stringify(s.data())):null;fixT();render()},e=>{clearTimeout(tm);setSt('Sin conexión')});
 }
-function fixT(){if(!T)return;if(/Navide[ñn]o/i.test(T.nombre||''))T.nombre='Torneo Fin de Año 2026';if(/navide[ñn]a/i.test(T.subtitulo||''))T.subtitulo='Billar a 3 bandas · Edición fin de año';if(T.cfg&&!T.cfg.v27){T.cfg.v27=1;T.cfg.pv=2;T.cfg.pe=1}if(T.cfg&&!T.cfg.v26){Object.assign(T.cfg,{v26:1,clas:2,gCar:20,gEnt:25,aCar:20,aEnt:25,kCar:20,kEnt:25,fCar:30,fEnt:0});if(!(T.grupos||[]).length){T.cfg.tam=3;T.cfg.ng=0}}T.cfg={...CFG,...(T.cfg||{})};T.jug=T.jug||[];T.grupos=T.grupos||[];T.pg=T.pg||[]}
+function fixT(){if(!T)return;try{if(T.llave&&(T.llave.cerr||[])[0]&&!T.llave.ajMap&&esAjuste())ajReorden()}catch(e){}if(/Navide[ñn]o/i.test(T.nombre||''))T.nombre='Torneo Fin de Año 2026';if(/navide[ñn]a/i.test(T.subtitulo||''))T.subtitulo='Billar a 3 bandas · Edición fin de año';if(T.cfg&&!T.cfg.v27){T.cfg.v27=1;T.cfg.pv=2;T.cfg.pe=1}if(T.cfg&&!T.cfg.v26){Object.assign(T.cfg,{v26:1,clas:2,gCar:20,gEnt:25,aCar:20,aEnt:25,kCar:20,kEnt:25,fCar:30,fEnt:0});if(!(T.grupos||[]).length){T.cfg.tam=3;T.cfg.ng=0}}T.cfg={...CFG,...(T.cfg||{})};T.jug=T.jug||[];T.grupos=T.grupos||[];T.pg=T.pg||[]}
 async function nuevaJornada(reusar){
  const st=reusar&&T&&T.cfg.hcAct?Object.fromEntries(statsTodos().filter(x=>x.ent>0).map(x=>[x.id,x.prom])):{};
  const jug=reusar&&T?T.jug.map(j=>{const n={...j,ok:true};if(st[j.id]!=null){n.prom=Math.round((j.prom>0?(j.prom+st[j.id])/2:st[j.id])*1000)/1000}return n}):[];
@@ -1607,6 +1607,7 @@ function rondaLista(r){return T.llave.rondas[r].every(m=>m.w||m.bye)}
 function puedeK(m){const r=rondaDe(m);return r>=0&&!cerrada(r)&&(r===0||cerrada(r-1))}
 function esAjuste(){const R=T.llave?.rondas;if(!R||R.length<3)return false;const re=R[0].filter(m=>m.a&&m.b).length;return re<R[0].length/2}
 function ajReorden(){const L=T.llave,R=L.rondas,sd=L.seeds,si=id=>sd.indexOf(id);const sl=[],ws=[];
+ if(R[0].some((m,j)=>m.a&&m.b&&R[1][j>>1].hecho))return;
  R[0].forEach((m,j)=>{if(!(m.a&&m.b&&m.w))return;const t=R[1][j>>1];sl.push({k:t.id+(j%2?'b':'a'),s:Math.min(si(m.a),si(m.b))});const wa=m.w===m.a;ws.push({id:m.w,p:m.e?(wa?m.ca:m.cb)/m.e:0,s:si(m.w)})});
  if(ws.length<2){delete L.ajMap;return}
  sl.sort((a,b)=>a.s-b.s);ws.sort((a,b)=>b.p-a.p||a.s-b.s);
