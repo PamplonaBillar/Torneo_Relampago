@@ -1605,12 +1605,21 @@ function rondaDe(m){return T.llave?T.llave.rondas.findIndex(ro=>ro.includes(m)):
 function cerrada(r){return!!(T.llave?.cerr||[])[r]}
 function rondaLista(r){return T.llave.rondas[r].every(m=>m.w||m.bye)}
 function puedeK(m){const r=rondaDe(m);return r>=0&&!cerrada(r)&&(r===0||cerrada(r-1))}
+function esAjuste(){const R=T.llave?.rondas;if(!R||R.length<3)return false;const re=R[0].filter(m=>m.a&&m.b).length;return re<R[0].length/2}
+function ajReorden(){const L=T.llave,R=L.rondas,sd=L.seeds,si=id=>sd.indexOf(id);const sl=[],ws=[];
+ R[0].forEach((m,j)=>{if(!(m.a&&m.b&&m.w))return;const t=R[1][j>>1];sl.push({k:t.id+(j%2?'b':'a'),s:Math.min(si(m.a),si(m.b))});const wa=m.w===m.a;ws.push({id:m.w,p:m.e?(wa?m.ca:m.cb)/m.e:0,s:si(m.w)})});
+ if(ws.length<2){delete L.ajMap;return}
+ sl.sort((a,b)=>a.s-b.s);ws.sort((a,b)=>b.p-a.p||a.s-b.s);
+ L.seeds0=L.seeds0||sd.slice();L.sp0=L.sp0||(L.sp||[]).slice();const nsd=L.seeds0.slice(),nsp=L.sp0.slice();L.ajMap={};
+ sl.forEach((x,i)=>{const w=ws[i];L.ajMap[x.k]=w.id;nsd[x.s]=w.id;nsp[x.s]=L.sp0[L.seeds0.indexOf(w.id)]});
+ L.seeds=nsd;L.sp=nsp;propagar()}
+function ajDeshacer(){const L=T.llave;if(!L.ajMap)return;delete L.ajMap;if(L.seeds0){L.seeds=L.seeds0;L.sp=L.sp0;delete L.seeds0;delete L.sp0}propagar()}
 function cerrarRonda(r){const L=T.llave;if(!L.cerr)L.cerr=[];const n=L.rondas.length;
  if(r>0&&!cerrada(r-1)){toast('Primero cierra la ronda anterior.');return}
  if(!rondaLista(r)){toast('Faltan partidas por jugar en esta ronda.');return}
- const nm2=nomRonda(r,n);ask(`¿Cerrar ${nm2}? Sus resultados quedan bloqueados${r<n-1?' y se habilita '+nomRonda(r+1,n):' y el torneo queda finalizado'}.`,()=>{L.cerr[r]=true;save();render();toast(`${nm2} cerrada.`)},'Cerrar ronda')}
+ const nm2=nomRonda(r,n);ask(`¿Cerrar ${nm2}? Sus resultados quedan bloqueados${r<n-1?' y se habilita '+nomRonda(r+1,n):' y el torneo queda finalizado'}.`,()=>{L.cerr[r]=true;if(r===0&&esAjuste())ajReorden();save();render();toast(`${nm2} cerrada.${r===0&&L.ajMap?' Los ganadores quedaron ordenados por el promedio de su partida de ajuste.':''}`)},'Cerrar ronda')}
 function reabrirRonda(r){const L=T.llave,n=L.rondas.length;if(cerrada(r+1)){toast('Primero reabre '+nomRonda(r+1,n)+'.');return}
- ask(`¿Reabrir ${nomRonda(r,n)} para corregir resultados?${r<n-1?' '+nomRonda(r+1,n)+' queda en pausa hasta que la vuelvas a cerrar.':''}`,()=>{L.cerr[r]=false;save();render();toast('Ronda reabierta.')},'Reabrir')}
+ ask(`¿Reabrir ${nomRonda(r,n)} para corregir resultados?${r<n-1?' '+nomRonda(r+1,n)+' queda en pausa hasta que la vuelvas a cerrar.':''}`,()=>{L.cerr[r]=false;if(r===0)ajDeshacer();save();render();toast('Ronda reabierta.')},'Reabrir')}
 function ctrlRondas(){const L=T.llave,R=L.rondas,n=R.length;
  return`<div class="card crw"><h3>Control de rondas</h3><p class="note" style="margin:0 0 10px">${L.siembra==='grupo'?'Cuadro ordenado por posición en el grupo.':'Cuadro ordenado por la fase de grupos (puntos, luego victorias, luego promedio): el 1.º se enfrenta al último, el 2.º al penúltimo y así sucesivamente.'} Cada ronda se juega cuando la anterior está cerrada.</p><div class="crl">${R.map((ro,r)=>{const jug=ro.filter(m=>m.a&&m.b),he=jug.filter(m=>m.hecho).length,ok=cerrada(r),lista=rondaLista(r),prev=r===0||cerrada(r-1);
   const est=ok?'ok':!prev?'wait':lista?'ready':'cur';const tx={ok:'Cerrada',wait:'En espera',ready:'Lista para cerrar',cur:'En juego'}[est];
@@ -1620,7 +1629,7 @@ function propagar(){
  const R=T.llave.rondas;
  for(let r=1;r<R.length;r++)R[r].forEach((m,i)=>{
   const A=R[r-1][2*i],B=R[r-1][2*i+1];
-  const na=A.w??(A.bye?null:undefined),nb=B.w??(B.bye?null:undefined);
+  const M=r===1&&T.llave.ajMap,na=M&&(m.id+'a') in M?M[m.id+'a']:A.w??(A.bye?null:undefined),nb=M&&(m.id+'b') in M?M[m.id+'b']:B.w??(B.bye?null:undefined);
   if(m.a!==na||m.b!==nb){Object.assign(m,{a:na,b:nb,ca:0,cb:0,e:0,sa:0,sb:0,w:null,hecho:false,bye:false})}
   if(na===null&&nb===null){m.bye=true;m.w=null;return}
   const aBye=A.bye&&!A.w,bBye=B.bye&&!B.w;
@@ -2550,7 +2559,7 @@ function reglas(){const c={...CFG,...(T?.cfg||{})},ct=e=>e?'<em class="rgc">Con 
  modal(`<div class="rgm"><p class="rgk">Club Massé · Billar a tres bandas</p><h3>Sistema de competencia y reglamento</h3>
  <ol class="rgf">
  <li><span class="rgn">1</span><div><b>Fase de grupos</b><ul><li>Grupos de ${c.tam} deportistas, todos contra todos dentro de su grupo.</li><li>Partidas a ${distTxt(c.gCar,c.gEnt)}. ${ct(c.gEnt)}</li><li>Clasifican los ${c.clas===2?'dos':c.clas} (${c.clas}) primeros de cada grupo.</li><li>Puntos: victoria ${c.pv} · empate ${c.pe} · derrota 0. Prevalecen los puntos: a igualdad de puntos, más victorias; luego mejor promedio y, por último, serie mayor.</li>${c.tam===3&&c.clas===2?'<li>Si un jugador pierde sus dos partidas, el grupo se cierra: los otros dos clasifican sin jugar la tercera partida y el orden entre ellos se define por promedio.</li>':''}<li>Si hay empate en puntos y victorias —incluido un triple empate en que cada jugador gana una partida— clasifican los de mejor promedio general en el grupo; si persiste, decide la serie mayor.</li></ul></div></li>
- <li><span class="rgn">2</span><div><b>Ronda de ajustes</b><ul><li>Solo si es necesaria, para completar el cuadro eliminatorio. La juegan los últimos clasificados de la siembra (menos puntos; a igualdad, menor promedio); los mejores pasan directo. El último clasificado juega contra el mejor de los que van al ajuste, y el ganador de esa partida enfrenta en octavos al clasificado de mejor promedio.</li><li>Partidas a ${distTxt(c.aCar,c.aEnt)}. ${ct(c.aEnt)}</li></ul></div></li>
+ <li><span class="rgn">2</span><div><b>Ronda de ajustes</b><ul><li>Solo si es necesaria, para completar el cuadro eliminatorio. La juegan los últimos clasificados de la siembra (menos puntos; a igualdad, menor promedio); los mejores pasan directo. El último clasificado juega contra el mejor de los que van al ajuste. Al cerrar la ronda, los ganadores se ordenan por el promedio de su partida de ajuste: el de mejor promedio ocupa el mejor puesto (enfrenta al clasificado de mejor promedio) y el de menor promedio enfrenta al #1.</li><li>Partidas a ${distTxt(c.aCar,c.aEnt)}. ${ct(c.aEnt)}</li></ul></div></li>
  <li><span class="rgn">3</span><div><b>Fase eliminatoria · mata-mata</b><ul><li>Eliminación directa según la programación de la organización. El cuadro se ordena por puntos de la fase de grupos (a igualdad, victorias y luego promedio): el mejor contra el último.</li><li>Partidas a ${distTxt(c.kCar,c.kEnt)}. ${ct(c.kEnt)}</li></ul></div></li>
  <li class="rgfin"><span class="rgn">🏆</span><div><b>Gran final</b><ul><li>A ${c.fCar} carambolas, ${c.fEnt?'con límite de '+c.fEnt+' entradas':'sin límite de entradas'}. ${ct(c.fEnt)}</li></ul></div></li>
  </ol>
