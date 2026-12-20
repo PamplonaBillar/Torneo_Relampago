@@ -1344,6 +1344,17 @@ input[type=datetime-local]{border-radius:10px;border:1px solid #dcd3bf;padding:8
 
 .sb.sb2{grid-template-columns:minmax(0,1fr) 110px}
 .sertog{display:flex;gap:12px;align-items:flex-start;margin-top:16px;padding:12px 14px;border-radius:12px;background:#fbf7ec;border:1px solid #e3d3a4;cursor:pointer}.sertog input{width:22px;height:22px;margin-top:2px;accent-color:#c9a227;flex:none}.sertog b{display:block;color:#0f3d2d}.sertog small{display:block;color:#5c7266;margin-top:2px}
+
+/* conectores cuadro por rondas */
+.rbm{display:flex!important;flex-direction:column;justify-content:stretch!important;gap:0!important}
+.rbp{flex:1;display:flex;flex-direction:column;justify-content:space-around;position:relative;padding:4px 0}
+.rbp>.cm{margin:6px 0}
+.rbc:not(:last-child) .rbp:not(.one)::after{content:"";position:absolute;right:-21px;top:25%;bottom:25%;border-right:1.5px solid #c4a46b;border-radius:0 6px 6px 0}
+.rbc:not(:last-child) .rbp:not(.one)::before{content:"";position:absolute;right:-41px;top:50%;width:20px;border-top:1.5px solid #c4a46b}
+.rbc:not(:first-child) .cm::before{display:none!important}
+.rbaj{margin-bottom:22px}.rbaj .rbh{display:inline-block;margin-bottom:12px}
+.rbajg{display:grid;grid-template-columns:repeat(auto-fill,minmax(285px,1fr));gap:12px}
+.rbajg .cm::after,.rbajg .cm::before{display:none!important}
 </style>
 <script>new MutationObserver(()=>{for(const c of document.querySelectorAll('.stack td:not([data-l])')){let i=0,p=c;while(p=p.previousElementSibling)i+=p.colSpan;c.dataset.l=c.closest('table').rows[0].cells[i]?.textContent||''}}).observe(document,{childList:true,subtree:true})</script>
 </head>
@@ -1889,8 +1900,13 @@ function tableroRondas(){
   if(id===null)return`<div class="cr bye"><span class="cs"></span><span class="cn">Pase directo</span><span class="cp"></span><span class="cc"></span></div>`;
   if(id===undefined)return`<div class="cr tbd"><span class="cs"></span><span class="cn">Por definir</span><span class="cp"></span><span class="cc"></span></div>`;
   const w=m.w===id,l=m.w&&m.w!==id,k=sd.indexOf(id)+1,p=pr(id,r);
-  return`<div class="cr${w?' w':''}${l?' l':''}"><span class="cs">${r===0&&k?k:''}</span>${okImg(FOTOS[id])?avt(id,'xs'):bandera(J(id)?.nac)}<span class="cn">${esc(nm(id))}</span><span class="cp">${p?f3(p):''}</span><span class="cc">${m.hecho?sc:''}</span></div>`};
- return`<div class="rb"><div class="rbw" style="--n:${n}">${R.map((ro,r)=>`<div class="rbc${r===n-1?' fin':''}"><span class="rbh">${nomRonda(r,n)}${cerrada(r)?' <i class="rbk">Cerrada</i>':''}</span><div class="rbm">${ro.map(m=>{const ed=ADMIN&&m.a&&m.b&&!cerrada(rondaDe(m));return`<div class="cm${ed?' ed':''}${m.w&&r===n-1?' champ':''}"${ed?` data-kres="${m.id}" role="button" tabindex="0"`:''}>${row(m,m.a,m.ca,r)}${row(m,m.b,m.cb,r)}</div>`}).join('')}</div></div>`).join('')}</div></div>`;
+  return`<div class="cr${w?' w':''}${l?' l':''}"><span class="cs">${(r===0||r===s0)&&k?k:''}</span>${okImg(FOTOS[id])?avt(id,'xs'):bandera(J(id)?.nac)}<span class="cn">${esc(nm(id))}</span><span class="cp">${p?f3(p):''}</span><span class="cc">${m.hecho?sc:''}</span></div>`};
+ const aj=esAjuste(),s0=aj?1:0;
+ const cmH=(m,r)=>{const ed=ADMIN&&m.a&&m.b&&!cerrada(rondaDe(m));return`<div class="cm${ed?' ed':''}${m.w&&r===n-1?' champ':''}"${ed?` data-kres="${m.id}" role="button" tabindex="0"`:''}>${row(m,m.a,m.ca,r)}${row(m,m.b,m.cb,r)}</div>`};
+ const col=(ro,r)=>{let h='';for(let i=0;i<ro.length;i+=2)h+=`<div class="rbp${ro.length>1?'':' one'}">${cmH(ro[i],r)}${ro[i+1]?cmH(ro[i+1],r):''}</div>`;return h};
+ const ajB=aj?`<div class="rbaj"><span class="rbh">Ronda de ajustes${cerrada(0)?' <i class="rbk">Cerrada</i>':''}</span><div class="rbajg">${R[0].filter(m=>m.a&&m.b).map(m=>cmH(m,0)).join('')}</div></div>`:'';
+ const cols=R.map((ro,r)=>r<s0?'':`<div class="rbc${r===n-1?' fin':''}"><span class="rbh">${nomRonda(r,n)}${cerrada(r)?' <i class="rbk">Cerrada</i>':''}</span><div class="rbm">${col(ro,r)}</div></div>`).join('');
+ return`<div class="rb">${ajB}<div class="rbw" style="--n:${n-s0}">${cols}</div></div>`;
 }
 const BAND={CO:'linear-gradient(#f7d417 0 50%,#1f3f99 50% 75%,#d22631 75%)',EC:'linear-gradient(#f7d417 0 50%,#1f3f99 50% 75%,#d22631 75%)',VE:'linear-gradient(#f7d417 0 33.3%,#1f3f99 33.3% 66.6%,#d22631 66.6%)',PE:'linear-gradient(90deg,#d22631 0 33.3%,#fff 33.3% 66.6%,#d22631 66.6%)',ES:'linear-gradient(#c60b1e 0 25%,#ffc400 25% 75%,#c60b1e 75%)',MX:'linear-gradient(90deg,#006847 0 33.3%,#fff 33.3% 66.6%,#ce1126 66.6%)',IT:'linear-gradient(90deg,#009246 0 33.3%,#fff 33.3% 66.6%,#ce2b37 66.6%)',FR:'linear-gradient(90deg,#0055a4 0 33.3%,#fff 33.3% 66.6%,#ef4135 66.6%)',DE:'linear-gradient(#000 0 33.3%,#dd0000 33.3% 66.6%,#ffce00 66.6%)',BO:'linear-gradient(#d52b1e 0 33.3%,#f9e300 33.3% 66.6%,#007934 66.6%)',AR:'linear-gradient(#74acdf 0 33.3%,#fff 33.3% 66.6%,#74acdf 66.6%)'};
 function bandera(nac){
