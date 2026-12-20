@@ -1446,7 +1446,7 @@ function openT(id){
  let tm=setTimeout(()=>setSt('Sin conexión con los datos'),10000);
  unsubT=db.doc('torneos/'+id).onSnapshot(s=>{if(!s.metadata.fromCache)clearTimeout(tm);if(dirty||saving)return;if(DEMO){DEMO.T=s.exists?JSON.parse(JSON.stringify(s.data())):null;return}T=s.exists?JSON.parse(JSON.stringify(s.data())):null;fixT();render()},e=>{clearTimeout(tm);setSt('Sin conexión')});
 }
-function fixT(){if(!T)return;try{if(T.llave&&(T.llave.cerr||[])[0]&&!T.llave.ajMap&&esAjuste())ajReorden()}catch(e){}if(/Navide[ñn]o/i.test(T.nombre||''))T.nombre='Torneo Fin de Año 2026';if(/navide[ñn]a/i.test(T.subtitulo||''))T.subtitulo='Billar a 3 bandas · Edición fin de año';if(T.cfg&&!T.cfg.v27){T.cfg.v27=1;T.cfg.pv=2;T.cfg.pe=1}if(T.cfg&&!T.cfg.v26){Object.assign(T.cfg,{v26:1,clas:2,gCar:20,gEnt:25,aCar:20,aEnt:25,kCar:20,kEnt:25,fCar:30,fEnt:0});if(!(T.grupos||[]).length){T.cfg.tam=3;T.cfg.ng=0}}T.cfg={...CFG,...(T.cfg||{})};T.jug=T.jug||[];T.grupos=T.grupos||[];T.pg=T.pg||[]}
+function fixT(){if(!T)return;try{const L=T.llave;if(L&&(L.cerr||[])[0]&&L.ajV!==2&&esAjuste()&&!L.rondas[0].some((m,j)=>m.a&&m.b&&L.rondas[1][j>>1].hecho)){ajDeshacer();ajReorden()}}catch(e){}if(/Navide[ñn]o/i.test(T.nombre||''))T.nombre='Torneo Fin de Año 2026';if(/navide[ñn]a/i.test(T.subtitulo||''))T.subtitulo='Billar a 3 bandas · Edición fin de año';if(T.cfg&&!T.cfg.v27){T.cfg.v27=1;T.cfg.pv=2;T.cfg.pe=1}if(T.cfg&&!T.cfg.v26){Object.assign(T.cfg,{v26:1,clas:2,gCar:20,gEnt:25,aCar:20,aEnt:25,kCar:20,kEnt:25,fCar:30,fEnt:0});if(!(T.grupos||[]).length){T.cfg.tam=3;T.cfg.ng=0}}T.cfg={...CFG,...(T.cfg||{})};T.jug=T.jug||[];T.grupos=T.grupos||[];T.pg=T.pg||[]}
 async function nuevaJornada(reusar){
  const st=reusar&&T&&T.cfg.hcAct?Object.fromEntries(statsTodos().filter(x=>x.ent>0).map(x=>[x.id,x.prom])):{};
  const jug=reusar&&T?T.jug.map(j=>{const n={...j,ok:true};if(st[j.id]!=null){n.prom=Math.round((j.prom>0?(j.prom+st[j.id])/2:st[j.id])*1000)/1000}return n}):[];
@@ -1612,9 +1612,9 @@ function ajReorden(){const L=T.llave,R=L.rondas,sd=L.seeds,si=id=>sd.indexOf(id)
  if(ws.length<2){delete L.ajMap;return}
  sl.sort((a,b)=>a.s-b.s);ws.sort((a,b)=>b.p-a.p||a.s-b.s);
  L.seeds0=L.seeds0||sd.slice();L.sp0=L.sp0||(L.sp||[]).slice();const nsd=L.seeds0.slice(),nsp=L.sp0.slice();L.ajMap={};
- sl.forEach((x,i)=>{const w=ws[i];L.ajMap[x.k]=w.id;nsd[x.s]=w.id;nsp[x.s]=L.sp0[L.seeds0.indexOf(w.id)]});
- L.seeds=nsd;L.sp=nsp;propagar()}
-function ajDeshacer(){const L=T.llave;if(!L.ajMap)return;delete L.ajMap;if(L.seeds0){L.seeds=L.seeds0;L.sp=L.sp0;delete L.seeds0;delete L.sp0}propagar()}
+ sl.forEach((x,i)=>{const w=ws[i];L.ajMap[x.k]=w.id;nsd[x.s]=w.id;nsp[x.s]=w.p});
+ L.seeds=nsd;L.sp=nsp;L.ajV=2;propagar()}
+function ajDeshacer(){const L=T.llave;delete L.ajV;if(!L.ajMap)return;delete L.ajMap;if(L.seeds0){L.seeds=L.seeds0;L.sp=L.sp0;delete L.seeds0;delete L.sp0}propagar()}
 function cerrarRonda(r){const L=T.llave;if(!L.cerr)L.cerr=[];const n=L.rondas.length;
  if(r>0&&!cerrada(r-1)){toast('Primero cierra la ronda anterior.');return}
  if(!rondaLista(r)){toast('Faltan partidas por jugar en esta ronda.');return}
@@ -1872,7 +1872,7 @@ function vLlave(){
 let BKV='camino';
 function tableroRondas(){
  const R=T.llave.rondas,n=R.length,sd=T.llave.seeds||[];
- const ST=statsTodos(),sp=T.llave.sp||[];const pr=(id,r)=>{const k=sd.indexOf(id);if(r===0&&k>=0&&sp[k]>0)return sp[k];const s=ST.find(x=>x.id===id);return s&&s.ent?s.prom:0};
+ const ST=statsTodos(),sp=T.llave.sp||[];const pr=(id,r)=>{const k=sd.indexOf(id);if((r===0||(r===1&&T.llave.ajMap))&&k>=0&&sp[k]>0)return sp[k];const s=ST.find(x=>x.id===id);return s&&s.ent?s.prom:0};
  const row=(m,id,sc,r)=>{
   if(id===null)return`<div class="cr bye"><span class="cs"></span><span class="cn">Pase directo</span><span class="cp"></span><span class="cc"></span></div>`;
   if(id===undefined)return`<div class="cr tbd"><span class="cs"></span><span class="cn">Por definir</span><span class="cp"></span><span class="cc"></span></div>`;
