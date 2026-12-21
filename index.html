@@ -1355,6 +1355,13 @@ input[type=datetime-local]{border-radius:10px;border:1px solid #dcd3bf;padding:8
 .rbaj{margin-bottom:22px}.rbaj .rbh{display:inline-block;margin-bottom:12px}
 .rbajg{display:grid;grid-template-columns:repeat(auto-fill,minmax(285px,1fr));gap:12px}
 .rbajg .cm::after,.rbajg .cm::before{display:none!important}
+
+.fmto{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+.fmto label{display:block;padding:12px 14px 12px 40px;border-radius:14px;border:1px solid #e3d3a4;background:#fff;cursor:pointer;position:relative}
+.fmto label input{position:absolute;left:14px;top:15px;accent-color:#c9a227;width:18px;height:18px}
+.fmto label b{display:block;color:#0f3d2d}.fmto label small{display:block;color:#5c7266;margin-top:3px;font-size:13px}
+.fmto label.on,.fmto label:has(input:checked){border-color:#d4a93a;background:#fff8e3;box-shadow:0 0 0 2px #e2c25a44}
+@media(max-width:640px){.fmto{grid-template-columns:1fr}}
 </style>
 <script>new MutationObserver(()=>{for(const c of document.querySelectorAll('.stack td:not([data-l])')){let i=0,p=c;while(p=p.previousElementSibling)i+=p.colSpan;c.dataset.l=c.closest('table').rows[0].cells[i]?.textContent||''}}).observe(document,{childList:true,subtree:true})</script>
 </head>
@@ -1505,7 +1512,7 @@ function faseDe(m){if(T.pg.includes(m))return'g';const R=T.llave?.rondas;return 
 function usaHc(f){const c=T.cfg;return!!c.hcOn&&(f==='g'?c.hcG:f==='k'?c.hcK:c.hcF)}
 function metas(m){const f=faseDe(m),c=T.cfg;if(usaHc(f))return{hc:true,a:hcDe(m.a),b:hcDe(m.b)};const d=f==='g'?c.gCar:f==='k'?c.kCar:c.fCar;return{hc:false,a:d,b:d}}
 const SER=()=>!!(T&&T.cfg&&T.cfg.serie);
-function sobra(m){if(!m||m.hecho||m.g==null||!T.grupos)return false;const g=T.grupos[m.g];if(!g||g.ids.length!==3||T.cfg.clas!==2)return false;
+function sobra(m){if(!m||m.hecho||m.g==null||!T.grupos||T.cfg.libre)return false;const g=T.grupos[m.g];if(!g||g.ids.length!==3||T.cfg.clas!==2)return false;
  const x=g.ids.find(id=>id!==m.a&&id!==m.b);if(!x)return false;const ms=T.pg.filter(p=>p.g===m.g&&p!==m&&(p.a===x||p.b===x));
  return ms.length===2&&ms.every(p=>{const w=gana(p);return p.hecho&&w&&(w==='a'?p.b:p.a)===x})}
 const listo=m=>m.hecho||sobra(m);
@@ -1516,7 +1523,7 @@ const hcTag=id=>T.cfg.hcOn&&id?`<small class="hcb" title="Hándicap">${hcDe(id)}
 function reparto(n,g){const b=Math.floor(n/g),x=n%g;return{b,x,sizes:Array.from({length:g},(_,i)=>b+(i<x?1:0))}}
 function descG(n,g){const{b,x}=reparto(n,g);return x?`${x} de ${b+1} y ${g-x} de ${b}`:`${g} de ${b}`}
 function gDef(n,s){const c=Math.ceil(n/s),f=Math.floor(n/s);return f>=1&&reparto(n,c).b<s?f:c}
-function opcionesG(n,s){const mn=Math.max(3,(T?.cfg?.clas||2)+1),o=new Set([Math.ceil(n/s),Math.floor(n/s)].filter(g=>g>=1&&n/g>=2));for(let g=Math.max(1,Math.ceil(n/6));g<=Math.floor(n/mn);g++)o.add(g);return[...o].sort((a,b)=>a-b)}
+function opcionesG(n,s){if(T?.cfg?.libre){const o=[];for(let g=1;g<=Math.floor(n/2);g++)o.push(g);return o}const mn=Math.max(3,(T?.cfg?.clas||2)+1),o=new Set([Math.ceil(n/s),Math.floor(n/s)].filter(g=>g>=1&&n/g>=2));for(let g=Math.max(1,Math.ceil(n/6));g<=Math.floor(n/mn);g++)o.add(g);return[...o].sort((a,b)=>a-b)}
 function finTxt(L){const c=T.cfg,h=L.P/2;if(!L.byes)return`${L.K} clasificados → cuadro de ${L.P}`;if(c.relleno==='terceros')return`${L.K} clasificados + ${L.byes} mejores ${c.clas+1}.º → cuadro de ${L.P}`;const re=L.K-h;if(re<h/2)return`${L.K} clasificados → ronda de ajustes (${re} partida${re>1?'s':''}) → ${h} finalistas`;return`${L.K} clasificados → cuadro de ${L.P} con ${L.byes} pase${L.byes>1?'s':''} directo${L.byes>1?'s':''}${L.P===16?' (con «mejores '+(c.clas+1)+'.º» se completan los 16)':''}`}
 function llega16(L){const c=T.cfg;return L.P===16&&(!L.byes||c.relleno==='terceros')||(L.P===32&&c.relleno!=='terceros'&&L.K>16&&L.K<24)}
 function llaveInfo(g){const c=T.cfg,K=Math.min(c.clas*g,conf().length);let P=1;while(P<K)P*=2;return{K,P,byes:P-K}}
@@ -1782,13 +1789,14 @@ function vSorteo(){
  h+=cardAviso();
  if(n<4)return h+`<div class="card empty">Se necesitan al menos 4 jugadores confirmados para sortear. <a href="#participantes">Ir a participantes</a></div>`;
  const hay=T.pg.some(m=>m.hecho);
- h+=`<div class="card" style="margin-bottom:18px"><div class="fields">
-  <label class="f">Jugadores por grupo<select id="ctam">${[3,4,5,6].map(x=>`<option${x===c.tam?' selected':''}>${x}</option>`).join('')}</select></label>
+ h+=`<div class="card fmtg" style="margin-bottom:14px"><h3 style="margin:0 0 10px">Formato de grupos</h3><div class="fmto"><label class="${c.libre?'':'on'}"><input type="radio" name="cfmt" value="std"${c.libre?'':' checked'}><b>Estándar</b><small>Grupos de 3 a 6 jugadores. En grupos de 3, si un jugador pierde sus dos partidas el grupo se cierra y la tercera no se juega.</small></label><label class="${c.libre?'on':''}"><input type="radio" name="cfmt" value="libre"${c.libre?' checked':''}><b>Libre · todos contra todos</b><small>Escoge cualquier cantidad de grupos y de jugadores por grupo (desde 2). Todos juegan contra todos y se juegan todas las partidas.</small></label></div></div>
+ <div class="card" style="margin-bottom:18px"><div class="fields">
+  <label class="f">Jugadores por grupo<select id="ctam">${(c.libre?Array.from({length:Math.max(1,Math.min(n,16)-1)},(_,i)=>i+2):[3,4,5,6]).map(x=>`<option${x===c.tam?' selected':''}>${x}</option>`).join('')}</select></label>
   <label class="f">Clasifican por grupo<select id="cclas">${[1,2,3].map(x=>`<option${x===c.clas?' selected':''}>${x}</option>`).join('')}</select></label>
   <label class="f">Mesas disponibles<input type="number" min="1" max="20" id="cmes" value="${c.mesas}"></label>
   <label class="f">Cabezas de grupo<select id="ccab"><option value="ninguna"${c.cab==='ninguna'?' selected':''}>Sin cabezas (todo al bombo)</option><option value="promedio"${c.cab==='promedio'?' selected':''}>Mejores promedios (1 por grupo)</option><option value="marcados"${c.cab==='marcados'?' selected':''}>Marcados con ★ en participantes</option></select></label>
   </div>
-  <h3 style="margin:18px 0 4px">Cantidad de grupos · ${n} jugadores</h3><p class="note" style="margin:0 0 8px">Elige cuántos grupos armar. Las opciones con <b class="f16">16 finalistas</b> llegan a octavos con 16 jugadores; si hay más de 16 clasificados, los últimos de la siembra (menos puntos o menor promedio) juegan antes una ronda de ajustes.</p><div class="opt">${op.map(g=>{const L=llaveInfo(g);return`<label${llega16(L)?' class="o16"':''}><input type="radio" name="cng" value="${g}"${g===c.ng?' checked':''}><b>${g} grupos</b>${llega16(L)?' <b class="f16">16 finalistas</b>':''}<br><span class="note">${descG(n,g)} · ${finTxt(L)}</span></label>`}).join('')}</div>
+  <h3 style="margin:18px 0 4px">Cantidad de grupos · ${n} jugadores</h3><p class="note" style="margin:0 0 8px">Elige cuántos grupos armar. Las opciones con <b class="f16">16 finalistas</b> llegan a octavos con 16 jugadores; si hay más de 16 clasificados, los últimos de la siembra (menos puntos o menor promedio) juegan antes una ronda de ajustes.</p><div class="opt">${op.map(g=>{const L=llaveInfo(g);return`<label${llega16(L)?' class="o16"':''}><input type="radio" name="cng" value="${g}"${g===c.ng?' checked':''}><b>${g} grupo${g>1?'s':''}${g===1?' (todos contra todos)':''}</b>${llega16(L)?' <b class="f16">16 finalistas</b>':''}<br><span class="note">${descG(n,g)} · ${finTxt(L)}</span></label>`}).join('')}</div>
   <div class="fields" style="margin-top:14px"><label class="f">Si el cuadro queda incompleto<select id="crell"><option value="bye"${c.relleno==='bye'?' selected':''}>Pase directo a los mejores clasificados</option><option value="terceros"${c.relleno==='terceros'?' selected':''}>Completar con los mejores ${c.clas+1}.º por promedio</option></select></label>
   <label class="f">Orden del cuadro final<select id="csiem"><option value="promedio"${(c.siembra||'promedio')==='promedio'?' selected':''}>Por puntos y promedio: 1.º contra el último</option><option value="grupo"${c.siembra==='grupo'?' selected':''}>Por posición en el grupo (evita repetir rival)</option></select></label>
   <label class="f" style="align-self:end;display:flex;gap:8px;align-items:center;color:var(--ink)"><input type="checkbox" id="csep"${c.sep?' checked':''} style="width:22px;height:22px">Separar jugadores de la misma ciudad</label></div>
@@ -2588,7 +2596,7 @@ function vConfig(){
 function reglas(){const c={...CFG,...(T?.cfg||{})},ct=e=>e?'<em class="rgc">Con contrasalida</em>':'<em class="rgc no">Sin contrasalida</em>';
  modal(`<div class="rgm"><p class="rgk">Club Massé · Billar a tres bandas</p><h3>Sistema de competencia y reglamento</h3>
  <ol class="rgf">
- <li><span class="rgn">1</span><div><b>Fase de grupos</b><ul><li>Grupos de ${c.tam} deportistas, todos contra todos dentro de su grupo.</li><li>Partidas a ${distTxt(c.gCar,c.gEnt)}. ${ct(c.gEnt)}</li><li>Clasifican los ${c.clas===2?'dos':c.clas} (${c.clas}) primeros de cada grupo.</li><li>Puntos: victoria ${c.pv} · empate ${c.pe} · derrota 0. Prevalecen los puntos: a igualdad de puntos, más victorias; luego mejor promedio${SER()?' y, por último, serie mayor':''}.</li>${c.tam===3&&c.clas===2?'<li>Si un jugador pierde sus dos partidas, el grupo se cierra: los otros dos clasifican sin jugar la tercera partida y el orden entre ellos se define por promedio.</li>':''}<li>Si hay empate en puntos y victorias —incluido un triple empate en que cada jugador gana una partida— clasifican los de mejor promedio general en el grupo${SER()?'; si persiste, decide la serie mayor':''}.</li></ul></div></li>
+ <li><span class="rgn">1</span><div><b>Fase de grupos</b><ul><li>${c.libre?'Grupos de tamaño libre':'Grupos de '+c.tam+' deportistas'}, todos contra todos dentro de su grupo${c.libre?'; se juegan todas las partidas':''}.</li><li>Partidas a ${distTxt(c.gCar,c.gEnt)}. ${ct(c.gEnt)}</li><li>Clasifican los ${c.clas===2?'dos':c.clas} (${c.clas}) primeros de cada grupo.</li><li>Puntos: victoria ${c.pv} · empate ${c.pe} · derrota 0. Prevalecen los puntos: a igualdad de puntos, más victorias; luego mejor promedio${SER()?' y, por último, serie mayor':''}.</li>${c.tam===3&&c.clas===2&&!c.libre?'<li>Si un jugador pierde sus dos partidas, el grupo se cierra: los otros dos clasifican sin jugar la tercera partida y el orden entre ellos se define por promedio.</li>':''}<li>Si hay empate en puntos y victorias —incluido un triple empate en que cada jugador gana una partida— clasifican los de mejor promedio general en el grupo${SER()?'; si persiste, decide la serie mayor':''}.</li></ul></div></li>
  <li><span class="rgn">2</span><div><b>Ronda de ajustes</b><ul><li>Solo si es necesaria, para completar el cuadro eliminatorio. La juegan los últimos clasificados de la siembra (menos puntos; a igualdad, menor promedio); los mejores pasan directo. El último clasificado juega contra el mejor de los que van al ajuste. Cuando terminan todas las partidas de ajuste, los ganadores se ordenan por el promedio de su partida de ajuste: el de mejor promedio ocupa el mejor puesto (enfrenta al clasificado de mejor promedio) y el de menor promedio enfrenta al #1.</li><li>Partidas a ${distTxt(c.aCar,c.aEnt)}. ${ct(c.aEnt)}</li></ul></div></li>
  <li><span class="rgn">3</span><div><b>Fase eliminatoria · mata-mata</b><ul><li>Eliminación directa según la programación de la organización. El cuadro se ordena por puntos de la fase de grupos (a igualdad, victorias y luego promedio): el mejor contra el último.</li><li>Partidas a ${distTxt(c.kCar,c.kEnt)}. ${ct(c.kEnt)}</li></ul></div></li>
  <li class="rgfin"><span class="rgn">🏆</span><div><b>Gran final</b><ul><li>A ${c.fCar} carambolas, ${c.fEnt?'con límite de '+c.fEnt+' entradas':'sin límite de entradas'}. ${ct(c.fEnt)}</li></ul></div></li>
@@ -2675,7 +2683,7 @@ function bind(){
  on('#bdemo','onclick',()=>{T.jug=demoJug();save();toast('Lista de ejemplo cargada; bórrala con “Vaciar lista” antes del torneo real.')});
  // sorteo
  const cf=(s,k,f=x=>+x)=>on(s,'onchange',e=>{T.cfg[k]=f(e.target.value);if(k==='tam')T.cfg.ng=0;save()});
- cf('#ctam','tam');cf('#cclas','clas');cf('#cmes','mesas',x=>Math.max(1,+x||1));cf('#ccab','cab',x=>x);cf('#crell','relleno',x=>x);cf('#csiem','siembra',x=>x);document.querySelectorAll('[data-rcer]').forEach(b=>b.onclick=()=>cerrarRonda(+b.dataset.rcer));document.querySelectorAll('[data-rabr]').forEach(b=>b.onclick=()=>reabrirRonda(+b.dataset.rabr));
+ cf('#ctam','tam');document.querySelectorAll('input[name=cfmt]').forEach(x=>x.onchange=()=>{T.cfg.libre=x.value==='libre';T.cfg.ng=0;save();render();toast(T.cfg.libre?'Formato libre: todos contra todos, sin límite de jugadores por grupo.':'Formato estándar activado.')});cf('#cclas','clas');cf('#cmes','mesas',x=>Math.max(1,+x||1));cf('#ccab','cab',x=>x);cf('#crell','relleno',x=>x);cf('#csiem','siembra',x=>x);document.querySelectorAll('[data-rcer]').forEach(b=>b.onclick=()=>cerrarRonda(+b.dataset.rcer));document.querySelectorAll('[data-rabr]').forEach(b=>b.onclick=()=>reabrirRonda(+b.dataset.rabr));
  on('#csep','onchange',e=>{T.cfg.sep=e.target.checked;save()});on('#csolop','onchange',e=>{T.cfg.soloPag=e.target.checked;save();toast(e.target.checked?'Solo entrarán al sorteo los jugadores con pago verificado.':'Entran al sorteo todos los confirmados.')});
  document.querySelectorAll('input[name=cng]').forEach(r=>r.onchange=()=>{T.cfg.ng=+r.value;save()});
  const go=()=>conPagos(()=>{if(conf().length<4){toast('Se necesitan al menos 4 jugadores confirmados.');location.hash='participantes';return}animarSorteo(sortear())});
